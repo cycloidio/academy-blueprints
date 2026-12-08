@@ -47,13 +47,12 @@ Repositories → Add repository: `https://github.com/cycloidio/academy-blueprint
 never into a file, a ticket or a message. Cycloid requires a token even for a public repository, and GitHub refuses a
 placeholder (T17).
 
-## 5. Add the three Blueprint sources
+## 5. Add the two Blueprint sources
 
-Settings → Blueprint management → Add Blueprint source, three times, on that repository:
+Settings → Blueprint management → Add Blueprint source, twice, on that repository:
 
 | Folder | Blueprint it brings | Owner team |
 |---|---|---|
-| `academy-environment` | Academy Environment | Platform Team |
 | `academy-cluster` | Academy cluster | Platform Team |
 | `academy-app-kubernetes` | Academy App (Kubernetes) | Development Team |
 
@@ -61,10 +60,13 @@ One source per folder, never one source on `/`: that would also bring the folder
 the Helm probe). Branch `master` (`first-path` while the Kubernetes path is being tested). Auto-sync on, **no webhook**: Sync now and
 the daily check keep the drafts in step (decision 2026-11-20). Check: each source's scan finds one Blueprint.
 
-## 6. Publish the three drafts
+## 6. Publish the two drafts
 
-Open each Blueprint and Publish (it cuts v1). Check: the three Blueprints show a published v1. Academy Environment is
-not listed in the catalog (Environment Blueprints never are); it is used by Environments → Create environment in C0.
+Open each Blueprint and Publish (it cuts v1). Check: the two Blueprints show a published v1.
+
+The repository brings no Environment Blueprint (removed 2026-12-08): in C0 the tester creates `dev` and `prod` with
+Environments → Create environment, from the Environment Blueprint Cycloid itself provides, and chooses each one's type
+there.
 
 If a publish says "Credential type … is provided by the … plugin, which is not enabled for this tenant", step 3 was
 skipped: enable that plugin and publish again.
