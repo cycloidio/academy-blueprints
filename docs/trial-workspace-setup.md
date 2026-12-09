@@ -23,11 +23,15 @@ Academy runbook). Check: the workspace has the three teams, `Platform Team` and 
 
 ## 2. Get the workspace's jobs run
 
-On the alpha, runners do not run steps yet: a platform worker runs the jobs of the workspaces named in its setting
-(`CY_WORKER_TENANT_SLUGS`), and the runs of any other workspace stay Pending (G27). Ask the Cycloid team to add the
-new workspace's slug to that list. Later, a runner per workspace (Settings → Runners; Academy runbook step 4).
+The workspace needs a runner: without one a run stays Pending (seen on a `docker` step) and the plugin calls fail,
+such as C1's Add repositories (G27, G29; walked on 2026-12-09, T35). A runner is created in Settings → Runners → New runner (Academy
+runbook step 4), then started from the settings file and the command that panel gives.
 
-Check: a run started in the workspace leaves Pending.
+Open, for the Cycloid team: who provides this runner for each trial workspace. The runner image is private, so only a
+member of the cycloidio organisation can pull it, and the panel's command assumes a Linux host (G30). In Olivier's own
+workspace the runner is a container on his Mac, which runs the workspace's jobs only while Docker runs there.
+
+Check: Settings → Runners shows the runner online, and a run started in the workspace leaves Pending.
 
 ## 3. Enable the Kubernetes and AWS plugins
 
@@ -57,7 +61,7 @@ Settings → Blueprint management → Add Blueprint source, twice, on that repos
 | `academy-app-kubernetes` | Academy App (Kubernetes) | Development Team |
 
 One source per folder, never one source on `/`: that would also bring the folders that are not for testers (such as
-the Helm probe). Branch `master` (`first-path` while the Kubernetes path is being tested). Auto-sync on, **no webhook**: Sync now and
+the Helm probe). Branch `master` (`first-path` was merged into it on 2026-12-08). Auto-sync on, **no webhook**: Sync now and
 the daily check keep the drafts in step (decision 2026-11-20). Check: each source's scan finds one Blueprint.
 
 ## 6. Publish the two drafts
@@ -73,4 +77,6 @@ skipped: enable that plugin and publish again.
 
 ## Not yet
 
-- The GitHub plugin (G19), for linking repositories and pull request previews (C6, M8): not in the alpha yet.
+- The GitHub plugin, for C1, linking repositories and pull request previews (C6, M8): in the alpha since 2026-12-08
+  (T34). Not decided: whether Olivier enables it here in step 3, with the Kubernetes and AWS plugins, or the tester
+  does in C1.
