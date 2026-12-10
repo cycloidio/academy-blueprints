@@ -1,12 +1,12 @@
 # C2 setup FOR TESTING ONLY: Terraform state bucket and an access key for the Academy cluster
-# Blueprint, before Cycloid's OIDC details are known (decision D3 keeps OIDC for the missions).
+# Blueprint. The missions use OIDC (decision D3): oidc-setup.sh.
 #
 # Paste into AWS CloudShell, in the TEST account, after setting REGION. It creates:
 #   - the S3 bucket cycloid-academy-tfstate-<account> (versioned, encrypted, no public access)
 #   - the IAM user cycloid-academy, limited to EC2 in REGION, cycloid-academy-* roles and instance
 #     profiles, cycloid-academy-* secrets in REGION and the state bucket
-#   - one access key for that user, printed once: paste it into the `dev` Environment's
-#     credentials in Cycloid (type AWS access key), never into a chat or a file.
+#   - one access key for that user, printed once: paste it into the Credentials tab of the
+#     "AWS account" Provider in Cycloid (type AWS access key), never into a chat or a file.
 # Run test-key-remove.sh to undo it. Running this twice is harmless; it never prints a second key
 # while one exists.
 
@@ -90,7 +90,7 @@ rm -f /tmp/cycloid-academy-policy.json
 
 # --- Access key, printed once --------------------------------------------------------------------
 if [ "$(aws iam list-access-keys --user-name "$USER" --query 'length(AccessKeyMetadata)' --output text)" = 0 ]; then
-  echo "Paste these two values into Cycloid (dev Environment, credential of type AWS access key), then clear this screen:"
+  echo "Paste these two values into Cycloid (the AWS account Provider, Credentials tab, credential of type AWS access key), then clear this screen:"
   aws iam create-access-key --user-name "$USER" \
     --query 'AccessKey.[AccessKeyId,SecretAccessKey]' --output text
 else

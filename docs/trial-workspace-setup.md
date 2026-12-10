@@ -24,36 +24,36 @@ Academy runbook). Check: the workspace has the three teams, `Platform Team` and 
 ## 2. Get the workspace's jobs run
 
 The workspace needs a runner: without one a run stays Pending (seen on a `docker` step) and the plugin calls fail,
-such as C1's Add repositories (G27, G29; walked on 2026-12-09, T35). A runner is created in Settings → Runners → New runner (Academy
+such as C1's Add repositories (G27, G29; walked on 2026-12-09, T35). A runner is created in Settings → Platform → Runners → New runner (Academy
 runbook step 4), then started from the settings file and the command that panel gives.
 
 Open, for the Cycloid team: who provides this runner for each trial workspace. The runner image is private, so only a
 member of the cycloidio organisation can pull it, and the panel's command assumes a Linux host (G30). In Olivier's own
 workspace the runner is a container on his Mac, which runs the workspace's jobs only while Docker runs there.
 
-Check: Settings → Runners shows the runner online, and a run started in the workspace leaves Pending.
+Check: Settings → Platform → Runners shows the runner online, and a run started in the workspace leaves Pending.
 
 ## 3. Enable the Kubernetes and AWS plugins
 
-Settings → Plugins → **Kubernetes** → Enable, and approve its permissions. The same for **AWS**.
+Settings → Platform → Plugins → **Kubernetes** → Enable, and approve its permissions. The same for **AWS**.
 
 - Kubernetes: Cycloid refuses to publish a Blueprint that requires a credential of a plugin the workspace has not
   enabled. Academy App (Kubernetes) requires a `kubeconfig` credential, so its publish fails without it.
 - AWS: the missions C2 and C3 add AWS credentials and a Provider; the AWS credential types do not exist in the
   workspace without the plugin.
 
-Check: both show as Enabled on Settings → Plugins.
+Check: both show as Enabled on Settings → Platform → Plugins.
 
 ## 4. Add the catalog repository
 
-Repositories → Add repository: `https://github.com/cycloidio/academy-blueprints`, with the shared read-only token
+Repositories → Add → Git over HTTPS: `https://github.com/cycloidio/academy-blueprints`, with the shared read-only token
 (the Cycloid service account's GitHub token, "Public repositories (read-only)"). Type the token only into this form,
 never into a file, a ticket or a message. Cycloid requires a token even for a public repository, and GitHub refuses a
 placeholder (T17).
 
 ## 5. Add the two Blueprint sources
 
-Settings → Blueprint management → Add Blueprint source, twice, on that repository:
+Settings → Catalog → Blueprints → Add Blueprint source, twice, on that repository:
 
 | Folder | Blueprint it brings | Owner team |
 |---|---|---|
@@ -69,7 +69,7 @@ the daily check keep the drafts in step (decision 2026-11-20). Check: each sourc
 Open each Blueprint and Publish (it cuts v1). Check: the two Blueprints show a published v1.
 
 The repository brings no Environment Blueprint (removed 2026-12-08): in C0 the tester creates `dev` and `prod` with
-Environments → Create environment, from the Environment Blueprint Cycloid itself provides, and chooses each one's type
+Environments → New environment, from the Environment Blueprint Cycloid itself provides, and chooses each one's type
 there.
 
 If a publish says "Credential type … is provided by the … plugin, which is not enabled for this tenant", step 3 was
