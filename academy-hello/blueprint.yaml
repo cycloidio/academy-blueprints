@@ -1,3 +1,6 @@
+# Test Blueprint, not for testers: one `docker` step on `alpine` that prints the form's answers.
+# It checks that a Workspace's runner takes a step (docs/first-path-log.md, T35).
+
 id: academy-hello
 name: Academy hello
 description: A form and a create action that prints what you typed.
