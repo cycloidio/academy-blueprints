@@ -61,7 +61,7 @@ Settings → Catalog → Blueprints → Add Blueprint source, twice, on that rep
 | `academy-app-kubernetes` | Academy App (Kubernetes) | Development Team |
 
 One source per folder, never one source on `/`: that would also bring the folders that are not for testers (such as
-the Helm probe and `academy-hello`, a test Blueprint). Branch `master` (`first-path` was merged into it on 2026-12-08). Auto-sync on, **no webhook**: Sync now and
+`academy-hello`, a test Blueprint). Branch `master` (`first-path` was merged into it on 2026-12-08). Auto-sync on, **no webhook**: Sync now and
 the daily check keep the drafts in step (decision 2026-11-20). Check: each source's scan finds one Blueprint.
 
 ## 6. Publish the two drafts
