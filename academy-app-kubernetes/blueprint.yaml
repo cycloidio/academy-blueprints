@@ -19,6 +19,10 @@ description: A service made from the academy-app template, deployed with Helm on
 
 environment_scope: required
 
+# Edit runs the Action named here; without it Edit would run `deploy` (helm install), and the
+# id `update` is reserved for the Action that fills this slot.
+update_action: update
+
 credentials:
   - id: cluster
     type: kubeconfig
@@ -102,6 +106,7 @@ workflows:
         type: helm
         timeout: 300
         params:
+          credential: cluster
           command: install
           release: !jq '.resource.slug'
           namespace: cycloid-academy
@@ -123,6 +128,7 @@ workflows:
         type: helm
         timeout: 300
         params:
+          credential: cluster
           command: upgrade
           release: !jq '.resource.slug'
           namespace: cycloid-academy
@@ -143,6 +149,7 @@ workflows:
       - id: helm
         type: helm
         params:
+          credential: cluster
           command: uninstall
           release: !jq '.resource.slug'
           namespace: cycloid-academy

@@ -5,13 +5,16 @@
 # official Terraform image, fetches this repository at a fixed tag, and applies
 # academy-cluster/terraform. Replace it with `terraform` steps once both are available.
 #
-# AWS access: Cycloid's OIDC token when the Environment has an `aws-oidc` credential (D3);
-# otherwise an `aws-access-key` credential, for Olivier's first tests only, never in a mission.
+# AWS access: Cycloid's OIDC token when the AWS Provider linked to the Environment holds an
+# `aws-oidc` credential (D3, role created by aws-setup/oidc-setup.sh); otherwise an
+# `aws-access-key` credential, for Olivier's first tests only, never in a mission. Each step names
+# both in `credential`: a `shell` step is given only the credentials it names.
 # Terraform state: the S3 bucket cycloid-academy-tfstate-<account> created in C2, in the cluster's region (D2).
 # The kubeconfig: the machine writes it to Secrets Manager; a person pastes it into the
-# Environment's credentials (Cycloid cannot create a credential from a run).
+# Credentials tab of a "Kubernetes cluster" Provider linked to the Environments (Cycloid cannot
+# create a credential from a run).
 
-# Created by the Platform Team in the `dev` Environment, which holds the AWS credential.
+# Created by the Platform Team in the `dev` Environment, whose AWS Provider holds the credential.
 id: academy-cluster
 name: Academy cluster
 description: One AWS machine running K3s, ready for apps deployed with Helm.
@@ -73,25 +76,32 @@ workflows:
         timeout: 1800
         outputs: [public_ip, url, hostname_suffix, kubeconfig_secret_name, region, state_bucket]
         params:
+          credential: [aws_oidc, aws_key]
           image: hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
           script: !tpl |
             set -eu
             NAME='($= resource.slug $)'
             REGION='($= fields.region.value $)'
             SIZE='($= fields.instance_type.value $)'
-            ACCOUNT_INPUT='($= fields.aws_account_id.value ?? "" $)'
+            ACCOUNT_INPUT='($= fields.aws_account_id?.value ?? "" $)'
             REPO=https://github.com/cycloidio/academy-blueprints
             REF=cycloid-academy-cluster-v0.2.0
 
             # AWS access: the OIDC token, exchanged by the AWS SDK for the C2 role; else the key.
+            # The AWS SDK reads an access key before a token file, so the key is dropped when
+            # both credentials reach the step. The C2 role can only create the machine's role
+            # with the C2 permissions boundary.
+            BOUNDARY=''
             if [ -n "${CYCLOID_OIDC_TOKEN:-}" ]; then
+              unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
               printf '%s' "$CYCLOID_OIDC_TOKEN" > /tmp/oidc-token
               export AWS_WEB_IDENTITY_TOKEN_FILE=/tmp/oidc-token
               ACCOUNT=$(echo "$AWS_ROLE_ARN" | cut -d: -f5)
+              BOUNDARY="arn:aws:iam::$ACCOUNT:policy/cycloid-academy-boundary"
             elif [ -n "${AWS_ACCESS_KEY_ID:-}" ]; then
               ACCOUNT=$ACCOUNT_INPUT
             else
-              echo "No AWS credential: add an aws-oidc (or, to test, aws-access-key) credential to the Environment." >&2
+              echo "No AWS credential: add an aws-oidc (or, to test, aws-access-key) credential to the AWS Provider linked to the Environment." >&2
               exit 1
             fi
             [ -n "$ACCOUNT" ] || { echo "AWS account ID missing." >&2; exit 1; }
@@ -105,7 +115,8 @@ workflows:
               -backend-config="region=$REGION" \
               -backend-config="use_lockfile=true"
             terraform apply -input=false -no-color -auto-approve \
-              -var "name=$NAME" -var "region=$REGION" -var "instance_type=$SIZE"
+              -var "name=$NAME" -var "region=$REGION" -var "instance_type=$SIZE" \
+              ${BOUNDARY:+-var "permissions_boundary_arn=$BOUNDARY"}
 
             IP=$(terraform output -raw public_ip)
             echo "Waiting for http://$IP/ to say the cluster is ready (K3s install, kubeconfig written)."
@@ -132,6 +143,7 @@ workflows:
         type: shell
         timeout: 1800
         params:
+          credential: [aws_oidc, aws_key]
           image: hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
           script: !tpl |
             set -eu
@@ -150,6 +162,7 @@ workflows:
             REF=cycloid-academy-cluster-v0.2.0
 
             if [ -n "${CYCLOID_OIDC_TOKEN:-}" ]; then
+              unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
               printf '%s' "$CYCLOID_OIDC_TOKEN" > /tmp/oidc-token
               export AWS_WEB_IDENTITY_TOKEN_FILE=/tmp/oidc-token
             fi
