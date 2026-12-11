@@ -1,6 +1,6 @@
-# C2 setup: lets one Cycloid credential deploy the Academy cluster in a TEST AWS account, with no
-# access key (decision D3). Cycloid signs a short-lived OIDC token for each run; AWS exchanges it
-# for the role created here.
+# C2 setup, second part: gives the role of one Cycloid credential what it needs to deploy the
+# Academy cluster in a TEST AWS account, with no access key (decision D3). Cycloid signs a
+# short-lived OIDC token for each run; AWS exchanges it for that role.
 #
 # Before this block, in Cycloid:
 #   1. enable the AWS plugin (Settings, Platform, Plugins);
@@ -8,58 +8,50 @@
 #      credential of type AWS (OIDC) with the Role ARN
 #      arn:aws:iam::<this account's ID>:role/cycloid-academy-deployer and an empty audience;
 #   3. link the Provider to the Environment (its Relations tab, "uses provider");
-#   4. read the audience and the subject of the tokens Cycloid signs for that credential. Until
-#      the credential's page shows them (asked of the Cycloid team, who gave this way on
-#      2026-12-10): start one deployment that uses the credential. It fails when AWS refuses the
-#      token, which is expected. Then open Settings, Audit log, the event runner:oidc_token_issued,
-#      and copy "audience" and "subject" from its Metadata. They carry the Workspace's ID, which
-#      is not the slug that Settings, General shows.
+#   4. on that credential, open Cloud trust setup (the credential's menu), choose Open AWS
+#      CloudShell in the TEST account, copy the panel's setup script, paste it and press Enter.
+#      Cycloid's script makes AWS trust this one credential: it creates the IAM OIDC identity
+#      provider of your Cycloid address and the role cycloid-academy-deployer with its trust
+#      policy, and ends with OK for each subject. The role has no permission yet.
 #
-# Then paste this block into AWS CloudShell, in the TEST account, after setting the four values
-# below. It creates:
+# Then paste this block into the same CloudShell. It never touches the identity provider nor the
+# role's trust policy, which stay Cycloid's. It creates:
 #   - the S3 bucket cycloid-academy-tfstate-<account> (versioned, encrypted, no public access);
-#   - the IAM OIDC identity provider of your Cycloid address, accepting this Workspace's audience;
 #   - the policy cycloid-academy-boundary: the most a cluster machine's role may ever be allowed;
-#   - the role cycloid-academy-deployer, which only this Workspace and this credential can take.
-#     It is limited to EC2 in REGION, cycloid-academy-* secrets in REGION, the state bucket, and
-#     the machines' roles (cycloid-academy-*-node), which it can only create with the boundary.
-# Run oidc-remove.sh to undo it. Running this twice is harmless: a second run with another
-# subject moves the role's trust to that credential. After it, start the deployment again.
+#   - the permissions of the role cycloid-academy-deployer (inline policy cycloid-academy): EC2 in
+#     REGION, cycloid-academy-* secrets in REGION, the state bucket, and the machines' roles
+#     (cycloid-academy-*-node), which it can only create with the boundary.
+# It stops without changing anything while the role does not exist. Running it twice is harmless.
+# Run oidc-remove.sh to undo it. After it, start the deployment again.
 
 REGION=eu-west-1
-CYCLOID_HOST=          # host of your Cycloid address, without https:// (for example cycloid.example.com)
-OIDC_AUDIENCE=         # "audience" of the event, as shown: cycloid:<host>:<Workspace ID>
-OIDC_SUBJECT=          # "subject" of the event, as shown: cycloid:<Workspace ID>:credential:<credential ID>
 
 (
 set -eu
-case "$CYCLOID_HOST" in
-  ''|*/*|*:*|*[!A-Za-z0-9.-]*) echo "CYCLOID_HOST: a host name only, without https:// or a path." >&2; exit 1 ;;
-esac
-UUID='[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
-printf '%s' "$OIDC_SUBJECT" | grep -Eq "^cycloid:${UUID}:credential:[A-Za-z0-9_-]+\$" || {
-  echo "OIDC_SUBJECT: copy the event's subject as shown: cycloid:<Workspace ID>:credential:<credential ID>, where the Workspace ID is a UUID, not the slug." >&2; exit 1; }
-case "$OIDC_AUDIENCE" in
-  ''|*[!A-Za-z0-9._:/-]*) echo "OIDC_AUDIENCE: copy the event's audience as shown, without quotes." >&2; exit 1 ;;
-esac
-# Unless the credential sets its own audience, Cycloid's audience names this host and the same
-# Workspace as the subject: a mismatch means the two values come from different places.
-WORKSPACE_ID=$(printf '%s' "$OIDC_SUBJECT" | cut -d: -f2)
-case "$OIDC_AUDIENCE" in
-  cycloid:*) [ "$OIDC_AUDIENCE" = "cycloid:${CYCLOID_HOST}:$WORKSPACE_ID" ] || {
-    echo "OIDC_AUDIENCE: expected cycloid:${CYCLOID_HOST}:$WORKSPACE_ID for this host and this subject. Copy both values from the same event, and check CYCLOID_HOST." >&2; exit 1; } ;;
-esac
-
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 BUCKET="cycloid-academy-tfstate-$ACCOUNT"
 ROLE=cycloid-academy-deployer
 BOUNDARY=cycloid-academy-boundary
 BOUNDARY_ARN="arn:aws:iam::${ACCOUNT}:policy/$BOUNDARY"
-PROVIDER_ARN="arn:aws:iam::${ACCOUNT}:oidc-provider/$CYCLOID_HOST"
-AUDIENCE=$OIDC_AUDIENCE
-SUBJECT=$OIDC_SUBJECT
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
+
+# --- The role comes from Cycloid's Cloud trust setup ----------------------------------------------
+if ! TRUST=$(aws iam get-role --role-name "$ROLE" --query Role.AssumeRolePolicyDocument \
+  --output json 2>"$TMP/err"); then
+  if grep -q NoSuchEntity "$TMP/err"; then
+    echo "The role $ROLE does not exist in account $ACCOUNT. Run the setup script of the credential's Cloud trust setup panel first, in this account (step 4 above). Nothing was changed." >&2
+  else
+    cat "$TMP/err" >&2
+    echo "Could not read the role $ROLE. Nothing was changed." >&2
+  fi
+  exit 1
+fi
+case "$TRUST" in
+  *sts:AssumeRoleWithWebIdentity*) ;;
+  *) echo "The role $ROLE trusts no OIDC identity provider: its trust policy has no sts:AssumeRoleWithWebIdentity statement. Run the setup script of the credential's Cloud trust setup panel first (step 4 above). Nothing was changed." >&2
+     exit 1 ;;
+esac
 
 # --- State bucket --------------------------------------------------------------------------------
 if ! aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
@@ -75,17 +67,6 @@ aws s3api put-public-access-block --bucket "$BUCKET" --public-access-block-confi
 aws s3api put-bucket-versioning --bucket "$BUCKET" --versioning-configuration Status=Enabled
 aws s3api put-bucket-encryption --bucket "$BUCKET" --server-side-encryption-configuration \
   '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"}}]}'
-
-# --- Cycloid as an OIDC identity provider --------------------------------------------------------
-# AWS reads https://$CYCLOID_HOST/.well-known/openid-configuration itself, so the address must
-# answer without a sign-in.
-if aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$PROVIDER_ARN" >/dev/null 2>&1; then
-  aws iam add-client-id-to-open-id-connect-provider \
-    --open-id-connect-provider-arn "$PROVIDER_ARN" --client-id "$AUDIENCE"
-else
-  aws iam create-open-id-connect-provider --url "https://$CYCLOID_HOST" \
-    --client-id-list "$AUDIENCE" --tags Key=cycloid-academy,Value=true >/dev/null
-fi
 
 # --- Permissions boundary of the machines' roles -------------------------------------------------
 # A cluster machine only writes its kubeconfig to its own secret. Whatever policy a machine's role
@@ -108,35 +89,7 @@ aws iam get-policy --policy-arn "$BOUNDARY_ARN" >/dev/null 2>&1 || aws iam creat
   --description "The most a Cycloid Academy cluster machine's role may be allowed" \
   --tags Key=cycloid-academy,Value=true >/dev/null
 
-# --- The role Cycloid's runs take ----------------------------------------------------------------
-# Trust: Cycloid's own template. AWS can test the audience (this Workspace) and the subject (this
-# credential), so the role pins both.
-cat > "$TMP/trust.json" <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": { "Federated": "$PROVIDER_ARN" },
-      "Action": "sts:AssumeRoleWithWebIdentity",
-      "Condition": {
-        "StringEquals": {
-          "${CYCLOID_HOST}:aud": "$AUDIENCE",
-          "${CYCLOID_HOST}:sub": "$SUBJECT"
-        }
-      }
-    }
-  ]
-}
-EOF
-if aws iam get-role --role-name "$ROLE" >/dev/null 2>&1; then
-  aws iam update-assume-role-policy --role-name "$ROLE" --policy-document "file://$TMP/trust.json"
-else
-  aws iam create-role --role-name "$ROLE" --assume-role-policy-document "file://$TMP/trust.json" \
-    --description "Deploys Cycloid Academy clusters from one Cycloid credential" \
-    --tags Key=cycloid-academy,Value=true >/dev/null
-fi
-
+# --- What the role may do -------------------------------------------------------------------------
 cat > "$TMP/policy.json" <<EOF
 {
   "Version": "2012-10-17",
@@ -198,7 +151,7 @@ EOF
 aws iam put-role-policy --role-name "$ROLE" --policy-name cycloid-academy \
   --policy-document "file://$TMP/policy.json"
 
-echo "Role ARN of the Cycloid credential: arn:aws:iam::${ACCOUNT}:role/$ROLE"
-echo "It trusts the audience $AUDIENCE and the subject $SUBJECT only."
+echo "The role arn:aws:iam::${ACCOUNT}:role/$ROLE can now deploy Academy clusters in $REGION."
+echo "Its trust policy is unchanged: Cycloid's Cloud trust setup decides who may take the role."
 echo "State bucket: $BUCKET in $REGION."
 )
