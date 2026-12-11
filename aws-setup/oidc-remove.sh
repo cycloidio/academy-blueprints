@@ -1,18 +1,21 @@
-# Removes what oidc-setup.sh created: the role cycloid-academy-deployer, the policy
-# cycloid-academy-boundary and the IAM OIDC identity provider of your Cycloid address.
-# Paste into AWS CloudShell, after setting CYCLOID_HOST to the value used in oidc-setup.sh.
+# Removes the role cycloid-academy-deployer (created by Cycloid's Cloud trust setup, given its
+# permissions by oidc-setup.sh) and the policy cycloid-academy-boundary. Paste into AWS CloudShell.
+# The IAM OIDC identity provider of your Cycloid address is kept, since other credentials of the
+# Workspace may use it. To remove it too (a test account that no Cycloid credential uses any
+# more), set CYCLOID_HOST.
 # Remove every Academy cluster first (Blueprint action "Remove the cluster"): their machines'
 # roles use the boundary, and the state bucket keeps their Terraform state. This block stops
 # without changing anything while a machine's role still uses the boundary. The bucket itself is
 # removed only when you set REMOVE_BUCKET=yes.
 
-CYCLOID_HOST=          # host of your Cycloid address, without https://
+CYCLOID_HOST=          # optional: host of your Cycloid address, without https://, to remove its identity provider
 REMOVE_BUCKET=no
 
 (
 set -eu
 case "$CYCLOID_HOST" in
-  ''|*/*|*:*|*[!A-Za-z0-9.-]*) echo "CYCLOID_HOST: a host name only, without https:// or a path." >&2; exit 1 ;;
+  '') ;;
+  */*|*:*|*[!A-Za-z0-9.-]*) echo "CYCLOID_HOST: a host name only, without https:// or a path." >&2; exit 1 ;;
 esac
 
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
@@ -42,7 +45,9 @@ if aws iam get-policy --policy-arn "$BOUNDARY_ARN" >/dev/null 2>&1; then
   echo "Removed the policy cycloid-academy-boundary."
 fi
 
-if aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$PROVIDER_ARN" >/dev/null 2>&1; then
+if [ -z "$CYCLOID_HOST" ]; then
+  echo "Kept the OIDC identity provider of your Cycloid address (CYCLOID_HOST is empty)."
+elif aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$PROVIDER_ARN" >/dev/null 2>&1; then
   aws iam delete-open-id-connect-provider --open-id-connect-provider-arn "$PROVIDER_ARN"
   echo "Removed the OIDC identity provider of $CYCLOID_HOST."
 fi
