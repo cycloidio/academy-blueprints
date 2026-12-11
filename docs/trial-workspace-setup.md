@@ -4,7 +4,7 @@ What Olivier does in Cycloid when he creates a trial workspace, before the teste
 Academy runbook "Provision a workspace" (cycloid-academy `specs/14-operations-runbooks.md` §2: "template of the
 track"). Walked on the alpha on 2026-11-24 (`docs/first-path-log.md`, T26 and T27).
 
-What a template cannot do (G26): it creates the teams only. The plugins, the catalog repository, its Blueprint sources
+What a template cannot do (G26): it creates the teams only. The plugins, the catalog repository, its Blueprint source
 and publishing are done by hand, in this order. Environments stay with the tester (C0); Providers and credentials too
 (C2, C3).
 
@@ -51,26 +51,42 @@ Repositories → Add → Git over HTTPS: `https://github.com/cycloidio/academy-b
 never into a file, a ticket or a message. Cycloid requires a token even for a public repository, and GitHub refuses a
 placeholder (T17).
 
-## 5. Add the two Blueprint sources
+## 5. Add the Blueprint source
 
-Settings → Catalog → Blueprints → Add Blueprint source, twice, on that repository:
+Settings → Catalog → Blueprints → Add Blueprint source, once, on that repository: branch `master`, folder `/`,
+owner team `Platform Team`, Auto-sync on, **no webhook**: Sync now and the daily check keep the drafts in step
+(decision 2026-11-20). One source on the repository's root, with one folder per Blueprint under it, is the layout Cycloid's
+documentation describes (decision 2026-12-10; two sources, one per folder, before).
 
-| Folder | Blueprint it brings | Owner team |
-|---|---|---|
-| `academy-cluster` | Academy cluster | Platform Team |
-| `academy-app-kubernetes` | Academy App (Kubernetes) | Development Team |
+The source brings every Blueprint of the repository. Then on each one: its row menu → **Edit Blueprint** →
+**Details** → **Ownership & access**, where the owner team stays editable on a Blueprint that comes from Git:
 
-One source per folder, never one source on `/`: that would also bring the folders that are not for testers (such as
-`academy-hello`, a test Blueprint). Branch `master` (`first-path` was merged into it on 2026-12-08). Auto-sync on, **no webhook**: Sync now and
-the daily check keep the drafts in step (decision 2026-11-20). Check: each source's scan finds one Blueprint.
+| Folder | Blueprint | Owner team | Visibility | Who can deploy |
+|---|---|---|---|---|
+| `academy-cluster` | Academy cluster | Platform Team | All teams in the tenant | Owner team |
+| `academy-app-kubernetes` | Academy App (Kubernetes) | Development Team | All teams in the tenant | Owner team |
+| `academy-hello` | Academy hello, a test Blueprint (not for testers) | Platform Team | All teams in the tenant | Whole workspace |
 
-## 6. Publish the two drafts
+These are the values of Olivier's workspace, read on 2026-12-10 (T50, T53). Not checked: what a Blueprint starts with
+when the source first brings it.
 
-Open each Blueprint and Publish (it cuts v1). Check: the two Blueprints show a published v1.
+Check: the source shows **Synced**, three Blueprints, no error.
+
+Later changes, as Cycloid's documentation gives them: a folder added to the repository shows as "New, not imported"
+until someone clicks **Import**; a folder removed from Git leaves its Blueprint in the catalog (seen: T50), where it is
+archived by hand, since a Blueprint has no delete (T51).
+
+## 6. Publish the drafts
+
+Open each Blueprint and Publish (it cuts v1). Check: Academy cluster and Academy App (Kubernetes) show a published
+version.
+
+`Academy hello` is the Blueprint that checks the runner of step 2 takes a step (T35): publish it for that check. It is
+published in Olivier's workspace.
 
 The repository brings no Environment Blueprint (removed 2026-12-08): in C0 the tester creates `dev` and `prod` with
-Environments → New environment, from the Environment Blueprint Cycloid itself provides, and chooses each one's type
-there.
+Environments → New environment, from **Platform Environment**, the Environment Blueprint provided at platform level
+(decision 2026-12-10), and chooses each one's type there.
 
 If a publish says "Credential type … is provided by the … plugin, which is not enabled for this tenant", step 3 was
 skipped: enable that plugin and publish again.
@@ -80,3 +96,7 @@ skipped: enable that plugin and publish again.
 - The GitHub plugin, for C1, linking repositories and pull request previews (C6, M8): in the alpha since 2026-12-08
   (T34). Not decided: whether Olivier enables it here in step 3, with the Kubernetes and AWS plugins, or the tester
   does in C1.
+- `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
+  of the workspace can deploy it.
+- The Workspace's promotion policy (Development, then Production, no Staging; decision 2026-12-10): created in
+  Olivier's workspace on 2026-12-10 (T52). Not decided: whether Olivier creates it here or the tester does in C0.
