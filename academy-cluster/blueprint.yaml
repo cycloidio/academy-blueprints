@@ -1,14 +1,17 @@
 # Academy cluster (C3): one machine on AWS running K3s, ready for apps deployed with Helm.
 #
-# STOPGAP (decision D1, docs/first-path-log.md): Cycloid's alpha runs no `terraform` step and
-# cannot take a Blueprint's files from Git yet. Until both ship, one `shell` step runs the
+# STOPGAP (decisions D1 and 2026-12-10, docs/first-path-log.md): one `shell` step runs the
 # official Terraform image, fetches this repository at a fixed tag, and applies
-# academy-cluster/terraform. Replace it with `terraform` steps once both are available.
+# academy-cluster/terraform. The alpha's build has a built-in `terraform` step (read in its code,
+# not tried: T47), which cannot take this module as it is (G34: the state backend settings, the
+# OIDC token, the variables, the Terraform version, where the code comes from). Replace this step
+# with `terraform` steps once the Cycloid team has answered on those points.
 #
 # AWS access: Cycloid's OIDC token when the AWS Provider linked to the Environment holds an
-# `aws-oidc` credential (D3, role created by aws-setup/oidc-setup.sh); otherwise an
-# `aws-access-key` credential, for Olivier's first tests only, never in a mission. Each step names
-# both in `credential`: a `shell` step is given only the credentials it names.
+# `aws-oidc` credential (D3). Its role is created and trusted by the script of the credential's
+# Cloud trust setup panel in Cycloid, then given its permissions by aws-setup/oidc-setup.sh (C2).
+# Otherwise an `aws-access-key` credential, for Olivier's first tests only, never in a mission.
+# Each step names both in `credential`: a `shell` step is given only the credentials it names.
 # Terraform state: the S3 bucket cycloid-academy-tfstate-<account> created in C2, in the cluster's region (D2).
 # The kubeconfig: the machine writes it to Secrets Manager; a person pastes it into the
 # Credentials tab of a "Kubernetes cluster" Provider linked to the Environments (Cycloid cannot
