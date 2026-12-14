@@ -81,6 +81,11 @@ archived by hand, since a Blueprint has no delete (T51).
 Open each Blueprint and Publish (it cuts v1). Check: Academy cluster and Academy App (Kubernetes) show a published
 version.
 
+After a later change in Git: **Sync now** on the source updates each Blueprint's draft and cuts no version. The
+source's list keeps showing the published versions, so nothing looks new there. Open the Blueprint (it shows
+**Draft** beside its published version) and **Publish**: that cuts the next version (seen 2026-12-14, T64). A
+Resource moves to it with **Edit** or **Upgrade**.
+
 `Academy hello` is the Blueprint that checks the runner of step 2 takes a step (T35): publish it for that check. It is
 published in Olivier's workspace.
 
