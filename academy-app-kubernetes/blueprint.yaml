@@ -13,6 +13,12 @@
 # - "Commit to deploy" defaults to HEAD, the latest commit of the repository's default branch,
 #   which the `resolve` step asks GitHub for (public repositories only); a full SHA can be pasted.
 # The helm step reports no address, so a small shell step returns it as a Resource property.
+#
+# Pull request previews (B20): the Blueprint declares `previews: true`. Its names in a shared
+# Environment already come from the Resource's slug (release, host). On a preview's run the
+# `resolve` step takes the build Cycloid carried into the property "Commit deployed" (the pull
+# request's head commit, from the Build references template `{sha}` of the Preview settings) and
+# ignores the form's commit: a build reference is carried on the property, never by a field.
 # The helm step runs `upgrade` without `--install`: "Deploy" installs, "Update" upgrades.
 
 # An app runs in an Environment (`dev`, then `prod` by promotion): its name is part of the address.
@@ -21,6 +27,7 @@ name: Academy App (Kubernetes)
 description: A service made from the academy-app template, deployed with Helm on the Academy cluster.
 
 environment_scope: required
+previews: true
 
 # Edit runs the Action named here; without it Edit would run `deploy` (helm install), and the
 # id `update` is reserved for the Action that fills this slot.
@@ -132,7 +139,7 @@ workflows:
         outputs: [app_ref]
         params:
           image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\ncommit=\"" + .fields.commit.value + "\"\nif [ \"$commit\" = HEAD ]; then\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! echo \"$commit\" | grep -Eq \"^[0-9a-f]{40}$\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public, or paste a full commit SHA in Commit to deploy.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
+          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\ncommit=\"" + .fields.commit.value + "\"\npreview=\"" + (.preview.slug // "") + "\"\ncarried=\"" + (.resource.properties.app_ref // "") + "\"\nif [ -n \"$preview\" ]; then\n  if ! echo \"$carried\" | grep -Eq \"^[0-9a-f]{40}$\"; then\n    echo \"This preview has no build to deploy. In the Preview settings of the app, set Build references to {sha}.\" >&2\n    exit 1\n  fi\n  commit=\"$carried\"\n  echo \"Preview $preview: the build of the pull request.\"\nelif [ \"$commit\" = HEAD ]; then\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! echo \"$commit\" | grep -Eq \"^[0-9a-f]{40}$\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public, or paste a full commit SHA in Commit to deploy.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
       - id: helm
         type: helm
         depends_on: [resolve]
@@ -161,7 +168,7 @@ workflows:
         outputs: [app_ref]
         params:
           image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\ncommit=\"" + .fields.commit.value + "\"\nif [ \"$commit\" = HEAD ]; then\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! echo \"$commit\" | grep -Eq \"^[0-9a-f]{40}$\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public, or paste a full commit SHA in Commit to deploy.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
+          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\ncommit=\"" + .fields.commit.value + "\"\npreview=\"" + (.preview.slug // "") + "\"\ncarried=\"" + (.resource.properties.app_ref // "") + "\"\nif [ -n \"$preview\" ]; then\n  if ! echo \"$carried\" | grep -Eq \"^[0-9a-f]{40}$\"; then\n    echo \"This preview has no build to deploy. In the Preview settings of the app, set Build references to {sha}.\" >&2\n    exit 1\n  fi\n  commit=\"$carried\"\n  echo \"Preview $preview: the build of the pull request.\"\nelif [ \"$commit\" = HEAD ]; then\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! echo \"$commit\" | grep -Eq \"^[0-9a-f]{40}$\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public, or paste a full commit SHA in Commit to deploy.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
       - id: helm
         type: helm
         depends_on: [resolve]
