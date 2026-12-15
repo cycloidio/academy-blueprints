@@ -1,0 +1,1 @@
+{"resource":{"slug":"my-service-pr-1","properties":{"app_ref":"2222222222222222222222222222222222222222"}},"environment":{"slug":"previews"},"preview":{"slug":"pr-1","number":1},"fields":{"repository":{"value":"acme/my-service"},"commit":{"value":"HEAD"},"hostname_suffix":{"value":"203.0.113.10.sslip.io"},"message":{"value":"Hello"},"replicas":{"value":3}}}
