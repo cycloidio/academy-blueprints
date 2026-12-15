@@ -20,6 +20,14 @@
 # request's head commit, from the Build references template `{sha}` of the Preview settings) and
 # ignores the form's commit: a build reference is carried on the property, never by a field.
 # The helm step runs `upgrade` without `--install`: "Deploy" installs, "Update" upgrades.
+#
+# Day-2 action "Scale" (B21): one field, "Instances", 1 to 3. It upgrades the release with the
+# same chart (the commit in the property "Commit deployed") and the chart's `replicaCount`.
+# Its form asks nothing else: Cycloid keeps one set of answers per Resource and a run gets all of
+# them, so the workflow reads the repository, the cluster and the message answered at Deploy or
+# Edit as `.fields.<id>.value`. For the same reason "Deploy" and "Update" read the instances
+# answered in "Scale" (1 when it was never run), so that an Edit keeps the scale. A pull request
+# preview always runs one instance. The last step writes the count as the property "Instances".
 
 # An app runs in an Environment (`dev`, then `prod` by promotion): its name is part of the address.
 id: academy-app
@@ -50,6 +58,9 @@ relations:
 property_schema:
   - { id: url, name: App address, type: string, display: catalog }
   - { id: app_ref, name: Commit deployed, type: string, display: catalog, promotes_as: app_ref }
+  # A step output is text. The id differs from the field `replicas` on purpose: a day-2 form is
+  # also filled from a property that has the id of one of its fields.
+  - { id: instances, name: Instances, type: string, display: catalog }
 
 actions:
   - id: deploy
@@ -126,6 +137,19 @@ actions:
           name: Message
           description: The title of the page.
           default: Hello from Cycloid Academy
+  - id: scale
+    name: Scale
+    trigger: manual
+    workflow: scale
+    form:
+      content:
+        - id: replicas
+          type: { integer: { min: 1, max: 3 } }
+          name: Instances
+          description: How many copies of the app run at the same time. The platform team allows 1 to 3.
+          required: true
+          values: [1, 2, 3]
+          default: 1
   - id: destroy
     name: Remove
     trigger: manual
@@ -154,13 +178,14 @@ workflows:
             ingress.host: !jq '.resource.slug + "-" + (.environment.slug // "none") + "." + .fields.hostname_suffix.value'
             environment: !jq '.environment.slug // "none"'
             message: !jq '.fields.message.value'
+            replicaCount: !jq '(if (.preview.slug // "") != "" then 1 else (.fields.replicas.value // 1) end) | tostring'
       - id: address
         type: shell
         depends_on: [helm]
-        outputs: [url]
+        outputs: [url, instances]
         params:
           image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-          script: !jq '"set -eu\necho \"url=http://" + .resource.slug + "-" + (.environment.slug // "none") + "." + .fields.hostname_suffix.value + "/\" >> \"$CYCLOID_OUTPUT\""'
+          script: !jq '"set -eu\necho \"url=http://" + .resource.slug + "-" + (.environment.slug // "none") + "." + .fields.hostname_suffix.value + "/\" >> \"$CYCLOID_OUTPUT\"\necho \"instances=" + ((if (.preview.slug // "") != "" then 1 else (.fields.replicas.value // 1) end) | tostring) + "\" >> \"$CYCLOID_OUTPUT\""'
   update:
     steps:
       - id: resolve
@@ -183,13 +208,37 @@ workflows:
             ingress.host: !jq '.resource.slug + "-" + (.environment.slug // "none") + "." + .fields.hostname_suffix.value'
             environment: !jq '.environment.slug // "none"'
             message: !jq '.fields.message.value'
+            replicaCount: !jq '(if (.preview.slug // "") != "" then 1 else (.fields.replicas.value // 1) end) | tostring'
       - id: address
         type: shell
         depends_on: [helm]
-        outputs: [url]
+        outputs: [url, instances]
         params:
           image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-          script: !jq '"set -eu\necho \"url=http://" + .resource.slug + "-" + (.environment.slug // "none") + "." + .fields.hostname_suffix.value + "/\" >> \"$CYCLOID_OUTPUT\""'
+          script: !jq '"set -eu\necho \"url=http://" + .resource.slug + "-" + (.environment.slug // "none") + "." + .fields.hostname_suffix.value + "/\" >> \"$CYCLOID_OUTPUT\"\necho \"instances=" + ((if (.preview.slug // "") != "" then 1 else (.fields.replicas.value // 1) end) | tostring) + "\" >> \"$CYCLOID_OUTPUT\""'
+  scale:
+    steps:
+      - id: helm
+        type: helm
+        timeout: 300
+        params:
+          credential: cluster
+          command: upgrade
+          release: !jq '.resource.slug'
+          namespace: cycloid-academy
+          chart: !jq '"oci://ghcr.io/" + (((.fields.repository.value // "") | split("/") | .[0]) // "") + "/charts/" + (((.fields.repository.value // "") | split("/") | .[1]) // "") + ":0.1.0-g" + (.resource.properties.app_ref // "")'
+          values:
+            ingress.host: !jq '.resource.slug + "-" + (.environment.slug // "none") + "." + (.fields.hostname_suffix.value // "")'
+            environment: !jq '.environment.slug // "none"'
+            message: !jq '.fields.message.value // ""'
+            replicaCount: !jq '.fields.replicas.value | tostring'
+      - id: instances
+        type: shell
+        depends_on: [helm]
+        outputs: [instances]
+        params:
+          image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+          script: !jq '"set -eu\necho \"The app now runs with " + (.fields.replicas.value | tostring) + " instance(s).\"\necho \"instances=" + (.fields.replicas.value | tostring) + "\" >> \"$CYCLOID_OUTPUT\""'
   destroy:
     steps:
       - id: helm

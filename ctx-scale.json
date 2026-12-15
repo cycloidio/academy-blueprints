@@ -1,0 +1,1 @@
+{"resource":{"slug":"my-service","properties":{"app_ref":"1111111111111111111111111111111111111111","url":"http://x/"}},"environment":{"slug":"dev"},"fields":{"repository":{"value":"acme/my-service"},"commit":{"value":"HEAD"},"hostname_suffix":{"value":"203.0.113.10.sslip.io"},"message":{"value":"Hello"},"replicas":{"value":2}}}
