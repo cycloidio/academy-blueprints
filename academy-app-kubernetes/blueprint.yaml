@@ -10,25 +10,23 @@
 # Form (decision 2026-12-14, docs/first-path-log.md B18, B19):
 # - "Cluster" is a picker over the "App hostname suffix" that each Academy cluster's run wrote
 #   (form source `resource_output`); typing stays possible when the list is empty.
-# - "Commit to deploy" defaults to HEAD, the latest commit of the repository's default branch,
-#   which the `resolve` step asks GitHub for (public repositories only); a full SHA can be pasted.
 # The helm step reports no address, so a small shell step returns it as a Resource property.
 #
-# Pull request previews (B20): the Blueprint declares `previews: true`. Its names in a shared
-# Environment already come from the Resource's slug (release, host). On a preview's run the
-# `resolve` step takes the build Cycloid carried into the property "Commit deployed" (the pull
-# request's head commit, from the Build references template `{sha}` of the Preview settings) and
-# ignores the form's commit: a build reference is carried on the property, never by a field.
-# The helm step runs `upgrade` without `--install`: "Deploy" installs, "Update" upgrades.
-#
-# Promotion (B24): Cycloid carries the commit that runs in the previous stage into "Commit deployed"
-# of the target before its run, and gives the run no other sign that it is a promotion. The
-# `resolve` step therefore compares "Commit deployed" with the hidden property `ran_ref`, which only
-# this Resource's own runs write: when they differ, or on the first run of a Resource that already
-# holds a commit, the commit was carried and it is deployed, whatever "Commit to deploy" says.
-# A workaround for the form's commit field: Cycloid's own model has no such field ("a build
-# reference is never a field"); to confirm with the Cycloid team. "Scale" upgrades with the commit
-# the last run deployed.
+# Which commit runs (B25, decision 2026-12-15): the form does not ask. The build lives on the
+# Resource, in the property "Commit deployed" (`promotes_as`), as in Cycloid's model: "a build
+# reference is never a field". "Deploy" and "Update" deploy the commit that property holds; when
+# it is empty, on the first deploy of a new app, the `resolve` step asks GitHub for the latest
+# commit of the repository's default branch (public repositories only). Cycloid writes the
+# property itself before the run in two cases, and the run then needs no special case:
+# - a pull request preview (B20; the Blueprint declares `previews: true`): the pull request's
+#   head commit, from the Build references template `{sha}` of the Preview settings. Its names in
+#   a shared Environment already come from the Resource's slug (release, host);
+# - a promotion: the commit that runs in the previous stage.
+# The day-2 action "Deploy latest commit" brings a new build: it asks GitHub for the latest commit
+# of the default branch, upgrades the release and writes the property. It has no form. It stands
+# in for what a team's CI does once a build is published, writing the build on the Resource
+# through Cycloid's API, which the alpha does not open to GitHub yet (G20).
+# The helm step runs `upgrade` without `--install`: "Deploy" installs, the others upgrade.
 #
 # Day-2 action "Scale" (B21, B22): one field, "Replicas", 1 to 3. It upgrades the release with the
 # same chart (the commit in the property "Commit deployed") and the chart's `replicaCount`.
@@ -67,9 +65,6 @@ relations:
 property_schema:
   - { id: url, name: App address, type: string, display: catalog }
   - { id: app_ref, name: Commit deployed, type: string, display: catalog, promotes_as: app_ref }
-  # What this Resource's own runs last deployed. Only they write it, so a "Commit deployed" that
-  # differs from it was written by Cycloid: a build carried by a promotion (B24).
-  - { id: ran_ref, name: Commit last deployed by a run, type: string, display: hidden }
   # A step output is text. The id differs from the field `replicas` on purpose: a day-2 form is
   # also filled from a property that has the id of one of its fields.
   - { id: replica_count, name: Replicas, type: string, display: catalog }
@@ -86,12 +81,6 @@ actions:
           name: GitHub repository
           description: owner/name of the service's repository, in lowercase, for example cycloidio/academy-app.
           required: true
-        - id: commit
-          type: { string: { pattern: '^(HEAD|[0-9a-f]{40})$' } }
-          name: Commit to deploy
-          description: HEAD deploys the latest commit of the repository's default branch. To deploy another one, paste its full commit SHA (40 characters). Its CI run must be green. A promotion deploys the commit it carries, whatever this field says.
-          required: true
-          default: HEAD
         - id: hostname_suffix
           type: { string: { pattern: '^[0-9]{1,3}(\.[0-9]{1,3}){3}\.sslip\.io$' } }
           name: Cluster
@@ -123,12 +112,6 @@ actions:
           name: GitHub repository
           description: owner/name of the service's repository, in lowercase, for example cycloidio/academy-app.
           required: true
-        - id: commit
-          type: { string: { pattern: '^(HEAD|[0-9a-f]{40})$' } }
-          name: Commit to deploy
-          description: HEAD deploys the latest commit of the repository's default branch. To deploy another one, paste its full commit SHA (40 characters). Its CI run must be green. A promotion deploys the commit it carries, whatever this field says.
-          required: true
-          default: HEAD
         - id: hostname_suffix
           type: { string: { pattern: '^[0-9]{1,3}(\.[0-9]{1,3}){3}\.sslip\.io$' } }
           name: Cluster
@@ -149,6 +132,11 @@ actions:
           name: Message
           description: The title of the page.
           default: Hello from Cycloid Academy
+  # No form: Cycloid asks "Run Deploy latest commit on <name>?".
+  - id: deploy_latest
+    name: Deploy latest commit
+    trigger: manual
+    workflow: deploy_latest
   - id: scale
     name: Scale
     trigger: manual
@@ -172,10 +160,10 @@ workflows:
     steps:
       - id: resolve
         type: shell
-        outputs: [app_ref, ran_ref]
+        outputs: [app_ref]
         params:
           image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\ncommit=\"" + .fields.commit.value + "\"\npreview=\"" + (.preview.slug // "") + "\"\ncarried=\"" + (.resource.properties.app_ref // "") + "\"\nran=\"" + (.resource.properties.ran_ref // "") + "\"\nfirst=1\nis_sha() { echo \"$1\" | grep -Eq \"^[0-9a-f]{40}$\"; }\nif [ -n \"$preview\" ]; then\n  if ! is_sha \"$carried\"; then\n    echo \"This preview has no build to deploy. In the Preview settings of the app, set Build references to {sha}.\" >&2\n    exit 1\n  fi\n  commit=\"$carried\"\n  echo \"Preview $preview: the build of the pull request.\"\nelif is_sha \"$carried\" && [ \"$carried\" != \"$ran\" ] && { [ -n \"$ran\" ] || [ \"$first\" = 1 ]; }; then\n  commit=\"$carried\"\n  echo \"Promotion: the commit carried to this Resource, whatever Commit to deploy says.\"\nelif [ \"$commit\" = HEAD ]; then\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! is_sha \"$commit\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public, or paste a full commit SHA in Commit to deploy.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\"\necho \"ran_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
+          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\npreview=\"" + (.preview.slug // "") + "\"\nstored=\"" + (.resource.properties.app_ref // "") + "\"\nis_sha() { echo \"$1\" | grep -Eq \"^[0-9a-f]{40}$\"; }\nif [ -n \"$preview\" ] && ! is_sha \"$stored\"; then\n  echo \"This preview has no build to deploy. In the Preview settings of the app, set Build references to {sha}.\" >&2\n  exit 1\nfi\nif [ -n \"$preview\" ]; then\n  commit=\"$stored\"\n  echo \"Preview $preview: the build of the pull request.\"\nelif is_sha \"$stored\"; then\n  commit=\"$stored\"\n  echo \"The commit this Resource holds in Commit deployed. For a newer one, run the action Deploy latest commit.\"\nelse\n  echo \"No commit on this Resource yet: the latest commit of the default branch.\"\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! is_sha \"$commit\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
       - id: helm
         type: helm
         depends_on: [resolve]
@@ -202,10 +190,10 @@ workflows:
     steps:
       - id: resolve
         type: shell
-        outputs: [app_ref, ran_ref]
+        outputs: [app_ref]
         params:
           image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\ncommit=\"" + .fields.commit.value + "\"\npreview=\"" + (.preview.slug // "") + "\"\ncarried=\"" + (.resource.properties.app_ref // "") + "\"\nran=\"" + (.resource.properties.ran_ref // "") + "\"\nfirst=0\nis_sha() { echo \"$1\" | grep -Eq \"^[0-9a-f]{40}$\"; }\nif [ -n \"$preview\" ]; then\n  if ! is_sha \"$carried\"; then\n    echo \"This preview has no build to deploy. In the Preview settings of the app, set Build references to {sha}.\" >&2\n    exit 1\n  fi\n  commit=\"$carried\"\n  echo \"Preview $preview: the build of the pull request.\"\nelif is_sha \"$carried\" && [ \"$carried\" != \"$ran\" ] && { [ -n \"$ran\" ] || [ \"$first\" = 1 ]; }; then\n  commit=\"$carried\"\n  echo \"Promotion: the commit carried to this Resource, whatever Commit to deploy says.\"\nelif [ \"$commit\" = HEAD ]; then\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! is_sha \"$commit\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public, or paste a full commit SHA in Commit to deploy.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\"\necho \"ran_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
+          script: !jq '"set -eu\nrepository=\"" + .fields.repository.value + "\"\npreview=\"" + (.preview.slug // "") + "\"\nstored=\"" + (.resource.properties.app_ref // "") + "\"\nis_sha() { echo \"$1\" | grep -Eq \"^[0-9a-f]{40}$\"; }\nif [ -n \"$preview\" ] && ! is_sha \"$stored\"; then\n  echo \"This preview has no build to deploy. In the Preview settings of the app, set Build references to {sha}.\" >&2\n  exit 1\nfi\nif [ -n \"$preview\" ]; then\n  commit=\"$stored\"\n  echo \"Preview $preview: the build of the pull request.\"\nelif is_sha \"$stored\"; then\n  commit=\"$stored\"\n  echo \"The commit this Resource holds in Commit deployed. For a newer one, run the action Deploy latest commit.\"\nelse\n  echo \"No commit on this Resource yet: the latest commit of the default branch.\"\n  commit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nfi\nif ! is_sha \"$commit\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
       - id: helm
         type: helm
         depends_on: [resolve]
@@ -228,6 +216,30 @@ workflows:
         params:
           image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
           script: !jq '"set -eu\necho \"url=http://" + .resource.slug + "-" + (.environment.slug // "none") + "." + .fields.hostname_suffix.value + "/\" >> \"$CYCLOID_OUTPUT\"\necho \"replica_count=" + ((if (.preview.slug // "") != "" then 1 else (.fields.replicas.value // 1) end) | tostring) + "\" >> \"$CYCLOID_OUTPUT\""'
+  # The values are the answers stored on the Resource (see "Scale" above), the commit is new.
+  deploy_latest:
+    steps:
+      - id: resolve
+        type: shell
+        outputs: [app_ref]
+        params:
+          image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+          script: !jq '"set -eu\nrepository=\"" + (.fields.repository.value // "") + "\"\npreview=\"" + (.preview.slug // "") + "\"\nis_sha() { echo \"$1\" | grep -Eq \"^[0-9a-f]{40}$\"; }\nif [ -n \"$preview\" ]; then\n  echo \"A preview follows its pull request. Push to the pull request to change what it runs.\" >&2\n  exit 1\nfi\ncommit=$(wget -qO- --header \"Accept: application/vnd.github.sha\" \"https://api.github.com/repos/$repository/commits/HEAD\" || true)\nif ! is_sha \"$commit\"; then\n  echo \"Could not read the latest commit of $repository on GitHub. Check the repository name and that it is public.\" >&2\n  exit 1\nfi\necho \"Deploying commit $commit of $repository, the latest of its default branch.\"\necho \"app_ref=$commit\" >> \"$CYCLOID_OUTPUT\""'
+      - id: helm
+        type: helm
+        depends_on: [resolve]
+        timeout: 300
+        params:
+          credential: cluster
+          command: upgrade
+          release: !jq '.resource.slug'
+          namespace: cycloid-academy
+          chart: !jq '"oci://ghcr.io/" + (((.fields.repository.value // "") | split("/") | .[0]) // "") + "/charts/" + (((.fields.repository.value // "") | split("/") | .[1]) // "") + ":0.1.0-g" + .steps.resolve.outputs.app_ref'
+          values:
+            ingress.host: !jq '.resource.slug + "-" + (.environment.slug // "none") + "." + (.fields.hostname_suffix.value // "")'
+            environment: !jq '.environment.slug // "none"'
+            message: !jq '.fields.message.value // ""'
+            replicaCount: !jq '(.fields.replicas.value // 1) | tostring'
   scale:
     steps:
       - id: helm
@@ -238,7 +250,7 @@ workflows:
           command: upgrade
           release: !jq '.resource.slug'
           namespace: cycloid-academy
-          chart: !jq '"oci://ghcr.io/" + (((.fields.repository.value // "") | split("/") | .[0]) // "") + "/charts/" + (((.fields.repository.value // "") | split("/") | .[1]) // "") + ":0.1.0-g" + (.resource.properties.ran_ref // .resource.properties.app_ref // "")'
+          chart: !jq '"oci://ghcr.io/" + (((.fields.repository.value // "") | split("/") | .[0]) // "") + "/charts/" + (((.fields.repository.value // "") | split("/") | .[1]) // "") + ":0.1.0-g" + (.resource.properties.app_ref // "")'
           values:
             ingress.host: !jq '.resource.slug + "-" + (.environment.slug // "none") + "." + (.fields.hostname_suffix.value // "")'
             environment: !jq '.environment.slug // "none"'
