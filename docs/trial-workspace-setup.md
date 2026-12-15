@@ -89,7 +89,8 @@ Resource moves to it with **Edit** or **Upgrade**.
 `Academy hello` is the Blueprint that checks the runner of step 2 takes a step (T35): publish it for that check. It is
 published in Olivier's workspace.
 
-The repository brings no Environment Blueprint (removed 2026-12-08): in C0 the tester creates `dev` and `prod` with
+The repository brings no Environment Blueprint (removed 2026-12-08): in C0 the tester creates `dev`, `prod` and a third
+Environment for pull request previews (type Sandbox; decision 2026-12-15 in `first-path-log.md`) with
 Environments → New environment, from **Platform Environment**, the Environment Blueprint provided at platform level
 (decision 2026-12-10), and chooses each one's type there.
 
