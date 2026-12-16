@@ -67,9 +67,9 @@ sub-folders is not walked. The whole list was never walked as one pass on a new 
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
   of the workspace can deploy it.
 - Whether the tester, as Owner of the workspace, is also placed in `Platform Team`.
-- Setting the **Team lead** of `Development Team` is the tester's act, not a task here: it is done in the mission
-  where a colleague can be invited into that team (decisions 2026-12-16). To confirm: whether the lead is that
-  colleague or the tester.
+- Setting the **Team lead** of `Development Team` is the tester's act, not a task here: in the mission where a
+  developer can be invited into that team, the tester sets that developer as its Team lead (decisions 2026-12-16).
+  Open: who answers an approval when nobody is invited.
 - Blueprint ids: the Blueprints keep `academy-cluster` and `academy-app`. Names by cloud, stack and flavour are
   proposed for the day a second flavour arrives, and not decided.
 - The tag inside the cluster Blueprint, which pins its Terraform files: whether it stays, now that nothing else here
