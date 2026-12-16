@@ -7,6 +7,11 @@ workspace" (cycloid-academy `specs/14-operations-runbooks.md` §2: "template of 
 on the alpha on 2026-11-24 (`docs/first-path-log.md`, T26 to T28); steps 7 to 9 were walked by Olivier as the tester's
 C0, before they became Cycloid's.
 
+**Rule (2026-12-16, Olivier): this guide is updated in real time.** Every decision or walk that changes what Cycloid
+prepares in a trial workspace is written here in the same change as the plan and the log, never afterwards. A mission
+that relies on something being in place, C0 above all, is not up to date until this guide has the step that puts it
+there.
+
 What a template cannot do (G26): it creates the teams only. The plugins, the catalog (its repository, its Blueprint
 source, the publishing), the Environments, the rights on them and the promotion policy are done by hand, in this
 order. What stays with the tester: the service's repository (C1), Providers and credentials (C2, C3).
@@ -188,4 +193,5 @@ Check, signed in as that account (T61): the workspace switcher says **Developer*
 - Who publishes a later version of the Blueprints in a trial workspace that is already running: a sync updates the
   drafts only (step 6), and publishing is done in each workspace.
 - Which team the tester, as Owner of the workspace, is placed in.
-- The Academy runbook (cycloid-academy `specs/14-operations-runbooks.md` §2) does not name this guide yet.
+- The Academy runbook's pointer to this guide (cycloid-academy `specs/14-operations-runbooks.md` §2, step 2) is
+  written and waits for its merge there.
