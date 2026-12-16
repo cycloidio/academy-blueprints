@@ -20,17 +20,27 @@ blueprintSources:
     folder: blueprints/checks
     ownerTeam: Platform Team
 
-# The Blueprints to publish. `folder` is the Blueprint's folder, from the repository's root.
+# The Blueprints to publish. `folder` is the Blueprint's folder, from the repository's root; `id` is the one in
+# its blueprint.yaml; `visibility` and `whoCanDeploy` are set on the Blueprint, as Cycloid words them.
 blueprints:
   - folder: blueprints/infra/aws-kubernetes/kubernetes-vm
+    id: academy-cluster
     name: Academy cluster
     ownerTeam: Platform Team
+    visibility: All teams in the tenant
+    whoCanDeploy: Owner team
   - folder: blueprints/app/kubernetes/academy-app
+    id: academy-app
     name: Academy App (Kubernetes)
     ownerTeam: Development Team
+    visibility: All teams in the tenant
+    whoCanDeploy: Owner team
   - folder: blueprints/checks/academy-hello
+    id: academy-hello
     name: Academy hello
     ownerTeam: Platform Team
+    visibility: All teams in the tenant
+    whoCanDeploy: Whole workspace
     test: true
 
 # Cycloid's preparation tasks, in order. An id is never renamed and never reused.
@@ -42,6 +52,9 @@ tasks:
     title: Create the workspace from the template
     file: runbooks/workspace/any.md
     academyTask: tenantCreated
+  - id: teams
+    title: Check the teams
+    file: runbooks/teams/any.md
   - id: runner
     title: Get the workspace's jobs run
     file: runbooks/runner/any.md

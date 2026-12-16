@@ -5,7 +5,6 @@ content of [`trial-workspace-template.json`](https://github.com/cycloidio/academ
 `Platform Team` and `Development Team` under it. No label groups. `blueprintRefs` stays empty: it only checks that
 Blueprints exist and adds none, so a new workspace would report ours as missing.
 
-What a template cannot do (G26): it creates the teams only. Everything else is done by
-hand, in the tasks that follow.
+What a template cannot do: it creates the teams only. Everything else is done by hand, in the tasks that follow.
 
 Check: the Admin Panel lists the template "Academy Build".

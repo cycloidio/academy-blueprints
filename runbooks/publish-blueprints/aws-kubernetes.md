@@ -1,6 +1,6 @@
 Open each Blueprint and **Publish** (it cuts v1).
 
-`Academy hello` is the Blueprint that checks the runner takes a step (T35): publish it for that check. Not decided:
+`Academy hello` is the Blueprint that checks the runner takes a step: publish it for that check. Not decided:
 whether it stays published once the runner is checked. As it is, every member of the workspace can deploy it.
 
 If a publish says "Credential type … is provided by the … plugin, which is not enabled for this tenant", the plugins
@@ -12,7 +12,7 @@ Check: Academy cluster and Academy App (Kubernetes) show a published version.
 
 **Sync now** on the source updates each Blueprint's draft and cuts no version. The source's list keeps showing the
 published versions, so nothing looks new there. Open the Blueprint (it shows **Draft** beside its published version)
-and **Publish**: that cuts the next version (seen 2026-12-14, T64). A Resource moves to it with **Edit** or
+and **Publish**: that cuts the next version (seen 2026-12-14). A Resource moves to it with **Edit** or
 **Upgrade**.
 
 After activation Cycloid publishes nothing more in the workspace. The sources follow `master` with Auto-sync on, so a

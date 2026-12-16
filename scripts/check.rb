@@ -8,7 +8,7 @@ errors = []
 ACADEMY_TASKS = %w[tenantCreated runnerContainer].freeze
 TASK_KEYS = %w[id title file academyTask].freeze
 SOURCE_KEYS = %w[repository branch folder ownerTeam].freeze
-BLUEPRINT_KEYS = %w[folder name ownerTeam test].freeze
+BLUEPRINT_KEYS = %w[folder id name ownerTeam visibility whoCanDeploy test].freeze
 TOP_KEYS = %w[format git cloud stack blueprintSources blueprints tasks].freeze
 
 # Every Blueprint of the repository, by id: an id is unique.
@@ -27,6 +27,7 @@ def text_errors(file, body)
   prose = body.gsub(/```.*?```/m, "").gsub(/`[^`\n]*`/, "")
   found << "#{file}: holds an image" if prose =~ /!\[/
   found << "#{file}: holds raw HTML" if prose =~ %r{</?[a-zA-Z][^>\n]*>}
+  found << "#{file}: names the walk log (#{prose[/\b[TG]\d+\b/]})" if prose =~ /\b[TG]\d+\b/
   prose.scan(/\]\(([^)\s]+)/).flatten.each do |link|
     found << "#{file}: link #{link} is not absolute" unless link.start_with?("https://")
   end
@@ -60,7 +61,8 @@ setups.each do |file|
   blueprints.each do |b|
     path = b["folder"].to_s
     (b.keys - BLUEPRINT_KEYS).each { |k| errors << "#{file}: unknown field #{k} in a Blueprint" }
-    %w[folder name ownerTeam].each { |k| errors << "#{file}: a Blueprint has no #{k}" unless b[k] }
+    %w[folder id name ownerTeam visibility whoCanDeploy].each { |k| errors << "#{file}: a Blueprint has no #{k}" unless b[k] }
+    errors << "#{file}: id #{b["id"]} is not the id of #{path}" unless ids[b["id"]] == path
     errors << "#{file}: #{path} has no blueprint.yaml" unless File.file?("#{path}/blueprint.yaml")
     errors << "#{file}: #{path} is not directly under one of the sources" unless folders.include?(File.dirname(path))
   end

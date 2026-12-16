@@ -4,7 +4,7 @@ This task and the two that follow publish the Academy's catalog before the works
 Repositories → Add → Git over HTTPS: `https://github.com/cycloidio/academy-blueprints`, with the shared read-only token
 (the Cycloid service account's GitHub token, "Public repositories (read-only)"). Type the token only into this form,
 never into a file, a ticket or a message. Cycloid requires a token even for a public repository, and GitHub refuses a
-placeholder (T17).
+placeholder.
 
 The repository is the same whatever the tester's Git provider: it is Cycloid's, not theirs.
 

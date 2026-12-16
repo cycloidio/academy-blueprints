@@ -1,4 +1,4 @@
-Two acts for each team on each Environment (T30, T67):
+Two acts for each team on each Environment:
 
 - the deploy right: the Environment's **Access** tab → **Who can deploy here** → **Add assignment** → Team, then a
   role;
@@ -12,7 +12,7 @@ Two acts for each team on each Environment (T30, T67):
 | the preview Environment | none | Deployer | `Development Team` |
 
 `Development Team` is Deployer on `prod` so that Developers release without the Platform team (decisions of 2026-12-15
-and 2026-12-16; walked T83). What keeps a direct deploy out of `prod` is the promotion policy of the next task, not
+and 2026-12-16; walked). What keeps a direct deploy out of `prod` is the promotion policy of the next task, not
 the rights.
 
 Check: each Environment's **Access** tab shows these assignments, and no team is marked **Not eligible**.

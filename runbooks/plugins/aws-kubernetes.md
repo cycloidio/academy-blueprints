@@ -5,7 +5,7 @@ Settings → Platform → Plugins → **Kubernetes** → Enable, and approve its
 - AWS: the tester adds AWS credentials and a Provider; the AWS credential types do not exist in the workspace without
   the plugin.
 
-Not decided: who enables the plugin of the tester's Git provider (GitHub, in the alpha since 2026-12-08, T34), which
+Not decided: who enables the plugin of the tester's Git provider (GitHub, in the alpha since 2026-12-08), which
 linking repositories and pull request previews need: Cycloid here, or the tester when they connect their Git.
 
 Check: both show as Enabled on Settings → Platform → Plugins.

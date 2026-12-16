@@ -12,6 +12,6 @@ On the preview Environment, once created: the **Resource expiry** card of its **
 maximum, both saved (3 and 7 days as walked). Only then does the card say "Pull request previews can be deployed here,
 and expire within these limits." Its name is to settle: `previews` in the plan, `sandbox` as walked.
 
-Walked (T32, T33; the preview Environment on 2026-12-14, T67).
+Walked; the preview Environment on 2026-12-14.
 
 Check: Environments lists the three, each with its type.

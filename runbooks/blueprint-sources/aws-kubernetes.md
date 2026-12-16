@@ -22,7 +22,7 @@ Then on each Blueprint: its row menu → **Edit Blueprint** → **Details** → 
 | Academy App (Kubernetes) | Development Team | All teams in the tenant | Owner team |
 | Academy hello | Platform Team | All teams in the tenant | Whole workspace |
 
-These are the values of the workspace used for the walks, read on 2026-12-10 (T50, T53), when one source on the
+These are the values of the workspace used for the walks, read on 2026-12-10, when one source on the
 repository's root brought the three Blueprints and the owner team was set by hand on each.
 
 **Not walked with this layout** (decision 2026-12-16): a source on a folder below the root, and whether the source's
@@ -31,5 +31,5 @@ owner team gives each Blueprint the right owner at import. Check the owner on ea
 Check: each source shows **Synced**, with no error; the catalog lists the three Blueprints.
 
 Later changes, as Cycloid's documentation gives them: a folder added under a source's root shows as "New, not
-imported" until someone clicks **Import**; a folder removed from Git leaves its Blueprint in the catalog (seen: T50),
-where it is archived by hand, since a Blueprint has no delete (T51).
+imported" until someone clicks **Import**; a folder removed from Git leaves its Blueprint in the catalog (seen),
+where it is archived by hand, since a Blueprint has no delete.

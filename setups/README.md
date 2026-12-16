@@ -27,11 +27,11 @@ with its date and a link here. So `master` holds only what staff can follow.
 | `format` | `1` |
 | `git`, `cloud`, `stack` | The three keys again; the Academy checks them against the path |
 | `blueprintSources` | The Blueprint sources to add in the Cycloid workspace: `repository`, `branch`, `folder` (the source's root path) and `ownerTeam` |
-| `blueprints` | The Blueprints to publish: `folder` (from the repository's root), `name`, `ownerTeam`, and `test: true` for a test Blueprint |
+| `blueprints` | The Blueprints to publish: `folder` (from the repository's root), `id` (the one in its `blueprint.yaml`), `name`, `ownerTeam`, `visibility` and `whoCanDeploy` (both as Cycloid words them), and `test: true` for a test Blueprint |
 | `tasks` | The tasks in order: `id`, `title`, `file` (from the repository's root), and `academyTask` on the two the Academy already records (`tenantCreated`, `runnerContainer`): their text is shown beside the Academy's own task and they are not ticked twice |
 
-These names are the draft agreed with the Academy on 2026-12-16. They become the contract when the Academy writes
-them into its specs.
+These names are the draft agreed with the Academy on 2026-12-16; `id`, `visibility` and `whoCanDeploy` were added the
+same day by Olivier. They become the contract when the Academy writes them into its specs.
 
 ## Tasks
 
@@ -46,6 +46,8 @@ them into its specs.
 - The Academy shows the text through its own renderer: text, lists, tables, code and links. No raw HTML and no
   image, absolute links only, no front matter.
 - The text is public and shown as it is: no secret, no token, no value of a real workspace, no personal data.
+- No reference to the walk log (its T and G numbers): staff read the text in the Academy, without the log
+  (decision 2026-12-16).
 - One task per file, short: how to do it, how to check it is done.
 
 `ruby scripts/check.rb` checks all of this.
@@ -65,10 +67,8 @@ sub-folders is not walked. The whole list was never walked as one pass on a new 
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
   of the workspace can deploy it.
 - Whether the tester, as Owner of the workspace, is also placed in `Platform Team`.
-- Making a tester alone **Team lead** of `Development Team` is the tester's act, not a task here (decision
-  2026-12-16). Where the tester is told to do it is to write in the missions.
-- Whether the references to the walk log (T and G numbers) stay in the task texts, which a Solutions Engineer reads
-  in the Academy without the log: Olivier's to decide.
+- Making the tester **Team lead** of `Development Team` is the tester's act, not a task here: they do it in the
+  mission where a colleague can be invited into that team (decisions 2026-12-16).
 - Blueprint ids: the Blueprints keep `academy-cluster` and `academy-app`. Names by cloud, stack and flavour are
   proposed for the day a second flavour arrives, and not decided.
 - The tag inside the cluster Blueprint, which pins its Terraform files: whether it stays, now that nothing else here
