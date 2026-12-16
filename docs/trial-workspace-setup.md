@@ -101,6 +101,10 @@ source's list keeps showing the published versions, so nothing looks new there. 
 **Draft** beside its published version) and **Publish**: that cuts the next version (seen 2026-12-14, T64). A
 Resource moves to it with **Edit** or **Upgrade**.
 
+After activation Cycloid publishes nothing more in the workspace. The source follows `master` with Auto-sync on, so a
+later change arrives as a draft, and the tester, who is the workspace's Owner, publishes it and upgrades their
+Resources when they choose (decisions 2026-12-16).
+
 `Academy hello` is the Blueprint that checks the runner of step 2 takes a step (T35): publish it for that check. It is
 published in Olivier's workspace.
 
@@ -210,8 +214,6 @@ Check, signed in as that account (T61): the workspace switcher says **Developer*
   does in C1.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
   of the workspace can deploy it.
-- Who publishes a later version of the Blueprints in a trial workspace that is already running: a sync updates the
-  drafts only (step 6), and publishing is done in each workspace.
 - Whether the tester, as Owner of the workspace, is also placed in `Platform Team`. A tester alone is Team lead of
   `Development Team` (step 10).
 - The approval rule of a workspace with several people: whether it also lets the requester approve, for the day the
