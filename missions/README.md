@@ -12,6 +12,7 @@ missions/
   <cloud>-<stack>/<mission>/ depends on both, for example aws-kubernetes/
 ```
 
-Each mission folder holds its text as `mission.md`. A setup's `setup.yaml` lists its missions in order.
+Each mission folder holds its text as `mission.md`. The missions are not part of what the Academy reads: a
+`setup.yaml` lists Cycloid's preparation tasks only, and the order of the missions will be written here with them.
 
 No mission is written here yet. Their design is in the missions plan, outside this repository.
