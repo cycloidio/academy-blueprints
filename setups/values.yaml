@@ -1,0 +1,18 @@
+# The values a trial setup can take, by dimension. The keys are the ones the Academy stores for a request
+# (its `setup` answers) and the ones the folders of this repository use.
+# status: offered = a combination with this value has a folder under setups/; planned = named, nothing written yet.
+version: 1
+git:
+  github: { label: GitHub, status: offered }
+  gitlab: { label: GitLab, status: planned }
+  azure-devops: { label: Azure DevOps, status: planned }
+  bitbucket: { label: Bitbucket, status: planned }
+cloud:
+  aws: { label: AWS, status: offered }
+  azure: { label: Azure, status: planned }
+  gcp: { label: Google Cloud, status: planned }
+stack:
+  kubernetes: { label: Kubernetes, status: offered }
+  vm: { label: A virtual machine with Docker Compose, status: planned }
+  serverless: { label: Serverless containers, status: planned }
+  argocd: { label: Argo CD, status: planned }

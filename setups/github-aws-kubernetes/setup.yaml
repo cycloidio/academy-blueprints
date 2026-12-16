@@ -1,0 +1,63 @@
+# What Cycloid prepares in a trial workspace for a request that chose GitHub, AWS and Kubernetes.
+# Read by the Academy to show the right runbook; read by people to know what goes into the workspace.
+# The folder's name is <git>-<cloud>-<stack>, with the keys of setups/values.yaml.
+version: 1
+setup: { git: github, cloud: aws, stack: kubernetes }
+
+# The catalog repository and the branch every Blueprint source follows.
+repository: https://github.com/cycloidio/academy-blueprints
+branch: master
+
+# One Blueprint source per folder. `owner_team` is the Owner chosen when the source is added.
+sources:
+  - path: blueprints/infra/aws-kubernetes
+    owner_team: Platform Team
+  - path: blueprints/app/kubernetes
+    owner_team: Development Team
+  - path: blueprints/checks
+    owner_team: Platform Team
+
+# The Blueprints those sources bring, and how each is set once imported.
+blueprints:
+  - id: academy-cluster
+    name: Academy cluster
+    path: blueprints/infra/aws-kubernetes/kubernetes-vm
+    owner_team: Platform Team
+    visibility: all-teams
+    deployable_by: owner-team
+    publish: true
+    for_testers: true
+  - id: academy-app
+    name: Academy App (Kubernetes)
+    path: blueprints/app/kubernetes/academy-app
+    owner_team: Development Team
+    visibility: all-teams
+    deployable_by: owner-team
+    publish: true
+    for_testers: true
+  - id: academy-hello
+    name: Academy hello
+    path: blueprints/checks/academy-hello
+    owner_team: Platform Team
+    visibility: all-teams
+    deployable_by: workspace
+    publish: true
+    for_testers: false
+
+# Cycloid's preparation tasks, in order. One Markdown file per task, with its id and title in the front matter.
+runbook:
+  - runbooks/00-workspace-template/any.md
+  - runbooks/01-create-workspace/any.md
+  - runbooks/02-runner/any.md
+  - runbooks/03-enable-plugins/aws-kubernetes.md
+  - runbooks/04-add-catalog-repository/any.md
+  - runbooks/05-add-blueprint-sources/aws-kubernetes.md
+  - runbooks/06-publish-blueprints/aws-kubernetes.md
+  - runbooks/07-create-environments/any.md
+  - runbooks/08-environment-rights/any.md
+  - runbooks/09-promotion-policy/any.md
+  - runbooks/10-team-lead-one-tester/any.md
+  - runbooks/11-check-before-activating/aws-kubernetes.md
+
+# The missions of this setup, in order. None is written here yet.
+missions: []
