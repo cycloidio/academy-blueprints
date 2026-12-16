@@ -33,6 +33,7 @@ of its day: read it with the right-hand column.
 
 | Date | Decision | By |
 |---|---|---|
+| 2026-12-16 | **A tester alone is Team Lead of `Development Team` from the set-up, and M6's rule lets the requester approve.** Olivier, on the Cycloid team's advice of a second approver group (their answers of the same day, below): "promote him as dev team lead and allow the requester to approve in the approval rule (checkbox at the bottom of the approval rule panel)", when a single tester is provisioned. Cycloid sets the role when it prepares the workspace (`trial-workspace-setup.md`, step 10); in M6 the tester ticks **Allow the requester to approve their own request** in **New rule**. No second approver group. Open: the rule of a workspace with several people. Not walked: a request approved by its requester; giving the role to an owner who has not signed in yet | Olivier |
 | 2026-12-16 | **The missions are renumbered in path order.** Olivier: "use M4" for Set up previews; then, since that code was taken, "Renumber the whole path". M1 to M12 follow the path, the MCP mission is M13, the C codes do not move (table under "Mission codes" above). The rows of this log dated before 2026-12-16 keep the codes of their day; the rows of 2026-12-16 and the set-up guide use the new ones | Olivier |
 | 2026-12-16 | **Set up previews becomes a mission of the Development team, now M3** (C6 before; M14 for a few hours, until the renumbering of the same day). Olivier: "yes, pass it to the main session and rename C6 with a mission starting with M". It keeps its place, after M1 and M2 and before M4, and stays whole ("not a good call to split C6. Keep it as it is."). A Developer links the repository on the app's Resource; the Team Lead of `Development Team` fills in and saves the Preview settings; the preview Environment comes with the set-up. Not walked: that a Developer can link the repository (T66 leaves it as not known) and that a Team Lead who is neither Owner nor Admin can save the settings; previews were walked as the Owner only (T67) | Olivier |
 | 2026-12-16 | **Session 2 starts with M1 and is named "From first deploy to production"; how M5 and M6 change the app.** M5's second promotion leaves the choice: the Message with Edit, the default, or a code change with Deploy latest commit ("I would offer the option to either Edit or change code in M3 so the tester can do whatever he prefers to test", his M3 being M5 now); M6 uses the Edit only. Not walked: a promotion after an Edit alone (T94 changed the commit and the Message together) | Olivier |
@@ -242,7 +243,8 @@ the new mission codes.
   Environment is a deploy: it takes the deploy right and the use of the Blueprint. A later one updates the Resource
   already there: it takes the edit and the run of actions on it, which Developers of its team have. The portal offers
   only the Environments a person can see, which a Deployer assignment includes. One catch on the approval rule: the
-  lead cannot approve their own promotion, so the rule gets a second approver group (M6; which group is not settled).
+  lead cannot approve their own promotion, so the rule gets a second approver group. Decided the same day for a
+  tester alone: no second group, the rule lets the requester approve (the Decisions table above, M6).
 - **Read access through `depends_on`** (G41). Only once the two Resources are linked: a `depends_on` between the
   Blueprints grants nothing, and a person can create the link only when they already see both. **Can view** on the
   cluster is the set-up to keep (C3, walked T81).
