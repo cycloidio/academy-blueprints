@@ -12,6 +12,9 @@ prepares in a trial workspace is written here in the same change as the plan and
 that relies on something being in place, C0 above all, is not up to date until this guide has the step that puts it
 there.
 
+Mission codes are those of 2026-12-16, when the missions were renumbered in path order (the table is in
+`docs/first-path-log.md`).
+
 What a template cannot do (G26): it creates the teams only. The plugins, the catalog (its repository, its Blueprint
 source, the publishing), the Environments, the rights on them and the promotion policy are done by hand, in this
 order. What stays with the tester: the service's repository (C1), Providers and credentials (C2, C3).
@@ -168,7 +171,7 @@ there before the workspace is activated in the Academy (the runbook's step 5):
 - **Environments**: `dev`, `prod` and the preview Environment, with the assignments and the eligibility of step 8.
 - **Promotion policy**: Development, then Production, enforced (step 9).
 
-## 11. A Developer-only account, for the walk of M1 to M3
+## 11. A Developer-only account, for the walk of M1, M2 and M5
 
 An owner's or an Admin's deployment proves little about a team's rights: Cycloid treats them as a lead of every
 team. Before M1, the walk needs an account that is a workspace **Developer** and a **Member** of `Development Team`,
@@ -185,7 +188,7 @@ Check, signed in as that account (T61): the workspace switcher says **Developer*
 
 ## Not yet
 
-- The GitHub plugin, for C1, linking repositories and pull request previews (M14, which was C6 until 2026-12-16, and M8): in the alpha since 2026-12-08
+- The GitHub plugin, for C1, linking repositories and pull request previews (M3 and M4; C6 and M8 before 2026-12-16): in the alpha since 2026-12-08
   (T34). Not decided: whether Olivier enables it here in step 3, with the Kubernetes and AWS plugins, or the tester
   does in C1.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
