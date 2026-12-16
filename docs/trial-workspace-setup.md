@@ -1,12 +1,23 @@
 # Trial workspace setup (Kubernetes track)
 
-What Olivier does in Cycloid when he creates a trial workspace, before the tester starts C0. It details step 2 of the
-Academy runbook "Provision a workspace" (cycloid-academy `specs/14-operations-runbooks.md` §2: "template of the
-track"). Walked on the alpha on 2026-11-24 (`docs/first-path-log.md`, T26 and T27).
+What Olivier does in Cycloid when he creates a trial workspace, before the workspace is activated in the Academy (the
+runbook's step 5). The tester arrives in a workspace that is ready: the mission C0 is a tour of it, with nothing to do
+(decisions of 2026-12-16 in `docs/first-path-log.md`). This guide details step 2 of the Academy runbook "Provision a
+workspace" (cycloid-academy `specs/14-operations-runbooks.md` §2: "template of the track"). Steps 0 to 6 were walked
+on the alpha on 2026-11-24 (`docs/first-path-log.md`, T26 to T28); steps 7 to 9 were walked by Olivier as the tester's
+C0, before they became Cycloid's.
 
-What a template cannot do (G26): it creates the teams only. The plugins, the catalog repository, its Blueprint source
-and publishing are done by hand, in this order. Environments stay with the tester (C0); Providers and credentials too
-(C2, C3).
+**Rule (2026-12-16, Olivier): this guide is updated in real time.** Every decision or walk that changes what Cycloid
+prepares in a trial workspace is written here in the same change as the plan and the log, never afterwards. A mission
+that relies on something being in place, C0 above all, is not up to date until this guide has the step that puts it
+there.
+
+Mission codes are those of 2026-12-16, when the missions were renumbered in path order (the table is in
+`docs/first-path-log.md`).
+
+What a template cannot do (G26): it creates the teams only. The plugins, the catalog (its repository, its Blueprint
+source, the publishing), the Environments, the rights on them and the promotion policy are done by hand, in this
+order. What stays with the tester: the service's repository (C1), Providers and credentials (C2, C3).
 
 ## 0. Once per Cycloid instance: the workspace template
 
@@ -45,6 +56,10 @@ Settings → Platform → Plugins → **Kubernetes** → Enable, and approve its
 Check: both show as Enabled on Settings → Platform → Plugins.
 
 ## 4. Add the catalog repository
+
+Steps 4 to 6 publish the Academy's catalog. They are a set-up task, done before activation (decision 2026-12-16): the
+tester publishes nothing at the start, C0 shows the source and the published Blueprints and explains them, and C1
+connects the service's repository only.
 
 Repositories → Add → Git over HTTPS: `https://github.com/cycloidio/academy-blueprints`, with the shared read-only token
 (the Cycloid service account's GitHub token, "Public repositories (read-only)"). Type the token only into this form,
@@ -86,18 +101,89 @@ source's list keeps showing the published versions, so nothing looks new there. 
 **Draft** beside its published version) and **Publish**: that cuts the next version (seen 2026-12-14, T64). A
 Resource moves to it with **Edit** or **Upgrade**.
 
+After activation Cycloid publishes nothing more in the workspace. The source follows `master` with Auto-sync on, so a
+later change arrives as a draft, and the tester, who is the workspace's Owner, publishes it and upgrades their
+Resources when they choose (decisions 2026-12-16).
+
 `Academy hello` is the Blueprint that checks the runner of step 2 takes a step (T35): publish it for that check. It is
 published in Olivier's workspace.
-
-The repository brings no Environment Blueprint (removed 2026-12-08): in C0 the tester creates `dev`, `prod` and a third
-Environment for pull request previews (type Sandbox; decision 2026-12-15 in `first-path-log.md`) with
-Environments → New environment, from **Platform Environment**, the Environment Blueprint provided at platform level
-(decision 2026-12-10), and chooses each one's type there.
 
 If a publish says "Credential type … is provided by the … plugin, which is not enabled for this tenant", step 3 was
 skipped: enable that plugin and publish again.
 
-## 7. A Developer-only account, for the walk of M1 to M3
+## 7. Create the Environments
+
+Environments → **New environment** (three screens: General, Configuration, Review), with **Platform Environment**, the
+Environment Blueprint provided at platform level (decision 2026-12-10; the catalog repository brings none since
+2026-12-08). A colour is required; the icon is free. Stewarding team and Code Owner are the same team.
+
+| Name | Type | Stewarding team and Code Owner |
+|---|---|---|
+| `dev` | Development | `Platform Team` |
+| `prod` | Production | `Platform Team` |
+| the preview Environment | Sandbox | `Development Team` as walked; to settle |
+
+On the preview Environment, once created: the **Resource expiry** card of its **Overview** gets a default and a
+maximum, both saved (3 and 7 days as walked). Only then does the card say "Pull request previews can be deployed here,
+and expire within these limits." Its name is to settle: `previews` in the plan, `sandbox` as walked.
+
+Walked by Olivier as the tester's C0 (T32, T33; the preview Environment on 2026-12-14, T67).
+
+Check: Environments lists the three, each with its type.
+
+## 8. Give the rights on the Environments
+
+Two acts for each team on each Environment (T30, T67):
+
+- the deploy right: the Environment's **Access** tab → **Who can deploy here** → **Add assignment** → Team, then a role;
+- the eligibility: on the team's page (**Environment eligibility**). With the assignment alone, the Access tab marks
+  the team **Not eligible**.
+
+| Environment | `Platform Team` | `Development Team` | Eligible |
+|---|---|---|---|
+| `dev` | Deployer | Owner | both teams |
+| `prod` | Owner | Deployer | both teams |
+| the preview Environment | none | Deployer | `Development Team` |
+
+`Development Team` is Deployer on `prod` so that Developers release without the Platform team (decisions of 2026-12-15
+and 2026-12-16; walked T83). What keeps a direct deploy out of `prod` is the promotion policy of step 9, not the
+rights.
+
+Check: each Environment's **Access** tab shows these assignments, and no team is marked **Not eligible**.
+
+## 9. Create the promotion policy
+
+Settings → **Promotion policies** → **Create promotion policy**. Cycloid creates it at once with the path Development,
+Staging, Production. Remove the Staging stage: the track has no Staging Environment. Leave it **Enforced**, with no
+gates (decision 2026-12-10; walked T52).
+
+A team policy that still has Staging keeps Staging in the chain of that team's Resources (T52). If `Development Team`
+has a policy of its own (its page, **Promotion** tab), remove the stage there too (T72). Not checked: whether a new
+team starts with a policy of its own.
+
+Check: Settings → Promotion policies shows Development, then Production, **Enforced**; no team policy lists Staging.
+
+## 10. Not a preparation task: Team lead for a tester alone
+
+Corrected on 2026-12-16 (Olivier, with the Academy's orchestrator): making a tester alone **Team lead** of
+`Development Team` is done by the tester, who is the workspace's Owner, and is not one of Cycloid's tasks. It was
+written here as Cycloid's for a few hours the same day. The tester needs the role to answer the approval rule they
+create on production, where they tick **Allow the requester to approve their own request**. Where the tester is told
+to do it is to write in the missions. Not walked.
+
+## 11. Before activating
+
+The tester's first mission, C0, opens what this guide set up and asks them to change nothing. Check that it is all
+there before the workspace is activated in the Academy (the runbook's step 5):
+
+- **Teams**: `Engineering`, with `Platform Team` and `Development Team` under it (step 1).
+- **Runner** online, **Kubernetes** and **AWS** plugins enabled (steps 2 and 3).
+- **Catalog**: the source **Synced**; Academy cluster owned by `Platform Team` and Academy App (Kubernetes) owned by
+  `Development Team`, each with a published version (steps 4 to 6).
+- **Environments**: `dev`, `prod` and the preview Environment, with the assignments and the eligibility of step 8.
+- **Promotion policy**: Development, then Production, enforced (step 9).
+
+## 12. A Developer-only account, for the walk of M1, M2 and M5
 
 An owner's or an Admin's deployment proves little about a team's rights: Cycloid treats them as a lead of every
 team. Before M1, the walk needs an account that is a workspace **Developer** and a **Member** of `Development Team`,
@@ -114,10 +200,16 @@ Check, signed in as that account (T61): the workspace switcher says **Developer*
 
 ## Not yet
 
-- The GitHub plugin, for C1, linking repositories and pull request previews (C6, M8): in the alpha since 2026-12-08
+- The GitHub plugin, for C1, linking repositories and pull request previews (M3 and M4; C6 and M8 before 2026-12-16): in the alpha since 2026-12-08
   (T34). Not decided: whether Olivier enables it here in step 3, with the Kubernetes and AWS plugins, or the tester
   does in C1.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
   of the workspace can deploy it.
-- The Workspace's promotion policy (Development, then Production, no Staging; decision 2026-12-10): created in
-  Olivier's workspace on 2026-12-10 (T52). Not decided: whether Olivier creates it here or the tester does in C0.
+- Whether the tester, as Owner of the workspace, is also placed in `Platform Team`.
+- The approval rule of a workspace with several people: whether it also lets the requester approve, for the day the
+  team's lead promotes (M6).
+- Tracking these steps in the Academy, as Cycloid's tasks on the trial workspace's page until activation, chosen from
+  the request's trial setup (Git, cloud, stack): decided on 2026-12-16, not built. Until then this guide is the text
+  of the steps, for GitHub, AWS and Kubernetes.
+- The Academy runbook's pointer to this guide (cycloid-academy `specs/14-operations-runbooks.md` §2, step 2) is
+  written and waits for its merge there.

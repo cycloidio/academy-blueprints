@@ -8,10 +8,43 @@ first track from it. His walk here is not the published walk record of specs/11 
 Build plan: `k3s-first-path.md` and `track-assessment.md` (shared notes folder of the orchestrator session,
 `k3s-first-path/`).
 
+## Mission codes
+
+The missions were renumbered in path order on 2026-12-16. Every row of this log dated before that day uses the code
+of its day: read it with the right-hand column.
+
+| Code | Mission | Code before 2026-12-16 |
+|---|---|---|
+| M1 | Deploy your app from the catalog | M1 |
+| M2 | Day-2: change your app | M2 |
+| M3 | Set up previews | C6 |
+| M4 | Preview a pull request | M8 |
+| M5 | Promote to production | M3 |
+| M6 | Add an approval on production | M11 |
+| M7 | Catalog, ownership and standards | M4 |
+| M8 | Delivery metrics | M12 |
+| M9 | Create and change a Blueprint | M5 |
+| M10 | Your own Terraform/OpenTofu module as a Blueprint | M9 |
+| M11 | Publish a "new service" golden path | M10 |
+| M12 | Create a new service from the golden path | M13 |
+| M13 | The MCP mission, outside the path | M7 |
+
 ## Decisions
 
 | Date | Decision | By |
 |---|---|---|
+| 2026-12-16 | **Making a tester alone Team lead of `Development Team` is the tester's act, not a preparation task of Cycloid.** Olivier, with the Academy's orchestrator, passed on in its brief for this repository: "It is done by the tester and is not part of the Academy's checklist". It corrects the row below of the same day, where Claude had read "when a single dev tester is provisioned" as a step of Cycloid's set-up. The rest of that row stands: the tester is Team Lead of `Development Team` and the approval rule lets the requester approve. Where the tester is told to take the role is to write in the missions (proposed by Claude: at the start of M6). Not walked | Olivier |
+| 2026-12-16 | **Versions in this repository: no tag for the runbooks, `master` for the Blueprints, missions with the Blueprints.** Runbooks, Olivier: "instead of using a tag which needs to manage tags, can academy store the commit id used for the set up (which is the HEAD one), so coming back to the doc later still shows the same docs?" The commit is recorded when the runbook is first shown for the workspace, "and stays fixed"; its date and a link to the repository at that commit are shown. Blueprints: "OK, let's keep master for the blueprints": a change reaches a workspace only when someone publishes it there and upgrades the Resources. Missions: "missions are going to be published as blueprints so they are going to be in sync with the blueprints"; until such Blueprints exist, mission texts are read at the workspace's commit, like the runbooks. Not decided (Claude's points): `master` always usable; source folders never move once a workspace uses them; whether the tag inside the cluster Blueprint, which pins its Terraform files, stays | Olivier |
+| 2026-12-16 | **A later Blueprint version in a running trial workspace is published by the tester.** Olivier: "yes tester can". The tester is the workspace's Owner; Cycloid publishes nothing after activation (`trial-workspace-setup.md`, step 6) | Olivier |
+| 2026-12-16 | **The missions and the tracking of the preparation are two different things.** The C and M missions are independent of the Academy. The Academy tracks a trial workspace's preparation until activation, and Cycloid's tasks are tracked there (Olivier: "this is where Cycloid tasks will be tracked"). Not built: until then `trial-workspace-setup.md` is the text of the steps. Asked the same day, as the Academy's own work: a runbook on the trial workspace's page, chosen from the request's Git, cloud and stack | Olivier |
+| 2026-12-16 | **A tester alone is Team Lead of `Development Team` from the set-up, and M6's rule lets the requester approve.** Olivier, on the Cycloid team's advice of a second approver group (their answers of the same day, below): "promote him as dev team lead and allow the requester to approve in the approval rule (checkbox at the bottom of the approval rule panel)", when a single tester is provisioned. Cycloid sets the role when it prepares the workspace (`trial-workspace-setup.md`, step 10); in M6 the tester ticks **Allow the requester to approve their own request** in **New rule**. No second approver group. Open: the rule of a workspace with several people. Not walked: a request approved by its requester; giving the role to an owner who has not signed in yet | Olivier |
+| 2026-12-16 | **The missions are renumbered in path order.** Olivier: "use M4" for Set up previews; then, since that code was taken, "Renumber the whole path". M1 to M12 follow the path, the MCP mission is M13, the C codes do not move (table under "Mission codes" above). The rows of this log dated before 2026-12-16 keep the codes of their day; the rows of 2026-12-16 and the set-up guide use the new ones | Olivier |
+| 2026-12-16 | **Set up previews becomes a mission of the Development team, now M3** (C6 before; M14 for a few hours, until the renumbering of the same day). Olivier: "yes, pass it to the main session and rename C6 with a mission starting with M". It keeps its place, after M1 and M2 and before M4, and stays whole ("not a good call to split C6. Keep it as it is."). A Developer links the repository on the app's Resource; the Team Lead of `Development Team` fills in and saves the Preview settings; the preview Environment comes with the set-up. Not walked: that a Developer can link the repository (T66 leaves it as not known) and that a Team Lead who is neither Owner nor Admin can save the settings; previews were walked as the Owner only (T67) | Olivier |
+| 2026-12-16 | **Session 2 starts with M1 and is named "From first deploy to production"; how M5 and M6 change the app.** M5's second promotion leaves the choice: the Message with Edit, the default, or a code change with Deploy latest commit ("I would offer the option to either Edit or change code in M3 so the tester can do whatever he prefers to test", his M3 being M5 now); M6 uses the Edit only. Not walked: a promotion after an Edit alone (T94 changed the commit and the Message together) | Olivier |
+| 2026-12-16 | **The runbook is updated in real time.** Olivier: "update the runbook as we progress. This is important to have a rule saying the runbook is always updated in real time." What Cycloid prepares in a trial workspace is written in one place, `trial-workspace-setup.md`; every decision or walk that changes it is written there in the same change as the plan and this log | Olivier |
+| 2026-12-16 | **C0 becomes a tour: Cycloid sets the workspace up before it is activated.** Olivier: "to get started quickly for a tester, but still he understands what's going on"; "The C0 mission does not ask to do anything but to review and explain what is in place. Ask the tester not to change anything at this time even if he can change." C0 shows the teams and their members, `dev` and `prod` with their stewarding team, who can deploy and which teams are eligible, and the promotion path ("already set up"). What the tester did in C0 until now (the table of C0 below) becomes Cycloid's: `trial-workspace-setup.md`, steps 7 to 9. Not walked as a tour | Olivier |
+| 2026-12-16 | **The catalog is part of that set-up; C1 connects the service's repository only; M9 uses a Blueprint kept in Cycloid's database.** Olivier: "add blueprint catalog source, sync and publication of initial blueprint catalog as a Cycloid set up task before activation of trial workspace and add this explanation of the concept and what was configured in C0. I want to start quick at the beginning. When we arrive at 4. Create/edit a blueprint, we could just use a database blueprint for convenience." And: "therefore, C1 connects the service's repository only". This is what the guide's steps 4 to 6 already did (decision 2026-11-20); the plan's C1, which had the tester publish the catalog from a repository of their own, follows. On the database Blueprint, corrected the same day after Claude had read it as a Blueprint that deploys a database: "i meant a blueprint in cycloid database, this is natively supported in Cycloid, so nothing needs to be done, just click New blueprint button". M9 is then a Blueprint created in the portal, with no repository and no Blueprint source. Open: what that Blueprint does; whether a later mission brings a Blueprint repository of the tester's own; who publishes a later version of the Blueprints in a workspace that is already running | Olivier |
+| 2026-12-16 | **`Development Team` is Deployer on `prod` from the set-up, and C0 shows it.** Olivier: "in C0, dev team can deploy to prod env". It replaces, the same day, his first answer ("keep C5 as optional and set there the dev team lead and deployer role on prod") for the Deployer assignment. C5 stays optional and keeps the invitation and the Team Lead of the team | Olivier |
 | 2026-12-15 | **Developers release without the Platform team.** Olivier, after T82: "make sure dev are fully autonomous, the idea being they don't need to rely on platform team on a day to day basis. We need to set up the approval also." `Development Team` becomes **Deployer** on `prod` (C0 step 2), and the approval on production is answered by the team's own Team Lead (M11, brought forward on this track). What keeps production reachable by promotion only is then the Workspace's promotion policy, not the rights: under an enforced path the documentation says the deploy wizard lists only the Environments of the first stage (`docs/guides/promotion-policies.md`, to see as a Developer). The approval follows the plan's M11: an approval rule under **Settings → Access control → Access policies**, **Approvals**, scope the Environment `prod`, approvers the role Team Lead, which the documentation reads on the Resource's owner team (`docs/governance/approval-rules.md`). Read before the set-up, as the Owner, nothing changed: `Development Team` has two members, both **Member**, no Team lead; the **Approvals** tab says "No approval rules yet" and offers **New rule**. Not in the documentation: which **Action types** a first promotion, a later one and a day-2 action count as |
 | 2026-12-15 | **The app's form no longer asks for a commit** (B25; it replaces the `HEAD` default of 2026-12-14). The build lives on the Resource, in **Commit deployed**, as in Cycloid's model. **Deploy** and **Edit** deploy the commit the Resource holds, the latest one on a first deploy. A day-2 action with no form, **Deploy latest commit**, brings a new build: it is M2's step after the merge, and **Edit** stays for the message. A promotion and a preview need no special case: Cycloid writes their commit on the Resource before the run. The hidden property of B24 goes. Why: after T75, Olivier's question ("can we remove the commit from the form? Wouldn't that fix the issue?"); removing it alone leaves no way to bring a new build to `dev`, hence the action. In a real team the CI does that step through Cycloid's API (G20) | Olivier |
 | 2026-12-15 | **The Scale action says Replicas, not Instances**: it is Kubernetes's own word (a Deployment's `replicas`, the chart's `replicaCount`), on a Kubernetes track. The app's page shows the replica that answered, under the same word (B22, B23). Replaces the wording of the decision below | Olivier |
@@ -71,6 +104,10 @@ updated from this by the orchestrator session. The workspace owner does every st
 Olivier's alpha workspace), **partly**, **not yet**, **blocked**.
 
 ### C0. Set up the workspace (Platform team)
+
+Since 2026-12-16 the steps below are Cycloid's, done before the workspace is activated
+(`trial-workspace-setup.md`, steps 7 to 9), and C0 is a tour of the result with nothing to do. The table keeps the
+walk as it was done.
 
 Before the tester (Olivier, at workspace creation; decision 2026-11-20): creates the teams `Engineering` (Engineering
 Team Blueprint, no invitation), `Platform Team` and `Development Team` (both under `Engineering`); adds the repository
@@ -201,6 +238,26 @@ Beta date given: 7 Dec 2026, after the Academy launch of 1 Dec.
 | Address of a Helm-deployed Resource | Only release status and revision are reported. Their suggestion: pick the hostname per environment (K3s's Traefik plus a wildcard DNS such as sslip.io, `app-dev.<vm-ip>.sslip.io`), pass it to the chart, and a small `shell` step returns it as an output, which becomes a Resource property | Address reporting: not planned |
 | Chart location | A public URL: an OCI registry address or a `.tgz` link. No version setting, so a `.tgz` link is the sure way to pin | Charts from the Blueprint's Git repository: beta, not started. Version setting, named repo, private registry: not planned |
 
+### Cycloid team answers (2026-12-16)
+
+Received by Olivier on 2026-12-16, in answer to the points of the walk of 2026-12-15 (T78 to T85). In our words, with
+the new mission codes.
+
+- **Developers who release alone.** The set-up we walked is the one they intend. The first promotion into an
+  Environment is a deploy: it takes the deploy right and the use of the Blueprint. A later one updates the Resource
+  already there: it takes the edit and the run of actions on it, which Developers of its team have. The portal offers
+  only the Environments a person can see, which a Deployer assignment includes. One catch on the approval rule: the
+  lead cannot approve their own promotion, so the rule gets a second approver group. Decided the same day for a
+  tester alone: no second group, the rule lets the requester approve (the Decisions table above, M6).
+- **Read access through `depends_on`** (G41). Only once the two Resources are linked: a `depends_on` between the
+  Blueprints grants nothing, and a person can create the link only when they already see both. **Can view** on the
+  cluster is the set-up to keep (C3, walked T81).
+- **`resource_output`** is a supported form source for Blueprint authors (B18).
+- **An empty list** shows only what the person can see, by design; they will raise whether it should hint at more.
+- **The Relations tab does not show the cluster.** Picking from `resource_output` stores the value, not a link, and
+  recording the link at deploy time is not built yet. Until then: on the app's Resource, **Relations** → **Add
+  relationship** → **depends on** → the cluster. Not decided: whether M1 has the tester do it. Not walked.
+
 ## Ideas to confirm with Olivier (not decisions)
 
 - **Environments created in a mission (2026-11-19).** Decided: C0 (decisions table). How the `dev` → `prod`
@@ -222,6 +279,16 @@ Beta date given: 7 Dec 2026, after the Academy launch of 1 Dec.
   own checkout, then plain `docker build` and `docker push`). To observe: whether the first run starts by itself in a
   repository created from the template; whether the package is private by default.
 - **Previews (2026-11-23, after T23).** C6 (Platform team): create the `previews` Environment, type `sandbox`, with an expiry default and cap (both required, else Cycloid does not offer it for previews), who may deploy there, eligible teams, and a kubeconfig the app finds from it (on the cluster Resource or a Provider linked to `previews`: credentials are never copied from `dev`). Preview settings: decided 2026-11-23, at the start of M8 by the app's team (decisions table). M8 (Developer): fill the preview settings, open a pull request on the service, wait for CI, Deploy preview, Open, push and see it update, merge and see it removed. Blueprint work before R1: `previews: true`; the `helm` steps read the commit from the `app_ref` property (written by previews and promotion) instead of the form field (M3 needs this too); the hostname suffix becomes a value saved once in the preview settings, since Deploy preview shows no form. Already fine: release and host derive from the Resource slug, so copies share the `cycloid-academy` namespace; the service's CI publishes on every push to any branch, so a pull request's head commit has its image and chart; a fork gets no build, and the missions use no fork. Updated 2026-12-15: the Environment is created in C0, with `dev` and `prod` (decisions table).
+
+- **An Argo CD stack (2026-12-16).** Olivier: "Cycloid plans an Argo CD plugin to manage argocd manifests in a gitops
+  way." Proposed by Claude, not confirmed point by point: the stack waits for that plugin, since building it now on a
+  Helm or shell step would teach a pattern Cycloid is about to replace; it comes after the stacks that need nothing
+  new from Cycloid (a managed cluster, a machine with Docker Compose, serverless containers). Argo CD runs on a
+  Kubernetes cluster, so the stack reuses the cluster Blueprints. The questions are in the table for the Cycloid team.
+- **A layout of this repository by Git, cloud and stack (2026-12-16).** Proposed by Claude at Olivier's request, not
+  approved and not applied: one folder per Blueprint source, by cloud and stack for what the Platform team creates and
+  by stack for the app; one folder per preparation task and per mission; one file per offered combination that lists
+  its sources, Blueprints, tasks and missions.
 
 ## Steps
 
@@ -439,11 +506,18 @@ Beta date given: 7 Dec 2026, after the Academy launch of 1 Dec.
 | A Blueprint's **Actions by role** lists `blueprint:delete` for Owner and Admin, while the portal and the documentation offer no delete, only archive (T51, T53). Is a delete planned? | Not yet | |
 | A `shell` step that runs Terraform with the AWS provider was killed for lack of memory once (T57, G35). Can a Blueprint's step ask for more memory, or is the built-in `terraform` step the only way to get the larger limit? | Not yet | |
 | The Credentials tab of a Kubernetes cluster Provider has **Check now**, and the credential shows **Not validated** (T59). Does it test the kubeconfig against the cluster, and from which runner? The plan says Cycloid does not test the connection | Not yet | |
-| Is the form source `resource_output` supported for Blueprint authors? It is in the code and not in the documentation page on forms (B18). And how should a deploy form choose what to deploy: is there, or will there be, a list of a repository's builds or commits (G36)? | Not yet | |
+| Is the form source `resource_output` supported for Blueprint authors? It is in the code and not in the documentation page on forms (B18). And how should a deploy form choose what to deploy: is there, or will there be, a list of a repository's builds or commits (G36)? | Asked by Olivier | 2026-12-16, on the first half: yes, it is a supported source for Blueprint authors. The list of builds or commits: no answer |
 | How does a new build reach the Resource in the first stage when no pipeline of Cycloid deploys it? Our app Blueprint has no build field (B25, after B24's workaround): **Commit deployed** carries the build, and a person runs a form-less day-2 action that reads the latest commit. Is the intended way that the repository's CI writes the build property or reports through the API (`trigger: external`), and when will `webhook` or `on_deploy` triggers start an Action, so that a merge can do it (T74, T75)? | Not yet | |
 | A promotion onto a Resource that runs a newer build than the source takes it back to the source's build, and the readiness card reads "Ready" (T76). Does the wizard's **Review** name the build that is carried and the one it replaces, and should the card say when the target is ahead? | Not yet | |
-| The documentation lets a person promote a Resource outside a stack with "Deploy rights to the target Environment, or edit on the Resource already there". A Developer who can edit the Resource already in production gets "No Production Environment you can see exists yet." because they do not see that Environment (T78, G40). Which is intended: must the promoter see the Environment, and what is the least access that shows it without a deploy right? | Not yet | |
+| The documentation lets a person promote a Resource outside a stack with "Deploy rights to the target Environment, or edit on the Resource already there". A Developer who can edit the Resource already in production gets "No Production Environment you can see exists yet." because they do not see that Environment (T78, G40). Which is intended: must the promoter see the Environment, and what is the least access that shows it without a deploy right? | Asked by Olivier | 2026-12-16: the first promotion into an Environment is a deploy (the deploy right and the use of the Blueprint); later ones update the Resource already there (edit and run actions on it). The portal offers only the Environments a person can see, which Deployer includes. Developers who release alone with a Deployer assignment is the set-up they intend |
 | A request that is rejected appears in the Resource's **Runs** as a run with the status **Failed** (T87). Does it count as a failed deployment in the delivery metrics (change failure rate)? | Not yet | |
+| When does a `depends_on` relation give read access to the target, could an empty list say that Resources exist which the person cannot see, and why does the app's Relations tab not show the cluster (G41, T80)? | Asked by Olivier | 2026-12-16: only once the two Resources are linked, which needs seeing both, so **Can view** on the cluster stays. Lists show only what a person can see, by design; they will raise whether to hint at more. Picking from `resource_output` stores a value, not a link; the link is added by hand on the app's Relations tab for now |
+| Argo CD plugin: does a Cycloid preview become a committed manifest per pull request, removed when it closes, or does the plugin rely on Argo CD's own pull request generator? | Not yet | |
+| Argo CD plugin: which repository does it write to, the service's or a separate one for manifests, and with which Git connection? | Not yet | |
+| Argo CD plugin: is a promotion a commit, or a pull request that the approver merges? | Not yet | |
+| Argo CD plugin: when is a run done, and does it wait for Argo CD to report the app healthy? | Not yet | |
+| Argo CD plugin: does it install Argo CD on the cluster, or expect one already running? | Not yet | |
+| Argo CD plugin: when does it reach the alpha? | Not yet | |
 
 ## Comparison grid entries (K3s)
 
