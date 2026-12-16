@@ -185,7 +185,7 @@ Check, signed in as that account (T61): the workspace switcher says **Developer*
 
 ## Not yet
 
-- The GitHub plugin, for C1, linking repositories and pull request previews (C6, M8): in the alpha since 2026-12-08
+- The GitHub plugin, for C1, linking repositories and pull request previews (M14, which was C6 until 2026-12-16, and M8): in the alpha since 2026-12-08
   (T34). Not decided: whether Olivier enables it here in step 3, with the Kubernetes and AWS plugins, or the tester
   does in C1.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
