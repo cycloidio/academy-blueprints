@@ -216,5 +216,8 @@ Check, signed in as that account (T61): the workspace switcher says **Developer*
   `Development Team` (step 10).
 - The approval rule of a workspace with several people: whether it also lets the requester approve, for the day the
   team's lead promotes (M6).
+- Tracking these steps in the Academy, as Cycloid's tasks on the trial workspace's page until activation, chosen from
+  the request's trial setup (Git, cloud, stack): decided on 2026-12-16, not built. Until then this guide is the text
+  of the steps, for GitHub, AWS and Kubernetes.
 - The Academy runbook's pointer to this guide (cycloid-academy `specs/14-operations-runbooks.md` §2, step 2) is
   written and waits for its merge there.
