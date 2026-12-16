@@ -163,21 +163,13 @@ team starts with a policy of its own.
 
 Check: Settings → Promotion policies shows Development, then Production, **Enforced**; no team policy lists Staging.
 
-## 10. A workspace for one tester: make them Team lead of `Development Team`
+## 10. Not a preparation task: Team lead for a tester alone
 
-Decision 2026-12-16 (Olivier). When the workspace is prepared for a single tester, the tester, who is its Owner, is
-also made **Team lead** of `Development Team`. Why: the approval rule of M6 names the Team Lead of the team that owns
-the app, and in Cycloid's documentation on approval rules a workspace Owner who is not that team's lead is not among
-its approvers. In M6 the tester ticks **Allow the requester to approve their own request** on the rule, and so
-answers their own promotion.
-
-On the page of `Development Team`, **Members** tab: **Add member**, pick the tester, and set the role **Team lead**
-(a new entry starts as **Member**). If the tester is already listed, use **Change role** on their row.
-
-Skip this step when the workspace is for several testers: they name the team's lead in C5.
-
-Not walked. Not known: whether an owner who is invited and has not signed in yet can be picked in **Add member**. If
-not, do it as soon as they have signed in, and before they reach M6.
+Corrected on 2026-12-16 (Olivier, with the Academy's orchestrator): making a tester alone **Team lead** of
+`Development Team` is done by the tester, who is the workspace's Owner, and is not one of Cycloid's tasks. It was
+written here as Cycloid's for a few hours the same day. The tester needs the role to answer the approval rule they
+create on production, where they tick **Allow the requester to approve their own request**. Where the tester is told
+to do it is to write in the missions. Not walked.
 
 ## 11. Before activating
 
@@ -190,7 +182,6 @@ there before the workspace is activated in the Academy (the runbook's step 5):
   `Development Team`, each with a published version (steps 4 to 6).
 - **Environments**: `dev`, `prod` and the preview Environment, with the assignments and the eligibility of step 8.
 - **Promotion policy**: Development, then Production, enforced (step 9).
-- **A tester alone** is **Team lead** of `Development Team` (step 10), or it is noted as still to do.
 
 ## 12. A Developer-only account, for the walk of M1, M2 and M5
 
@@ -214,8 +205,7 @@ Check, signed in as that account (T61): the workspace switcher says **Developer*
   does in C1.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
   of the workspace can deploy it.
-- Whether the tester, as Owner of the workspace, is also placed in `Platform Team`. A tester alone is Team lead of
-  `Development Team` (step 10).
+- Whether the tester, as Owner of the workspace, is also placed in `Platform Team`.
 - The approval rule of a workspace with several people: whether it also lets the requester approve, for the day the
   team's lead promotes (M6).
 - Tracking these steps in the Academy, as Cycloid's tasks on the trial workspace's page until activation, chosen from
