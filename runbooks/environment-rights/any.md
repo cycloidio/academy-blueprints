@@ -1,13 +1,3 @@
----
-id: environment-rights
-title: Give the rights on the Environments
-applies_to: {}
-when: always
----
-
-
-# Give the rights on the Environments
-
 Two acts for each team on each Environment (T30, T67):
 
 - the deploy right: the Environment's **Access** tab → **Who can deploy here** → **Add assignment** → Team, then a

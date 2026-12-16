@@ -1,13 +1,3 @@
----
-id: add-catalog-repository
-title: Add the catalog repository
-applies_to: {}
-when: always
----
-
-
-# Add the catalog repository
-
 This task and the two that follow publish the Academy's catalog before the workspace is activated (decision
 2026-12-16): the tester publishes nothing at the start, and connects only their service's repository.
 

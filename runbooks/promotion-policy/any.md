@@ -1,13 +1,3 @@
----
-id: promotion-policy
-title: Create the promotion policy
-applies_to: {}
-when: always
----
-
-
-# Create the promotion policy
-
 Settings → **Promotion policies** → **Create promotion policy**. Cycloid creates it at once with the path Development,
 Staging, Production. Remove the Staging stage: the trial has no Staging Environment. Leave it **Enforced**, with no
 gates (decision 2026-12-10; walked T52).

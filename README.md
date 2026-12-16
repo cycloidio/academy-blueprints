@@ -8,19 +8,19 @@ for a trial: their Git provider, their cloud and their stack.
 
 | Folder | What it holds |
 |---|---|
-| `setups/` | One folder per offered combination, `<git>-<cloud>-<stack>`, with a `setup.yaml`: the Blueprint sources to add, the Blueprints to publish, the runbook tasks and the missions, in order. `values.yaml` lists the keys |
+| `setups/<git>/<cloud>/<stack>/` | One folder per offered combination, with a `setup.yaml`: the Blueprint sources to add, the Blueprints to publish and Cycloid's preparation tasks, in order. This is what the Academy reads (`setups/README.md`) |
 | `blueprints/infra/<cloud>-<stack>/` | What the Platform team creates: each folder is one Blueprint source, with one folder per Blueprint |
 | `blueprints/app/<stack>/` | What the Development team deploys: each folder is one Blueprint source. Per cloud only where the cloud changes the app's Blueprint (`<cloud>-serverless`) |
 | `blueprints/checks/` | Test Blueprints for Cycloid's own checks, not for testers |
-| `runbooks/<nn>-<task>/` | Cycloid's preparation tasks, one folder per task, one file per variant |
+| `runbooks/<task>/` | The text of Cycloid's preparation tasks, one folder per task, one plain Markdown file per variant |
 | `missions/<key>/<mission>/` | The missions' full text. None yet |
 | `cloud-setup/<cloud>/` | Scripts a tester runs in their own cloud account |
 | `docs/` | The walk log and the history of decisions |
 
 ## Finding what a setup needs
 
-Take the three keys, for example `github`, `aws`, `kubernetes`, and open `setups/github-aws-kubernetes/setup.yaml`.
-A combination with no folder is not offered.
+Take the three keys, for example `github`, `aws`, `kubernetes`, and open `setups/github/aws/kubernetes/setup.yaml`.
+A combination with no folder is not offered. The keys are the Academy's.
 
 ## Variants
 
@@ -30,7 +30,8 @@ A runbook task or a mission is written once per value it depends on. The file's 
 - one value, such as `github.md`, `aws.md` or `kubernetes.md`;
 - a cloud and a stack, such as `aws-kubernetes.md`.
 
-Each file is whole Markdown, with no template syntax. `setup.yaml` names the exact file to read for its combination.
+Each file is whole Markdown, with no template syntax and no front matter. `setup.yaml` names the exact file to read
+for its combination, so a text shared by several combinations exists once.
 
 ## Blueprints and their sources
 
@@ -56,5 +57,5 @@ not change when a folder moves.
 ruby scripts/check.rb
 ```
 
-It reads every `setups/*/setup.yaml` and checks that the folders, Blueprints and task files it names exist, that
-Blueprint ids are unique and that each source is named in the runbook.
+It reads every `setup.yaml` under `setups/` and checks its fields, that the folders, Blueprints and task files it
+names exist, that Blueprint ids are unique, and that each task text follows the rules of `setups/README.md`.

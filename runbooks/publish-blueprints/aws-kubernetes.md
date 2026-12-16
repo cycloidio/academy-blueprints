@@ -1,13 +1,3 @@
----
-id: publish-blueprints
-title: Publish the Blueprints
-applies_to: { cloud: aws, stack: kubernetes }
-when: always
----
-
-
-# Publish the Blueprints
-
 Open each Blueprint and **Publish** (it cuts v1).
 
 `Academy hello` is the Blueprint that checks the runner takes a step (T35): publish it for that check. Not decided:

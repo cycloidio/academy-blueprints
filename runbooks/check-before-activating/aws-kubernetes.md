@@ -1,13 +1,3 @@
----
-id: check-before-activating
-title: Check before activating
-applies_to: { cloud: aws, stack: kubernetes }
-when: always
----
-
-
-# Check before activating
-
 The tester's first step is a tour of what was set up, and it asks them to change nothing. Check that it is all there
 before the workspace is activated in the Academy (the Academy runbook's step 5):
 
@@ -17,4 +7,3 @@ before the workspace is activated in the Academy (the Academy runbook's step 5):
   owned by `Development Team`, each with a published version.
 - **Environments**: `dev`, `prod` and the preview Environment, with their assignments and eligibility.
 - **Promotion policy**: Development, then Production, enforced.
-- **A tester alone** is **Team lead** of `Development Team`, or it is noted as still to do.

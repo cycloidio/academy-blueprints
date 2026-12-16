@@ -1,13 +1,3 @@
----
-id: add-blueprint-sources
-title: Add the Blueprint sources
-applies_to: { cloud: aws, stack: kubernetes }
-when: always
----
-
-
-# Add the Blueprint sources
-
 A Blueprint source is one repository, one branch and one folder, with one folder per Blueprint under it. The
 repository groups its Blueprints by what the prospect chose, so this setup takes three sources on
 `cycloidio/academy-blueprints`.
@@ -32,8 +22,8 @@ Then on each Blueprint: its row menu → **Edit Blueprint** → **Details** → 
 | Academy App (Kubernetes) | Development Team | All teams in the tenant | Owner team |
 | Academy hello | Platform Team | All teams in the tenant | Whole workspace |
 
-These are the values of Olivier's workspace, read on 2026-12-10 (T50, T53), when one source on the repository's root
-brought the three Blueprints and the owner team was set by hand on each.
+These are the values of the workspace used for the walks, read on 2026-12-10 (T50, T53), when one source on the
+repository's root brought the three Blueprints and the owner team was set by hand on each.
 
 **Not walked with this layout** (decision 2026-12-16): a source on a folder below the root, and whether the source's
 owner team gives each Blueprint the right owner at import. Check the owner on each Blueprint the first time.

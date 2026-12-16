@@ -1,13 +1,3 @@
----
-id: enable-plugins
-title: Enable the Kubernetes and AWS plugins
-applies_to: { cloud: aws, stack: kubernetes }
-when: always
----
-
-
-# Enable the Kubernetes and AWS plugins
-
 Settings → Platform → Plugins → **Kubernetes** → Enable, and approve its permissions. The same for **AWS**.
 
 - Kubernetes: Cycloid refuses to publish a Blueprint that requires a credential of a plugin the workspace has not
