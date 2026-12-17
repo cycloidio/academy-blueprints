@@ -1,0 +1,85 @@
+# What Cycloid prepares in a trial workspace for a request that chose GitHub, AWS and Kubernetes.
+# The Academy reads this file, and nothing else but the text of the task files it names (setups/README.md).
+format: 1
+git: github
+cloud: aws
+stack: kubernetes
+
+# The Blueprint sources to add in the Cycloid workspace. `folder` is the source's root path.
+blueprintSources:
+  - repository: https://github.com/cycloidio/academy-blueprints
+    branch: master
+    folder: blueprints/infra/aws-kubernetes
+    ownerTeam: Platform Team
+  - repository: https://github.com/cycloidio/academy-blueprints
+    branch: master
+    folder: blueprints/app/kubernetes
+    ownerTeam: Development Team
+  - repository: https://github.com/cycloidio/academy-blueprints
+    branch: master
+    folder: blueprints/checks
+    ownerTeam: Platform Team
+
+# The Blueprints to publish. `folder` is the Blueprint's folder, from the repository's root; `id` is the one in
+# its blueprint.yaml; `visibility` and `whoCanDeploy` are set on the Blueprint, as Cycloid words them.
+blueprints:
+  - folder: blueprints/infra/aws-kubernetes/kubernetes-vm
+    id: academy-cluster
+    name: Academy cluster
+    ownerTeam: Platform Team
+    visibility: All teams in the tenant
+    whoCanDeploy: Owner team
+  - folder: blueprints/app/kubernetes/academy-app
+    id: academy-app
+    name: Academy App (Kubernetes)
+    ownerTeam: Development Team
+    visibility: All teams in the tenant
+    whoCanDeploy: Owner team
+  - folder: blueprints/checks/academy-hello
+    id: academy-hello
+    name: Academy hello
+    ownerTeam: Platform Team
+    visibility: All teams in the tenant
+    whoCanDeploy: Whole workspace
+    test: true
+
+# Cycloid's preparation tasks, in order. An id is never renamed and never reused.
+tasks:
+  - id: workspace-template
+    title: "Once per Cycloid instance: the workspace template"
+    file: runbooks/workspace-template/any.md
+  - id: workspace
+    title: Create the workspace from the template
+    file: runbooks/workspace/any.md
+    academyTask: tenantCreated
+  - id: teams
+    title: Check the teams
+    file: runbooks/teams/any.md
+  - id: runner
+    title: Get the workspace's jobs run
+    file: runbooks/runner/any.md
+    academyTask: runnerContainer
+  - id: plugins
+    title: Enable the Kubernetes and AWS plugins
+    file: runbooks/plugins/aws-kubernetes.md
+  - id: catalog-repository
+    title: Add the catalog repository
+    file: runbooks/catalog-repository/any.md
+  - id: blueprint-sources
+    title: Add the Blueprint sources
+    file: runbooks/blueprint-sources/aws-kubernetes.md
+  - id: publish-blueprints
+    title: Publish the Blueprints
+    file: runbooks/publish-blueprints/aws-kubernetes.md
+  - id: environments
+    title: Create the Environments
+    file: runbooks/environments/any.md
+  - id: environment-rights
+    title: Give the rights on the Environments
+    file: runbooks/environment-rights/any.md
+  - id: promotion-policy
+    title: Create the promotion policy
+    file: runbooks/promotion-policy/any.md
+  - id: check-before-activating
+    title: Before activating
+    file: runbooks/check-before-activating/aws-kubernetes.md
