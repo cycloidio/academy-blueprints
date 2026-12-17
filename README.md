@@ -13,7 +13,7 @@ for a trial: their Git provider, their cloud and their stack.
 | `blueprints/app/<stack>/` | What the Development team deploys: each folder is one Blueprint source. Per cloud only where the cloud changes the app's Blueprint (`<cloud>-serverless`) |
 | `blueprints/checks/` | Test Blueprints for Cycloid's own checks, not for testers |
 | `runbooks/<task>/` | The text of Cycloid's preparation tasks, one folder per task, one plain Markdown file per variant |
-| `missions/<key>/<mission>/` | The missions' full text. None yet |
+| `missions/<key>/<mission>/` | The missions' full text, for the missions walked end to end (`missions/README.md`) |
 | `cloud-setup/<cloud>/` | Scripts a tester runs in their own cloud account |
 | `docs/` | The walk log and the history of decisions |
 
