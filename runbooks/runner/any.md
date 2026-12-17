@@ -29,8 +29,9 @@ member of the cycloidio organisation can pull it.
 Check: Settings → Platform → Runners shows the runner **Online**. That a run leaves Pending is checked once the
 Environments exist, with `Academy hello`.
 
-If runs stay "Queued for a runner with tag default" while the runner reads **Online**: seen once, on 2026-12-17, after
-the platform was moved. Restarting the runner and starting it on a newer version changed nothing. A new runner did:
-**New runner** again, the new settings file in place of the old one, the container removed and started again with the
-panel's command; it took a job within half a minute. Then delete the old runner in Cycloid. Cause not known, with the
-Cycloid team.
+If runs stay "Queued for a runner with tag default" while the runner reads **Online** and its log shows no job taken:
+the runner is not the cause, and nothing done to it helps. Seen on 2026-12-17 on a workspace created the day before:
+restarting the runner, starting it on a newer version and replacing it by a new runner changed nothing, while a runner
+installed the same way for an older workspace took a job within half a minute. The platform is not handing this
+workspace's runs to its runners. Ask the Cycloid team to check that the platform serves the workspace's runs; a trial
+workspace cannot be activated before a run of `Academy hello` succeeds.
