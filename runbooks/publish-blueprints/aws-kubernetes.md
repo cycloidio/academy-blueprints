@@ -1,12 +1,17 @@
-Open each Blueprint and **Publish** (it cuts v1).
+Open each Blueprint and **Publish**: the dialog cuts v1. **Publish** is greyed out while the page has unsaved
+edits: **Save details** first. In the dialog leave **Version label** empty and **Breaking change** off, and replace
+or clear the **Release notes**: they are pre-filled from the last commit of the branch, whatever it changed, and
+people read them in the catalog.
 
-`Academy hello` is the Blueprint that checks the runner takes a step: publish it for that check. Not decided:
-whether it stays published once the runner is checked. As it is, every member of the workspace can deploy it.
+`Academy hello` is the Blueprint that checks the runner takes a step: publish it for that check. It asks for an
+Environment, so the run itself is done once the Environments exist. Not decided: whether it stays published once
+the runner is checked. As it is, every member of the workspace can deploy it.
 
 If a publish says "Credential type … is provided by the … plugin, which is not enabled for this tenant", the plugins
 task was skipped: enable that plugin and publish again.
 
-Check: Academy cluster and Academy App (Kubernetes) show a published version.
+Check: Settings → Catalog → Blueprints shows the three **Published** at `v1`, each with the owner and the access of
+the previous task's table. The list also holds the Blueprints every new workspace comes with.
 
 ## After a later change in Git
 

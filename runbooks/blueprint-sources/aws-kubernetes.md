@@ -16,7 +16,7 @@ the drafts in step; decision 2026-11-20); if the dialog shows a webhook secret, 
 
 The branch and the folder of a source cannot be changed later: remove the source and add it again.
 
-Then on each Blueprint: its row menu → **Edit Blueprint** → **Details** → **Ownership & access**:
+Then open each Blueprint (Settings → Catalog → Blueprints), set **Ownership & access** and select **Save details**:
 
 | Blueprint | Owner team | Visibility | Who can deploy |
 |---|---|---|---|
@@ -24,13 +24,15 @@ Then on each Blueprint: its row menu → **Edit Blueprint** → **Details** → 
 | Academy App (Kubernetes) | Development Team | All teams in the tenant | Owner team |
 | Academy hello | Platform Team | All teams in the tenant | Whole workspace |
 
-These are the values of the workspace used for the walks, read on 2026-12-10, when one source on the
-repository's root brought the three Blueprints and the owner team was set by hand on each.
+A Blueprint arrives with its source's owner, **All teams in the tenant** and **Whole workspace**: the cluster and the
+app each need **Owner team** under **Who can deploy**, or any Developer could deploy a cluster. A change saved here
+applies at once and cuts no version, before or after publishing.
 
 Walked with this layout on 2026-12-17: a source on a folder below the root finds the Blueprint of its folder and no
 other. An **Owner** changed on a source afterwards applies only to what it imports later, in Cycloid's
 documentation: a Blueprint imported under the wrong owner is put right on the Blueprint itself, with the table
-above. **Not walked**: a source whose owner is not the repository's team giving its Blueprint that owner at import.
+above. Walked: changing the owner on a source did not move the Blueprint it had already imported. **Not walked**: a source
+whose owner is not the repository's team giving its Blueprint that owner at import.
 Check the owner on each Blueprint.
 
 Check: the repository's **Blueprint sources** lists three sources, each **Synced** with 1 Blueprint and the owner of

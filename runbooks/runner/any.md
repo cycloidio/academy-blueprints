@@ -20,5 +20,5 @@ the runner's page, **Credentials**, **Rotate credentials**.
 Open, for the Cycloid team: who provides this runner for each trial workspace. The runner image is private, so only a
 member of the cycloidio organisation can pull it.
 
-Check: Settings → Platform → Runners shows the runner **Online**. That a run leaves Pending is checked when the
-Blueprints are published, with `Academy hello`.
+Check: Settings → Platform → Runners shows the runner **Online**. That a run leaves Pending is checked once the
+Environments exist, with `Academy hello`.
