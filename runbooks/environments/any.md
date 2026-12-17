@@ -25,7 +25,7 @@ Once the run has succeeded, remove its Resource (decision 2026-12-17): the Resou
 remove**, and type its slug to confirm. It removes the Resource from Cycloid and touches nothing outside it; `Academy
 hello` creates nothing. Not walked.
 
-Walked 2026-12-17, the three Environments and the expiry; the run of `Academy hello` not yet.
+Walked 2026-12-17: the three Environments, the expiry and the run of `Academy hello`. Not walked: **Force remove**.
 
 Check: Environments lists the three, each with its type and `Platform Team`; `previews` shows the sentence about pull
 request previews; the run of `Academy hello` succeeded and its Resource is gone from `dev`.

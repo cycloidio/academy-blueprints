@@ -15,4 +15,5 @@ before the workspace is activated in the Academy (the Academy runbook's step 5):
 You stay a member of `Platform Team` and of `Development Team` (decision 2026-12-17). Left as it is until decided
 otherwise: your Owner assignment, by name, on the three Environments.
 
-Walked task by task on 2026-12-17, except the run of `Academy hello`.
+Walked task by task on 2026-12-17. Not walked: removing the Resource of `Academy hello`, and the tester's place in the
+teams.
