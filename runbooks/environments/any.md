@@ -20,8 +20,8 @@ these limits." Leave the **Repository** panel of the three Environments empty.
 
 Then the runner's proof, which needs an Environment: **Deploy** → `Academy hello`, a name such as `hello`, stewarding
 team `Platform Team`, Environment `dev`, the form as proposed. The run must leave **Pending** and succeed. A run that
-stays "Queued for a runner with tag default" while the runner reads **Online** is not a fault of this task: see the
-runner task, then ask the Cycloid team (seen 2026-12-17 after a move of the platform; cause not known).
+stays "Queued for a runner with tag default" while the runner reads **Online** is not a fault of this task: the runner
+task says what was done about it.
 
 Walked 2026-12-17, the three Environments and the expiry; the run of `Academy hello` not yet.
 

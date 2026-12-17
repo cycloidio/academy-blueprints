@@ -7,11 +7,12 @@ Settings → Platform → Runners → **New runner** (Academy runbook step 4):
 - **Exec step runtime**: **Container**. The Blueprints of this repository run their steps in Docker images.
 - The other fields as the form shows them.
 
-**Create runner** opens **Install runner**, with the settings file and three install commands: Docker, Docker on
-macOS and Kubernetes. Save the settings file as `cycloid-runner.env` in the folder the command is run from, run
-`chmod 600` on it, then run the command for the host. The macOS command names the same folder and the same volumes
-each time, and no container name: on a host that already runs a runner, give this one its own folder, name and
-volumes.
+**Create runner** opens **Install runner**, with the settings file and three install commands: Docker, Docker on macOS
+and Kubernetes. Save the settings file as `cycloid-runner.env` in the folder the command is run from, run `chmod 600`
+on it, then run the command for the host. The macOS command names the same folder (`$HOME/cycloid-runner`) and the
+same volumes each time, and no container name: on a host that already runs a runner, give this one its own folder,
+name and volumes. Use the image version the panel's command names: it follows the platform's build (three different
+versions in one day on 2026-12-17), and the version a runner's page recommends can be another one.
 
 The settings file holds a secret, and the **Install runner** panel shows it in clear, once. Keep it on the runner's
 host only: never in a Git repository, a ticket, a message or a screenshot of that panel. If it was shown anywhere:
@@ -22,3 +23,9 @@ member of the cycloidio organisation can pull it.
 
 Check: Settings → Platform → Runners shows the runner **Online**. That a run leaves Pending is checked once the
 Environments exist, with `Academy hello`.
+
+If runs stay "Queued for a runner with tag default" while the runner reads **Online**: seen once, on 2026-12-17, after
+the platform was moved. Restarting the runner and starting it on a newer version changed nothing. A new runner did:
+**New runner** again, the new settings file in place of the old one, the container removed and started again with the
+panel's command; it took a job within half a minute. Then delete the old runner in Cycloid. Cause not known, with the
+Cycloid team.
