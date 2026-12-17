@@ -67,15 +67,15 @@ not walked: the app's source was added with the default owner and corrected by h
   pull request previews. Not decided: whether Cycloid enables it with the other plugins or the tester does when they
   connect their Git.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
-  of the workspace can deploy it. And whether the Resource its run leaves in `dev` is removed.
-- Whether the tester, as Owner of the workspace, is also placed in `Platform Team`. The walk showed that a workspace's
-  creator is a member of `Engineering` only, and that the wizards offer only one's own teams as stewarding team.
-- Whether the person who prepares a workspace leaves `Platform Team`, and gives up the Owner assignment each
-  Environment gives its creator by name, before the workspace is activated.
+  of the workspace can deploy it. The Resource of its run is removed (decision 2026-12-17).
+- Whether the person who prepares a workspace gives up the Owner assignment each Environment gives its creator by
+  name. They stay a member of `Platform Team` and `Development Team`, and the tester is placed in both as Team lead
+  before activation (decisions 2026-12-17).
 - How a new workspace gets its runs served by the platform without an act by hand on the platform (the log's G46).
-- Setting the **Team lead** of `Development Team` is the tester's act, not a task here: in the mission where a
-  developer can be invited into that team, the tester sets that developer as its Team lead; when nobody is invited, the
-  tester takes the role themselves (decisions 2026-12-16).
+- Team leads: the preparation places the tester as Team lead of `Platform Team` and of `Development Team` (decision
+  2026-12-17). Making an invited developer a Team lead of `Development Team` stays the tester's act, in the mission
+  where a developer can be invited (decision 2026-12-16). The decision of 2026-12-16 for the case where nobody is
+  invited, the tester taking the role themselves, has nothing left to do.
 - Blueprint ids: the Blueprints keep `academy-cluster` and `academy-app`. Names by cloud, stack and flavour are
   proposed for the day a second flavour arrives, and not decided.
 - The tag inside the cluster Blueprint, which pins its Terraform files: whether it stays, now that nothing else here

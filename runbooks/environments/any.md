@@ -1,9 +1,7 @@
-The **Stewarding team** list of the wizard offers only the teams you are a member of, and the template leaves the
-workspace's creator in `Engineering` only. So first: Teams → `Platform Team` → **Add member**, yourself, role
-**Member** (walked 2026-12-17: before it the list offered `Engineering` alone, after it `Platform Team`). Not decided:
-whether you leave the team again before the workspace is activated.
+The **Stewarding team** list of the wizard offers only the teams you are a member of: the teams task made you a member
+of `Platform Team` (walked 2026-12-17: before it the list offered `Engineering` alone).
 
-Then Environments → **New environment** (three screens: General, Configuration, Review), with **Platform
+Environments → **New environment** (three screens: General, Configuration, Review), with **Platform
 Environment**, the Environment Blueprint provided at platform level (decision 2026-12-10; the catalog repository
 brings none since 2026-12-08). A colour is required; the icon is free. Stewarding team and Code Owner are the same
 team.
@@ -23,7 +21,11 @@ team `Platform Team`, Environment `dev`, the form as proposed. The run must leav
 stays "Queued for a runner with tag default" while the runner reads **Online** is not a fault of this task: the runner
 task says what was done about it.
 
+Once the run has succeeded, remove its Resource (decision 2026-12-17): the Resource's page, the **⋯** menu → **Force
+remove**, and type its slug to confirm. It removes the Resource from Cycloid and touches nothing outside it; `Academy
+hello` creates nothing. Not walked.
+
 Walked 2026-12-17, the three Environments and the expiry; the run of `Academy hello` not yet.
 
 Check: Environments lists the three, each with its type and `Platform Team`; `previews` shows the sentence about pull
-request previews; the run of `Academy hello` succeeded.
+request previews; the run of `Academy hello` succeeded and its Resource is gone from `dev`.
