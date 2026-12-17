@@ -25,6 +25,6 @@ outside this repository.
 | Create and change a Blueprint | `any/create-and-change-a-blueprint/` | 2026-12-17 |
 
 Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): Connect your Git stops when GitHub
-returns to Cycloid after the App is installed; Connect your cloud is walked on Cycloid's side only, the cloud
-account's side is not; Create your cluster and every mission after it need both. The questions that end a mission are
-not kept in this repository, which is public.
+returns to Cycloid after the App is installed; Connect your cloud is walked on both sides, and its text waits for the
+first deployment to prove that the cloud account accepts Cycloid's token; Create your cluster and every mission after
+it are not walked yet. The questions that end a mission are not kept in this repository, which is public.
