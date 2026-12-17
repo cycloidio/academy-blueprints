@@ -1,4 +1,4 @@
-Two acts for each team: the deploy right, on each Environment, and the eligibility, on the team.
+One act for each team on each Environment, the deploy right; the eligibility needs none.
 
 The deploy right: the Environment's **Access** tab → **Who can deploy here** → **Add assignment** → Team, then a role.
 
@@ -18,14 +18,13 @@ and 2026-12-16; walked). What keeps a direct deploy out of `prod` is the promoti
 rights.
 
 The eligibility is the second condition of a deploy: the stewarding team of what is deployed must be eligible on the
-Environment. It is set on the team's page, and the **Environment eligibility** line of the team's Overview shows the
-result: `Platform Team` on `dev` and `prod`; `Development Team` on `dev`, `prod` and `previews` (walked 2026-12-17).
-The teams the template creates start with no limit at all ("3 teams with no eligibility limit (any environment)" under
-the assignments of the **Access** tab). Once a team has a list, an Environment created later is not eligible for it
-until it is added to the list.
+Environment. The teams the template creates have no limit, and they keep none (decision 2026-12-17): nothing to set. A
+team with a list is not eligible on an Environment created later until it is added, which would stop a tester who
+creates one. If a team has a list all the same, its Overview marks an Environment "Not on any list": remove the list
+on the team's page.
 
 The person who created the Environment is on that list too, by name, as **Owner**. Leave the line. Not decided:
 whether it is removed before the workspace is activated.
 
-Check: each Environment's **Access** tab shows these assignments. The Overview of `Platform Team` reads "2 of 3
-eligible", with `previews` "Not on any list"; the Overview of `Development Team` reads "3 of 3 eligible".
+Check: each Environment's **Access** tab shows these assignments. The Overview of `Platform Team` and of `Development
+Team` reads "3 of 3 eligible", each Environment marked "No limit set".
