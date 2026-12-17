@@ -54,10 +54,12 @@ same day by Olivier. They become the contract when the Academy writes them into 
 
 ## Walked or not
 
-For GitHub, AWS and Kubernetes: the tasks up to publishing were walked on the alpha on 2026-11-24 with one Blueprint
-source on the repository's root (`docs/first-path-log.md`, T26 to T28); the Environments, the rights and the promotion
-policy were walked by Olivier as a tester's first steps, before they became Cycloid's. Adding three sources on
-sub-folders is not walked. The whole list was never walked as one pass on a new workspace.
+For GitHub, AWS and Kubernetes: the twelve tasks were walked in order on a new workspace of the alpha on 2026-12-16
+and 2026-12-17 (`docs/first-path-log.md`, T95 to T106), with the three sources on sub-folders, and each task text was
+corrected as the walk went. Two things did not pass. No run starts on that workspace (the log's G46, with the Cycloid
+team): the runner's proof with `Academy hello`, a deploy by a member of either team, a promotion and a deploy of the
+cluster Blueprint since its move are not done. And a source added with an owner other than the repository's team was
+not walked: the app's source was added with the default owner and corrected by hand.
 
 ## Not yet
 
@@ -65,8 +67,12 @@ sub-folders is not walked. The whole list was never walked as one pass on a new 
   pull request previews. Not decided: whether Cycloid enables it with the other plugins or the tester does when they
   connect their Git.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
-  of the workspace can deploy it.
-- Whether the tester, as Owner of the workspace, is also placed in `Platform Team`.
+  of the workspace can deploy it. And whether the Resource its run leaves in `dev` is removed.
+- Whether the tester, as Owner of the workspace, is also placed in `Platform Team`. The walk showed that a workspace's
+  creator is a member of `Engineering` only, and that the wizards offer only one's own teams as stewarding team.
+- Whether the person who prepares a workspace leaves `Platform Team`, and gives up the Owner assignment each
+  Environment gives its creator by name, before the workspace is activated.
+- How a new workspace gets its runs served by the platform without an act by hand on the platform (the log's G46).
 - Setting the **Team lead** of `Development Team` is the tester's act, not a task here: in the mission where a
   developer can be invited into that team, the tester sets that developer as its Team lead; when nobody is invited, the
   tester takes the role themselves (decisions 2026-12-16).
