@@ -22,10 +22,10 @@ outside this repository.
 | Mission | Folder | Walked |
 |---|---|---|
 | See what Cycloid set up for you (the tour) | `any/see-what-cycloid-set-up/` | 2026-12-17 |
+| Connect your cloud | `aws/connect-your-cloud/` | 2026-12-17 |
+| Create your cluster | `aws-kubernetes/create-your-cluster/` | 2026-12-17 |
 | Create and change a Blueprint | `any/create-and-change-a-blueprint/` | 2026-12-17 |
 
 Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): Connect your Git stops when GitHub
-returns to Cycloid after the App is installed; Connect your cloud is walked on both sides and proven by the cluster's
-deployment, and Create your cluster is walked up to the kubeconfig: their texts come with the next change, once the
-kubeconfig is in place; every mission after them needs the service's repository in Cycloid. The questions that end a
-mission are not kept in this repository, which is public.
+returns to Cycloid after the App is installed, and every mission after the cluster needs the service's repository in
+Cycloid. The questions that end a mission are not kept in this repository, which is public.
