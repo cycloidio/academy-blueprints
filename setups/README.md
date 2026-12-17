@@ -55,12 +55,12 @@ same day by Olivier. They become the contract when the Academy writes them into 
 ## Walked or not
 
 For GitHub, AWS and Kubernetes: the twelve tasks were walked in order on a new workspace of the alpha on 2026-12-16
-and 2026-12-17 (`docs/first-path-log.md`, T95 to T108), with the three sources on sub-folders, and each task text was
+and 2026-12-17 (`docs/first-path-log.md`, T95 to T109), with the three sources on sub-folders, and each task text was
 corrected as the walk went. The runs of `Academy hello` succeeded once the Cycloid operations team had added the
 workspace to the list the platform serves (the log's G46). Not walked: a source added with an owner other than the
-repository's team (the app's source was added with the default owner and corrected by hand); removing the Resource of
-`Academy hello`; adding the tester to the two teams; a deploy by a member of either team, a promotion and a deploy of
-the cluster Blueprint since its move, which belong to the tester's missions and need a cloud account connected.
+repository's team (the app's source was added with the default owner and corrected by hand); adding the tester to the
+two teams; a deploy by a member of either team, a promotion and a deploy of the cluster Blueprint since its move,
+which belong to the tester's missions and need a cloud account connected.
 
 ## Not yet
 

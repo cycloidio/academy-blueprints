@@ -22,10 +22,10 @@ stays "Queued for a runner with tag default" while the runner reads **Online** i
 task says what was done about it.
 
 Once the run has succeeded, remove its Resource (decision 2026-12-17): the Resource's page, the **⋯** menu → **Force
-remove**, and type its slug to confirm. It removes the Resource from Cycloid and touches nothing outside it; `Academy
-hello` creates nothing. Not walked.
+remove**, and type its slug to confirm. On a deployed Resource **Delete** is greyed and **Force remove** is the entry
+that works. It removes the Resource from Cycloid and touches nothing outside it; `Academy hello` creates nothing.
 
-Walked 2026-12-17: the three Environments, the expiry and the run of `Academy hello`. Not walked: **Force remove**.
+Walked 2026-12-17: the three Environments, the expiry, the run of `Academy hello` and the removal of its Resource.
 
 Check: Environments lists the three, each with its type and `Platform Team`; `previews` shows the sentence about pull
 request previews; the run of `Academy hello` succeeded and its Resource is gone from `dev`.
