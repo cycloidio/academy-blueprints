@@ -5,5 +5,5 @@ before the workspace is activated in the Academy (the Academy runbook's step 5):
 - **Runner** online; **Kubernetes** and **AWS** plugins enabled.
 - **Catalog**: the three sources **Synced**; Academy cluster owned by `Platform Team` and Academy App (Kubernetes)
   owned by `Development Team`, each with a published version.
-- **Environments**: `dev`, `prod` and the preview Environment, with their assignments and eligibility.
+- **Environments**: `dev`, `prod` and `previews`, with their assignments and eligibility.
 - **Promotion policy**: Development, then Production, enforced.

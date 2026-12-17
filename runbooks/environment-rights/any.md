@@ -9,7 +9,7 @@ Two acts for each team on each Environment:
 |---|---|---|---|
 | `dev` | Deployer | Owner | both teams |
 | `prod` | Owner | Deployer | both teams |
-| the preview Environment | none | Deployer | `Development Team` |
+| `previews` | none | Deployer | `Development Team` |
 
 `Development Team` is Deployer on `prod` so that Developers release without the Platform team (decisions of 2026-12-15
 and 2026-12-16; walked). What keeps a direct deploy out of `prod` is the promotion policy of the next task, not
