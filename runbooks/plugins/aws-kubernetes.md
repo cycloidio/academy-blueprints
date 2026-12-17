@@ -1,4 +1,9 @@
-Settings → Platform → Plugins → **Kubernetes** → Enable, and approve its permissions. The same for **AWS**.
+Settings → Platform → Plugins → **Kubernetes** → **Enable**. The same for **AWS**.
+
+The dialog lists the plugin's permissions, its **Destinations** and the **Runner tag**. Leave them as it proposes
+them: no destination for Kubernetes, `sts.amazonaws.com` for AWS, and the tag `default`, under which the dialog
+names the runner of the previous task. In Cycloid's files a cluster's address joins the Kubernetes plugin's
+destinations when its kubeconfig is added; that part is the tester's and was not walked here.
 
 - Kubernetes: Cycloid refuses to publish a Blueprint that requires a credential of a plugin the workspace has not
   enabled. Academy App (Kubernetes) requires a `kubeconfig` credential, so its publish fails without it.

@@ -2,9 +2,11 @@ A Blueprint source is one repository, one branch and one folder, with one folder
 repository groups its Blueprints by what the prospect chose, so this setup takes three sources on
 `cycloidio/academy-blueprints`.
 
-Settings → Catalog → Blueprints → **Add Blueprint source**, once per row: branch `master`, the **Root path** below,
-the **Owner** team below, Auto-sync on, **no webhook** (Sync now and the daily check keep the drafts in step;
-decision 2026-11-20).
+Open the repository of the previous task, then **Blueprint sources** → **Add Blueprint source**, once per row:
+**Branch** `master`, the **Root path** below, the **Owner** team below, Auto-sync on. The dialog preselects the
+repository's team as **Owner**: change it for the app's source. **Scan repository** lists the Blueprints found under
+that folder, one for each of these sources; then **Import 1**. Add **no webhook** (Sync now and the daily check keep
+the drafts in step; decision 2026-11-20); if the dialog shows a webhook secret, take no screenshot of it.
 
 | Root path | Owner team | What it brings |
 |---|---|---|
@@ -25,10 +27,14 @@ Then on each Blueprint: its row menu → **Edit Blueprint** → **Details** → 
 These are the values of the workspace used for the walks, read on 2026-12-10, when one source on the
 repository's root brought the three Blueprints and the owner team was set by hand on each.
 
-**Not walked with this layout** (decision 2026-12-16): a source on a folder below the root, and whether the source's
-owner team gives each Blueprint the right owner at import. Check the owner on each Blueprint the first time.
+Walked with this layout on 2026-12-17: a source on a folder below the root finds the Blueprint of its folder and no
+other. An **Owner** changed on a source afterwards applies only to what it imports later, in Cycloid's
+documentation: a Blueprint imported under the wrong owner is put right on the Blueprint itself, with the table
+above. **Not walked**: a source whose owner is not the repository's team giving its Blueprint that owner at import.
+Check the owner on each Blueprint.
 
-Check: each source shows **Synced**, with no error; the catalog lists the three Blueprints.
+Check: the repository's **Blueprint sources** lists three sources, each **Synced** with 1 Blueprint and the owner of
+the first table; the catalog lists the three Blueprints.
 
 Later changes, as Cycloid's documentation gives them: a folder added under a source's root shows as "New, not
 imported" until someone clicks **Import**; a folder removed from Git leaves its Blueprint in the catalog (seen),
