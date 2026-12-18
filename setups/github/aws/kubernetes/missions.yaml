@@ -40,8 +40,14 @@ missions:
     for: [Development Team]
     folder: missions/kubernetes/promote-to-production
   - title: Add an approval on production
-    for: [Platform Team, Development Team]
-    folder: missions/kubernetes/add-an-approval-on-production
+    for: [Platform Team]
+    folder: missions/any/add-an-approval-on-production
+  - title: Ask for an approval
+    for: [Development Team]
+    folder: missions/kubernetes/ask-for-an-approval
+  - title: Approve or reject a request
+    for: [Development Team]
+    folder: missions/kubernetes/approve-or-reject-a-request
   - title: Catalog, ownership and standards
     for: [Platform Team]
   - title: Delivery metrics
