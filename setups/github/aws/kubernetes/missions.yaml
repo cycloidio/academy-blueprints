@@ -38,6 +38,7 @@ missions:
     folder: missions/github/preview-a-pull-request
   - title: Promote to production
     for: [Development Team]
+    folder: missions/kubernetes/promote-to-production
   - title: Add an approval on production
     for: [Platform Team, Development Team]
   - title: Catalog, ownership and standards

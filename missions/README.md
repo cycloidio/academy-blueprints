@@ -31,8 +31,9 @@ outside this repository.
 | Day-2: change your app | `kubernetes/day-2-change-your-app/` | 2026-12-18 |
 | Set up previews | `github/set-up-previews/` | 2026-12-18 |
 | Preview a pull request | `github/preview-a-pull-request/` | 2026-12-18 |
+| Promote to production | `kubernetes/promote-to-production/` | 2026-12-18 |
 
-Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): Promote to production stops in the
-promotion wizard, which no longer asks for the Environment (the log's G49), and the approval mission needs a
-promotion. The ownership and metrics missions were looked at and need their steps rewritten against what a new
-workspace holds. The questions that end a mission are not kept in this repository, which is public.
+Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): the approval mission, which
+can be walked now that a promotion goes through again. The ownership and metrics missions were looked at and need
+their steps rewritten against what a new workspace holds. The questions that end a mission are not kept in this
+repository, which is public.
