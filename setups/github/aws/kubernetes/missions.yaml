@@ -41,6 +41,7 @@ missions:
     folder: missions/kubernetes/promote-to-production
   - title: Add an approval on production
     for: [Platform Team, Development Team]
+    folder: missions/kubernetes/add-an-approval-on-production
   - title: Catalog, ownership and standards
     for: [Platform Team]
   - title: Delivery metrics

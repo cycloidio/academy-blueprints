@@ -32,8 +32,9 @@ outside this repository.
 | Set up previews | `github/set-up-previews/` | 2026-12-18 |
 | Preview a pull request | `github/preview-a-pull-request/` | 2026-12-18 |
 | Promote to production | `kubernetes/promote-to-production/` | 2026-12-18 |
+| Add an approval on production | `kubernetes/add-an-approval-on-production/` | 2026-12-18, but its last click |
 
-Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): the approval mission, which
-can be walked now that a promotion goes through again. The ownership and metrics missions were looked at and need
-their steps rewritten against what a new workspace holds. The questions that end a mission are not kept in this
-repository, which is public.
+Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): the ownership and metrics
+missions were looked at and need their steps rewritten against what a new workspace holds. The approval mission
+ends by removing its rule, which asks for the account's password: that last click is not walked. The questions
+that end a mission are not kept in this repository, which is public.
