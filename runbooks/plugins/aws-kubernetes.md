@@ -10,7 +10,8 @@ destinations when its kubeconfig is added; that part is the tester's and was not
 - AWS: the tester adds AWS credentials and a Provider; the AWS credential types do not exist in the workspace without
   the plugin.
 
-Not decided: who enables the plugin of the tester's Git provider (GitHub, in the alpha since 2026-12-08), which
-linking repositories and pull request previews need: Cycloid here, or the tester when they connect their Git.
+Do not enable the plugin of the tester's Git provider (GitHub, in the alpha since 2026-12-08), which linking
+repositories and pull request previews need. The tester enables it, as the workspace Owner, when they connect their
+Git: the plugin is then connected to their own account.
 
-Check: both show as Enabled on Settings → Platform → Plugins.
+Check: both show as Enabled on Settings → Platform → Plugins, and **GitHub** reads **Available**.

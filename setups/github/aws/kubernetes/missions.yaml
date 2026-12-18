@@ -14,6 +14,7 @@ missions:
     folder: missions/any/see-what-cycloid-set-up
   - title: Connect your Git
     for: [Platform Team]
+    folder: missions/github/connect-your-git
   - title: Connect your cloud
     for: [Platform Team]
     folder: missions/aws/connect-your-cloud
@@ -25,12 +26,16 @@ missions:
     optional: true
   - title: Deploy your app from the catalog
     for: [Development Team]
+    folder: missions/kubernetes/deploy-your-app
   - title: "Day-2: change your app"
     for: [Development Team]
+    folder: missions/kubernetes/day-2-change-your-app
   - title: Set up previews
     for: [Development Team]
+    folder: missions/github/set-up-previews
   - title: Preview a pull request
     for: [Development Team]
+    folder: missions/github/preview-a-pull-request
   - title: Promote to production
     for: [Development Team]
   - title: Add an approval on production
