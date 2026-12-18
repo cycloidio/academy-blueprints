@@ -1,0 +1,50 @@
+# The missions of a trial workspace whose request chose GitHub, AWS and Kubernetes, in the order they are walked,
+# with the teams each one is for. The Academy does not read this file (setups/README.md).
+format: 1
+git: github
+cloud: aws
+stack: kubernetes
+
+# `for` names the workspace's teams, as the workspace template creates them. `folder` is the mission's folder, from
+# the repository's root: a mission without one is not written yet (missions/README.md). `optional: true` marks a
+# mission the path can skip.
+missions:
+  - title: See what Cycloid set up for you
+    for: [Platform Team]
+    folder: missions/any/see-what-cycloid-set-up
+  - title: Connect your Git
+    for: [Platform Team]
+  - title: Connect your cloud
+    for: [Platform Team]
+    folder: missions/aws/connect-your-cloud
+  - title: Create your cluster
+    for: [Platform Team]
+    folder: missions/aws-kubernetes/create-your-cluster
+  - title: Invite a colleague and give roles
+    for: [Platform Team]
+    optional: true
+  - title: Deploy your app from the catalog
+    for: [Development Team]
+  - title: "Day-2: change your app"
+    for: [Development Team]
+  - title: Set up previews
+    for: [Development Team]
+  - title: Preview a pull request
+    for: [Development Team]
+  - title: Promote to production
+    for: [Development Team]
+  - title: Add an approval on production
+    for: [Platform Team, Development Team]
+  - title: Catalog, ownership and standards
+    for: [Platform Team]
+  - title: Delivery metrics
+    for: [Platform Team, Development Team]
+  - title: Create and change a Blueprint
+    for: [Platform Team]
+    folder: missions/any/create-and-change-a-blueprint
+  - title: Your own Terraform or OpenTofu module as a Blueprint
+    for: [Platform Team]
+  - title: Publish a "new service" golden path
+    for: [Platform Team]
+  - title: Create a new service from the golden path
+    for: [Development Team]

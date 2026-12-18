@@ -8,7 +8,7 @@ for a trial: their Git provider, their cloud and their stack.
 
 | Folder | What it holds |
 |---|---|
-| `setups/<git>/<cloud>/<stack>/` | One folder per offered combination, with a `setup.yaml`: the Blueprint sources to add, the Blueprints to publish and Cycloid's preparation tasks, in order. This is what the Academy reads (`setups/README.md`) |
+| `setups/<git>/<cloud>/<stack>/` | One folder per offered combination, with a `setup.yaml`: the Blueprint sources to add, the Blueprints to publish and Cycloid's preparation tasks, in order. This is what the Academy reads (`setups/README.md`). Beside it, `missions.yaml`: the combination's missions in order, with the teams each is for |
 | `blueprints/infra/<cloud>-<stack>/` | What the Platform team creates: each folder is one Blueprint source, with one folder per Blueprint |
 | `blueprints/app/<stack>/` | What the Development team deploys: each folder is one Blueprint source. Per cloud only where the cloud changes the app's Blueprint (`<cloud>-serverless`) |
 | `blueprints/checks/` | Test Blueprints for Cycloid's own checks, not for testers |
@@ -58,4 +58,6 @@ ruby scripts/check.rb
 ```
 
 It reads every `setup.yaml` under `setups/` and checks its fields, that the folders, Blueprints and task files it
-names exist, that Blueprint ids are unique, and that each task text follows the rules of `setups/README.md`.
+names exist, that Blueprint ids are unique, and that each task text follows the rules of `setups/README.md`. It also
+reads the `missions.yaml` beside each one: its fields, its teams, and that every mission folder it names exists, starts
+with the listed title and belongs to that combination.

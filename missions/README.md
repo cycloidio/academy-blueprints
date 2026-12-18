@@ -13,7 +13,8 @@ missions/
 ```
 
 Each mission folder holds its text as `mission.md`. The missions are not part of what the Academy reads: a
-`setup.yaml` lists Cycloid's preparation tasks only, and the order of the missions will be written here with them.
+`setup.yaml` lists Cycloid's preparation tasks only. The order of a combination's missions, and the teams each one is
+for, are in the `missions.yaml` beside its `setup.yaml` (`setups/README.md`; decision 2026-12-18).
 
 A mission's text is written here once it has been walked from its first step to its last on a workspace prepared with
 this repository's runbooks, with every label read on the screen. The design of the others is in the missions plan,

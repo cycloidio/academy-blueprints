@@ -33,6 +33,21 @@ with its date and a link here. So `master` holds only what staff can follow.
 These names are the draft agreed with the Academy on 2026-12-16; `id`, `visibility` and `whoCanDeploy` were added the
 same day by Olivier. They become the contract when the Academy writes them into its specs.
 
+## `missions.yaml`
+
+Beside each `setup.yaml`, and not read by the Academy: the missions of that combination, in the order they are walked,
+with who each one is for (decision 2026-12-18). A workspace's missions can then be loaded from this repository in
+order, for the right teams.
+
+| Field | What it is |
+|---|---|
+| `format` | `1` |
+| `git`, `cloud`, `stack` | The three keys again, checked against the path |
+| `missions` | The missions in path order: `title` (the first line of the mission's text), `for` (the workspace's teams the mission is for: `Platform Team`, `Development Team`, or both), `folder` (the mission's folder, once its text is written) and `optional: true` on a mission the path can skip |
+
+A mission without a `folder` is not written yet: it holds its place in the order. A mission's folder is under
+`missions/`, in `any` or in a key of this combination. The field names are a draft until Cycloid reads them.
+
 ## Tasks
 
 - Only Cycloid's tasks before activation. What the tester does, and what serves to walk the result as a tester, is
@@ -50,7 +65,7 @@ same day by Olivier. They become the contract when the Academy writes them into 
   (decision 2026-12-16).
 - One task per file, short: how to do it, how to check it is done.
 
-`ruby scripts/check.rb` checks all of this.
+`ruby scripts/check.rb` checks all of this, and each `missions.yaml`.
 
 ## Walked or not
 
