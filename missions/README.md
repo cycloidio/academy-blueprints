@@ -36,5 +36,5 @@ outside this repository.
 
 Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): the ownership and metrics
 missions were looked at and need their steps rewritten against what a new workspace holds. The approval mission
-ends by removing its rule, which asks for the account's password: that last click is not walked. The questions
+ends by disabling its rule, which asks for the account's password: that last click is not walked. The questions
 that end a mission are not kept in this repository, which is public.

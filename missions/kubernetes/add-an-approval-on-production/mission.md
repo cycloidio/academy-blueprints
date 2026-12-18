@@ -109,18 +109,19 @@ The rule covers every action in `prod`, not only promotions.
 A rejected request is not a failed deployment: nothing ran. The reason is kept in the audit log as it was typed, so
 write no personal data in it.
 
-## 7. Remove the rule (Platform team)
+## 7. Disable the rule (Platform team)
 
-The rule was a workaround for one person: remove it before the next missions.
+The rule was a workaround for one person: disable it before the next missions.
 
 1. Open **Workspace settings**, **Access policies**, **Approvals** again.
-2. On the rule's row, open the menu with the three dots and choose **Delete**. The dialog says that pending
-   requests that use this rule are cancelled, and: "Deleting this rule is permanent."
-3. Type the rule's name, `Production changes`, and click **Delete**.
+2. On the rule's row, open the menu with the three dots and choose **Disable**. The dialog says: "New requests stop
+   needing this approval. You can enable the rule again at any time." It also says that pending requests that use
+   this rule are cancelled.
+3. Click **Disable**.
 4. Cycloid asks you to confirm who you are: "Re-enter your password to continue." Type it and click **Continue**.
 
-The same menu has **Disable**, which keeps the rule for later: "You can enable the rule again at any time." It asks
-for your password in the same way.
+The rule stays in the list, ready for the day your team has a lead and other developers. The same menu has
+**Delete**, which is permanent.
 
 ## What stays open
 
@@ -130,4 +131,4 @@ and the person who asks can never approve their own request there. This mission 
 ## Done
 
 You are done when your promotion ran only after it was approved, the **Activity** of the Resource in `prod` names
-who approved it, your **Scale** request reads **Rejected** in its **Runs**, and the rule is removed.
+who approved it, your **Scale** request reads **Rejected** in its **Runs**, and the rule is disabled.
