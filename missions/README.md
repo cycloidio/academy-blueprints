@@ -26,7 +26,13 @@ outside this repository.
 | Connect your cloud | `aws/connect-your-cloud/` | 2026-12-17 |
 | Create your cluster | `aws-kubernetes/create-your-cluster/` | 2026-12-17 |
 | Create and change a Blueprint | `any/create-and-change-a-blueprint/` | 2026-12-17 |
+| Connect your Git | `github/connect-your-git/` | 2026-12-17 and 2026-12-18 |
+| Deploy your app from the catalog | `kubernetes/deploy-your-app/` | 2026-12-18 |
+| Day-2: change your app | `kubernetes/day-2-change-your-app/` | 2026-12-18 |
+| Set up previews | `github/set-up-previews/` | 2026-12-18 |
+| Preview a pull request | `github/preview-a-pull-request/` | 2026-12-18 |
 
-Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): Connect your Git stops when GitHub
-returns to Cycloid after the App is installed, and every mission after the cluster needs the service's repository in
-Cycloid. The questions that end a mission are not kept in this repository, which is public.
+Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): Promote to production stops in the
+promotion wizard, which no longer asks for the Environment (the log's G49), and the approval mission needs a
+promotion. The ownership and metrics missions were looked at and need their steps rewritten against what a new
+workspace holds. The questions that end a mission are not kept in this repository, which is public.
