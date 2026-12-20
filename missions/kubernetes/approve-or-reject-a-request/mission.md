@@ -4,7 +4,7 @@ For the Team lead of the Development team. About 20 minutes. Do **Ask for an app
 of your team do it: this mission decides the request it leaves pending.
 
 You approve a promotion and see it run. You reject a second request and see that nothing runs. Then you read what
-Cycloid keeps of both decisions, and you disable the rule.
+Cycloid keeps of both decisions. If you work alone, you end by disabling the rule.
 
 The last two parts are in **Workspace settings**. If you work alone, you hold every role and do them yourself. If
 you cannot open them, they are the Platform team's.
@@ -67,10 +67,13 @@ write no personal data in it.
 
 The audit log is also under **Workspace settings**, **Security & audit**.
 
-## 6. Disable the rule
+## 6. If you work alone, disable the rule
 
-Disable the rule before the next missions. If it let you approve your own requests, it was a workaround for one
-person, and it proves little.
+This part is for a tester who works alone. The rule lets you approve your own requests, a workaround for one
+person: it proves little, so disable it before the next missions.
+
+A team of several people skips this part and keeps the rule: a developer asks, the lead decides, and that is what
+the rule is for.
 
 1. Open **Workspace settings**, **Access policies**, then the **Approvals** tab.
 2. On the rule's row, open the menu with the three dots and choose **Disable**. The dialog says: "New requests stop
@@ -85,4 +88,5 @@ The rule stays in the list, ready for the day your team has a lead and other dev
 ## Done
 
 You are done when the promotion ran only after you approved it, the **Activity** of the Resource in `prod` names
-who approved it, the **Scale** request reads **Rejected** in its **Runs**, and the rule is disabled.
+who approved it, and the **Scale** request reads **Rejected** in its **Runs**. If you work alone, the rule is also
+disabled.

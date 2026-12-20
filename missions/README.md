@@ -40,7 +40,7 @@ Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail
 missions were looked at and need their steps rewritten against what a new workspace holds.
 
 The three approval missions were walked as one mission, then split by role, one mission per role (decision
-2026-12-18): the split is to be walked again. The last one ends by disabling the rule, which asks for the account's
-password: that last click is not walked.
+2026-12-18): the split is to be walked again. For a tester who works alone, the last one ends by disabling the rule,
+which asks for the account's password: that last click is not walked.
 
 The questions that end a mission are not kept in this repository, which is public.

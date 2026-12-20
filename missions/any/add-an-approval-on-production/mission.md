@@ -49,7 +49,8 @@ Step 5 depends on how you run this trial.
 ## What stays open
 
 Nothing is held yet: the rule waits for the next action in `prod`. In **Ask for an approval** a developer promotes
-and the promotion waits. In **Approve or reject a request** the Team lead decides, then disables this rule.
+and the promotion waits. In **Approve or reject a request** the Team lead decides. If you work alone, that mission
+ends by disabling this rule. A team of several people keeps it.
 
 Cycloid has a second way to hold a promotion: an approval gate on the promotion policy. It covers promotions only,
 and the person who asks can never approve their own request there. These missions do not use it.
