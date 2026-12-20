@@ -6,7 +6,8 @@ of your team do it: this mission decides the request it leaves pending.
 You approve a promotion and see it run. You reject a second request and see that nothing runs. Then you read what
 Cycloid keeps of both decisions, and you disable the rule.
 
-The last two parts are in **Workspace settings**. In a trial you hold every role, so you do them yourself.
+The last two parts are in **Workspace settings**. If you work alone, you hold every role and do them yourself. If
+you cannot open them, they are the Platform team's.
 
 ## What you will know at the end
 
@@ -18,7 +19,8 @@ The last two parts are in **Workspace settings**. In a trial you hold every role
 
 1. In the left menu, open **Approvals**. The page has two tabs. **Review** holds what others ask of you.
    **Requested** holds what you asked, and your own request stays there even when you may approve it.
-2. Open the request named "Promote my app into my app prod": under **Requested** if you asked for it yourself.
+2. Open the request named "Promote my app into my app prod": under **Requested** if you asked for it yourself,
+   under **Review** if a developer of your team did.
 3. Read it: who asks, the Resource in `prod`, and under **Inputs changed** the name `message`. The request does not
    show the old or the new value. To see what would change, open the app in `dev`.
 
@@ -31,10 +33,12 @@ The last two parts are in **Workspace settings**. In a trial you hold every role
 
 ## 3. Reject a request
 
-The rule covers every action in `prod`, not only promotions. To see a rejection, make a request of your own.
+The rule covers every action in `prod`, not only promotions. To see a rejection, a second request is needed. If you
+work alone, make it yourself, as below. With several people, a developer of your team does step 1, and the request
+waits for you under **Review**.
 
 1. On the Resource in `prod`, open **Actions**, then **Scale**. Choose `2` and click **Scale**.
-2. The Resource reads **Awaiting approval** again. Open **Approvals**, **Requested**, then the request named
+2. The Resource reads **Awaiting approval** again. Open **Approvals**, the same tab as before, then the request named
    "Scale on my app prod". Its type reads **Run action**, and **Inputs changed** lists `replicas`.
 3. Click **Reject**. The dialog says: "A rejection is final and can't be withdrawn. The requester sees your reason
    if you give one." Type a **Reason**, for example `One replica is enough for now`, and click **Reject request**.
@@ -65,7 +69,8 @@ The audit log is also under **Workspace settings**, **Security & audit**.
 
 ## 6. Disable the rule
 
-The rule let you approve your own request, a workaround for one person: disable it before the next missions.
+Disable the rule before the next missions. If it let you approve your own requests, it was a workaround for one
+person, and it proves little.
 
 1. Open **Workspace settings**, **Access policies**, then the **Approvals** tab.
 2. On the rule's row, open the menu with the three dots and choose **Disable**. The dialog says: "New requests stop

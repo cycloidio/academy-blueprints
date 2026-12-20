@@ -10,7 +10,7 @@ decides.
 
 - An approval rule holds an action before it runs. It does not change who is allowed to ask.
 - A rule says where it applies, which actions it holds and who approves.
-- What it means to let a person approve their own request.
+- When to let a person approve their own request, and what it costs.
 
 ## 1. Open the approval rules
 
@@ -26,19 +26,25 @@ decides.
    outside the list to close it. The list also names each type on its own: Deploy, Destroy, Run action,
    Reconfigure, Delete, Unlink and Force delete.
 4. Under **Approvers**, keep what is there: **Role**, `team_lead`, **Required**, and **Minimum approvals** at `1`.
-5. At the bottom, turn on **Allow the requester to approve their own request**.
+5. At the bottom is the option **Allow the requester to approve their own request**. If you work alone, with one
+   account for every role, turn it on. If several people, or several test accounts, hold the roles, leave it off.
+   Part 3 says why.
 6. Click **Create rule**. A message says "Rule created".
 
 The rule's row now reads: **Applies to** `Environment · prod`, **On actions** `All actions`, **Approvals needed**
-`1 from Team Lead`, and "requester may self-approve". It is **Enabled** at once.
+`1 from Team Lead` and, if you turned the option on, "requester may self-approve". It is **Enabled** at once.
 
 The lead who approves is the lead of the team that stewards the Resource, not the workspace Owner as such.
 
-## 3. Why the requester may approve
+## 3. When the requester may approve
 
-Step 5 is a workaround for a team of one. With that option off, the person who asks cannot be the person who
-approves, and a team whose only lead is the one promoting would wait for nobody. With it on, the approval proves
-less: one person is asked twice. A team with a lead and other developers leaves it off.
+Step 5 depends on how you run this trial.
+
+- **You work alone**, with one account for every role: turn the option on. With it off, the person who asks cannot
+  be the person who approves, and your own promotion would wait for nobody. It is a workaround, and the approval
+  then proves less: one person is asked twice.
+- **Several people, or several test accounts, hold the roles**: leave it off. A developer asks, and the lead of
+  their team, another person, decides. This is what an approval is for.
 
 ## What stays open
 
