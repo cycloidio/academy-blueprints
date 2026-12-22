@@ -87,8 +87,8 @@ move, which belong to the tester's missions and need a cloud account connected.
 - Whether the person who prepares a workspace gives up the Owner assignment each Environment gives its creator by
   name. They stay a member of `Platform Team` and `Development Team` (decision 2026-12-17).
 - The tester is invited last, once every other task is done, and the invitation is the activation (decision
-  2026-12-22). Not decided: the tester's workspace role, which two task texts name Owner. Not walked: the invitation,
-  and when the tester can be named Team lead.
+  2026-12-22). The tester is the workspace's Owner (decision 2026-12-22). Not walked: the invitation, and when the
+  tester can be made Owner and Team lead.
 - How a new workspace gets its runs served by the platform without an act by hand on the platform (the log's G46).
 - Team leads: the tester is to be Team lead of `Platform Team` and of `Development Team` (decision 2026-12-17).
   Making an invited developer a Team lead of `Development Team` stays the tester's act, in the mission where a

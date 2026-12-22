@@ -19,7 +19,10 @@ Last, once every other task is done and checked, invite the tester to the worksp
 Inviting the tester is the activation: in the same sitting, tick this task in the Academy and activate the workspace
 there.
 
-The tester is to be Team lead of `Platform Team` and of `Development Team` (decision 2026-12-17). Cycloid's
-documentation says that an invitation carries teams and no role: the person joins each team as Member, and a Team
-lead is named on the team's page once they have joined. Not walked: the invitation, and whether the role can be given
-before it is accepted. If it cannot, come back once the tester has joined and name them Team lead of both teams.
+The tester is to be the workspace's Owner (decision 2026-12-22) and Team lead of `Platform Team` and of
+`Development Team` (decision 2026-12-17). Cycloid's documentation says that an invitation sent from **Members**
+carries teams and no role: the person joins the workspace and each team as Member. Once they have joined, an Owner
+adds them in **Settings** → **General**, under **Owners** (the **Member** field, then **Add owner**; Cycloid may ask
+you to confirm your identity), and a Team lead is named on each team's page. Not walked: the invitation, and whether
+any of this can be done before it is accepted. If it cannot, come back once the tester has joined, add them as an
+Owner and name them Team lead of both teams.
