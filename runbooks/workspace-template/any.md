@@ -1,4 +1,5 @@
-Done once per Cycloid instance, not once per workspace.
+Done once per Cycloid instance, not once per workspace. For a later workspace on the same instance, the task is only
+its check, and it is still ticked in the Academy for each workspace.
 
 In the Admin Panel, create a workspace template named "Academy Build" (the name the Academy runbook uses) with the
 content of [`trial-workspace-template.json`](https://github.com/cycloidio/academy-blueprints/blob/master/runbooks/workspace-template/trial-workspace-template.json): the teams `Engineering`, then

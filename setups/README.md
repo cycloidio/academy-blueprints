@@ -73,9 +73,9 @@ For GitHub, AWS and Kubernetes: the twelve tasks were walked in order on a new w
 and 2026-12-17 (`docs/first-path-log.md`, T95 to T109), with the three sources on sub-folders, and each task text was
 corrected as the walk went. The runs of `Academy hello` succeeded once the Cycloid operations team had added the
 workspace to the list the platform serves (the log's G46). Not walked: a source added with an owner other than the
-repository's team (the app's source was added with the default owner and corrected by hand); adding the tester to the
-two teams; a deploy by a member of either team, a promotion and a deploy of the cluster Blueprint since its move,
-which belong to the tester's missions and need a cloud account connected.
+repository's team (the app's source was added with the default owner and corrected by hand); inviting the tester
+into the two teams; a deploy by a member of either team, a promotion and a deploy of the cluster Blueprint since its
+move, which belong to the tester's missions and need a cloud account connected.
 
 ## Not yet
 
@@ -85,12 +85,14 @@ which belong to the tester's missions and need a cloud account connected.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
   of the workspace can deploy it. The Resource of its run is removed (decision 2026-12-17).
 - Whether the person who prepares a workspace gives up the Owner assignment each Environment gives its creator by
-  name. They stay a member of `Platform Team` and `Development Team`, and the tester is placed in both as Team lead
-  before activation (decisions 2026-12-17).
+  name. They stay a member of `Platform Team` and `Development Team` (decision 2026-12-17).
+- The tester is invited last, once every other task is done, and the invitation is the activation (decision
+  2026-12-22). Not decided: the tester's workspace role, which two task texts name Owner. Not walked: the invitation,
+  and when the tester can be named Team lead.
 - How a new workspace gets its runs served by the platform without an act by hand on the platform (the log's G46).
-- Team leads: the preparation places the tester as Team lead of `Platform Team` and of `Development Team` (decision
-  2026-12-17). Making an invited developer a Team lead of `Development Team` stays the tester's act, in the mission
-  where a developer can be invited (decision 2026-12-16). The decision of 2026-12-16 for the case where nobody is
+- Team leads: the tester is to be Team lead of `Platform Team` and of `Development Team` (decision 2026-12-17).
+  Making an invited developer a Team lead of `Development Team` stays the tester's act, in the mission where a
+  developer can be invited (decision 2026-12-16). The decision of 2026-12-16 for the case where nobody is
   invited, the tester taking the role themselves, has nothing left to do.
 - Blueprint ids: the Blueprints keep `academy-cluster` and `academy-app`. Names by cloud, stack and flavour are
   proposed for the day a second flavour arrives, and not decided.
