@@ -96,5 +96,40 @@ checks:
   is not already true before the mission starts for a tester who walks the missions alone and in order. Every other
   result is a `confirm`, taken from the mission's **Done** lines. No `quiz`: its answers would be public.
 
-The header was accepted by the product's own check for every mission. Not walked: a mission loaded this way from
-its first step to its last, and whether each fact turns done.
+## The text
+
+The product draws the first numbered list of a text as the mission's steps, and puts the checks under its last
+step. So a mission's text is one numbered list:
+
+```markdown
+A few lines on who the mission is for, how long it takes and what to do first.
+
+## What you will know at the end
+
+- ...
+
+1. **Deploy the cluster**
+
+   1. In the left menu, open **Deploy**.
+   2. ...
+
+   A paragraph, a code block or a quote can follow inside the step.
+
+2. **Look at what you got**
+
+   ...
+
+## What stays open
+
+## Done
+```
+
+- Each step starts with its title in bold, alone on its line. What belongs to the step is indented under it: its
+  own numbered list, bullets, paragraphs, code.
+- No heading between two steps: a heading ends the list, and the checks would be drawn there.
+- The sections that close a mission stay headings, after the list.
+
+The header was accepted by the product's own check for every mission, and one mission was published in a test
+workspace and ended by its reader. A fact reads everything the person did before, on any Resource: with an account
+that had used **Edit** once, the fact of **Day-2: change your app** was done before its first step. Not seen: a
+fact turning done in front of its reader, which needs an account with no history.

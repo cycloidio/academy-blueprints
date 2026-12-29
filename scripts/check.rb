@@ -97,6 +97,17 @@ def mission_errors(file, title, mission_ids)
     end
   end
   found << "#{file}: the text repeats the title as a heading" if parts[2].lstrip.start_with?("# ")
+  # The product draws the first numbered list as the mission's steps and puts the checks under its last step.
+  lines = parts[2].lines
+  steps = lines.each_index.select { |i| lines[i] =~ /\A\d+\. / }
+  found << "#{file}: a part is a numbered heading, write it as a step of the list" if lines.any? { |l| l =~ /\A#+ \d+\. / }
+  if steps.empty?
+    found << "#{file}: the text has no numbered step"
+  else
+    found << "#{file}: a step has no bold title on its first line" unless steps.all? { |i| lines[i] =~ /\A\d+\. \*\*.+\*\*\s*\z/ }
+    found << "#{file}: the steps are not numbered from 1 in order" unless steps.map { |i| lines[i].to_i } == (1..steps.size).to_a
+    found << "#{file}: a heading splits the steps into two lists" if lines[steps.first..steps.last].any? { |l| l.start_with?("#") }
+  end
   found
 end
 

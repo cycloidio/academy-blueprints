@@ -27,49 +27,49 @@ again and watch the preview follow, then merge and watch it go away. Nobody clea
 - It follows the pushes once their checks pass, and ends when the pull request is merged or closed.
 - Cycloid tells the reviewers where to look, in a comment on the pull request.
 
-## 1. Open a pull request
+1. **Open a pull request**
 
-1. On GitHub, in your `academy-app`, create a branch, for example `blue-title`. Use a branch of the repository, not
-   a fork.
-2. On that branch, in `src/app.js`, give the page's title a colour: after `font-size: 2.25rem;` add
-   `color: #1d4ed8;`. Commit.
-3. Open a pull request from your branch to the default branch.
+   1. On GitHub, in your `academy-app`, create a branch, for example `blue-title`. Use a branch of the repository, not
+      a fork.
+   2. On that branch, in `src/app.js`, give the page's title a colour: after `font-size: 2.25rem;` add
+      `color: #1d4ed8;`. Commit.
+   3. Open a pull request from your branch to the default branch.
 
-## 2. Deploy the preview
+2. **Deploy the preview**
 
-1. In Cycloid, open your app under **Resources**, then **Pull requests**. Your pull request is listed, with its
-   checks: a count of those running, then "4 passed" about a minute and a half later.
-2. On its row, click **Deploy preview**.
-3. Read the dialog. **Runs in** is `previews`. **From the pull request** is your app at the commit of the pull
-   request, with "Checks passed" under it. **Expires** reads "3d after the last push, at most 7d". **Lifecycle** says
-   it follows pushes and ends when the pull request is merged or closed. The last line says that you deploy it as
-   yourself, on your own rights.
-4. Click **Deploy preview**. About half a minute later the row reads **Deployed**, with **Open**.
-5. Click **Open**. Your change runs at an address of its own, beside `dev`. The page shows the commit of the pull
-   request and the message of `dev`.
+   1. In Cycloid, open your app under **Resources**, then **Pull requests**. Your pull request is listed, with its
+      checks: a count of those running, then "4 passed" about a minute and a half later.
+   2. On its row, click **Deploy preview**.
+   3. Read the dialog. **Runs in** is `previews`. **From the pull request** is your app at the commit of the pull
+      request, with "Checks passed" under it. **Expires** reads "3d after the last push, at most 7d". **Lifecycle** says
+      it follows pushes and ends when the pull request is merged or closed. The last line says that you deploy it as
+      yourself, on your own rights.
+   4. Click **Deploy preview**. About half a minute later the row reads **Deployed**, with **Open**.
+   5. Click **Open**. Your change runs at an address of its own, beside `dev`. The page shows the commit of the pull
+      request and the message of `dev`.
 
-## 3. Read what Cycloid wrote on GitHub
+3. **Read what Cycloid wrote on GitHub**
 
-Open the pull request on GitHub. A comment by Cycloid's App is headed **Previews**: your app, **Deployed**, a link to
-the preview, when it expires and a link back to Cycloid. It ends on "Removed when this pull request is merged or
-closed." Cycloid keeps this one comment up to date.
+   Open the pull request on GitHub. A comment by Cycloid's App is headed **Previews**: your app, **Deployed**, a link to
+   the preview, when it expires and a link back to Cycloid. It ends on "Removed when this pull request is merged or
+   closed." Cycloid keeps this one comment up to date.
 
-## 4. Push again
+4. **Push again**
 
-1. On your branch, change the colour to `#1e3a8a` and commit.
-2. Wait for the checks of the new commit, about a minute and a half. You click nothing.
-3. In Cycloid, click the pull request's row, then **View preview** in the panel. The preview is a Resource named
-   after your app and the pull request. Its last run is an **Update**, and **Commit deployed** is your new commit.
+   1. On your branch, change the colour to `#1e3a8a` and commit.
+   2. Wait for the checks of the new commit, about a minute and a half. You click nothing.
+   3. In Cycloid, click the pull request's row, then **View preview** in the panel. The preview is a Resource named
+      after your app and the pull request. Its last run is an **Update**, and **Commit deployed** is your new commit.
 
-On the preview's page, **Redeploy** is greyed while the preview runs the latest commit, **Extend** gives it more
-time within the Environment's maximum, and **Delete preview** ends it now. The preview has one replica, whatever the
-scale of `dev`.
+   On the preview's page, **Redeploy** is greyed while the preview runs the latest commit, **Extend** gives it more
+   time within the Environment's maximum, and **Delete preview** ends it now. The preview has one replica, whatever the
+   scale of `dev`.
 
-## 5. Merge
+5. **Merge**
 
-1. On GitHub, merge the pull request.
-2. Read Cycloid's comment again: it now reads **Removing**.
-3. In Cycloid, the app's **Pull requests** tab is empty again, and the preview's Resource ends as **Destroyed**.
+   1. On GitHub, merge the pull request.
+   2. Read Cycloid's comment again: it now reads **Removing**.
+   3. In Cycloid, the app's **Pull requests** tab is empty again, and the preview's Resource ends as **Destroyed**.
 
 ## What stays open
 
