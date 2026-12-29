@@ -62,7 +62,7 @@ new code, a new setting, and more replicas. Each one is a click on the Resource 
    its first step says that it deploys the commit the Resource holds: an edit changes settings, never the code. Reload
    the app's page to see the new title.
 
-   After the run, the **Current inputs** of the **Overview** may still show the old message. Reload the page.
+   After the run, the **Configured inputs** of the **Overview** may still show the old message. Reload the page.
 
 4. **Scale**
 

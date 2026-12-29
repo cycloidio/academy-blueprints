@@ -44,28 +44,32 @@ you choose which repositories it reaches.
 
 2. **Enable the GitHub plugin**
 
-   1. In Cycloid, open **Settings**, then **Plugins** under **Platform**, and open **GitHub**. It reads **Available**.
-   2. Click **Enable**. The dialog **Enable plugin** lists what the plugin may do: push data records on Resource pages,
-      update Resource property values, and make HTTP requests to `api.github.com`. It runs on the runner with the tag
-      `default`.
-   3. Click **Enable**. A message says "Plugin enabled".
+   1. In Cycloid, open **Settings**, then **Plugins** under **Platform**, and open **GitHub**. The switch at the top
+      right of its page is off.
+   2. Read **Permissions**: "The plugin can only access what it declares here." It may push data records on Resource
+      pages, update Resource property values, and make HTTP requests to `api.github.com`.
+   3. Turn the switch on. A message says "Plugin enabled". Nothing else is asked.
 
-   Until the plugin is enabled, **Add** on the **Repositories** page offers **Git over HTTPS** only.
+   The plugin's work runs on your runner. After its first sync, **Recent executions** on this page names the runner
+   that did each one.
 
 3. **Install the GitHub App**
 
-   1. On the plugin's page, under **Authentication**, **GitHub App** is marked **Recommended**. Click **Install GitHub
-      App**. GitHub opens.
+   1. Open the plugin's **Configuration** tab. Under **Authentication**, **GitHub App** is marked **Recommended**.
+      Click **Install GitHub App**. GitHub opens.
    2. Choose the account that owns your `academy-app`.
    3. Under **Repository access**, choose **Only select repositories** and select `academy-app`.
    4. Read the permissions: read access to actions, checks and metadata; read and write access to code, commit
       statuses, deployments and pull requests. The page also says where GitHub sends you next: back to Cycloid.
    5. Click **Install & Authorize**. GitHub may ask you to confirm with your password or your passkey.
-   6. Back in Cycloid, open the plugin's page again. **GitHub App** now reads **In use**, with your account, the day it
-      was connected and the repositories it reaches.
+   6. Back in Cycloid, open the plugin's **Configuration** tab again. **GitHub App** now reads **In use**, with your
+      account, the day it was connected and the repositories it reaches.
 
-   The **Health** card of the page reads **Healthy** after the next sync, a few minutes later. **Choose on GitHub**
+   On the **Overview** tab, **Health** reads **Healthy** after the next sync, a few minutes later. **Choose on GitHub**
    takes you back to GitHub to change the selected repositories, and **Disconnect** ends the connection.
+
+   The **Configuration** tab may show a notice: "Workflow dispatch needs Actions read and write access". These missions
+   do not use workflow dispatch, and the notice says it: "Repository reads still work."
 
 4. **Add the repository for the developers**
 
@@ -86,5 +90,6 @@ cannot reach any other repository of your account until you select it on GitHub.
 
 ## Done
 
-You are done when the `ci` run of your `academy-app` is green, the GitHub plugin's page reads **In use** for **GitHub
-App**, and `academy-app` is listed under **Repositories** with `Development Team` and **Reachable**.
+You are done when the `ci` run of your `academy-app` is green, the GitHub plugin's **Configuration** tab reads **In
+use** for **GitHub App**, and `academy-app` is listed under **Repositories** with `Development Team` and
+**Reachable**.
