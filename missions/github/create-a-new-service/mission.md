@@ -36,12 +36,14 @@ repository from the team's template, and you deploy it with the Blueprint you al
    2. On **General**, change **Stewarding team** to `Development Team` if the form opens on another team: the
       path's GitHub token is stored on that team. Type a **Resource name**, for example `orders api`, and one line
       in **Description**. Click **Next**.
-   3. On **Credentials**, `GitHub new service` is already selected. You see its name, never its value. Click
-      **Next**.
-   4. On **Configuration**, **GitHub owner** is already chosen: the platform team decided where new services live.
+   3. On **Resource Group**, leave **No resource group** and click **Next**. The form asks for no Environment: a
+      repository belongs to none.
+   4. On **Credentials**, `GitHub new service` is already selected, with the team it is stored on. You see its
+      name, never its value. Click **Next**.
+   5. On **Configuration**, **GitHub owner** is already chosen: the platform team decided where new services live.
       In **Repository name**, type `orders-api`. Capital letters and spaces are refused. In **Description**, write
       one line on what the service does: it becomes the repository's description. Click **Next**.
-   5. On **Review**, click **Deploy**, then **Open run**.
+   6. On **Review**, click **Deploy**. The Resource's page opens. On its **Last run** card, click **Open run**.
 
    The run named **Create** has two steps and ends in a few seconds. `create` asks GitHub for a repository made
    from the template, and its log shows GitHub's answer, `201 Created`. `address` writes the repository's name and
@@ -49,10 +51,10 @@ repository from the team's template, and you deploy it with the Blueprint you al
 
 2. **Look at what you got**
 
-   1. Go back to the Resource. It reads **Deployed**. Under **Properties**, read **Repository**, your owner and
-      the name you typed, and **Repository address**.
-   2. Open the address. On GitHub, the repository holds the template's files: the app, its tests, its `Dockerfile`,
-      its chart and its workflow.
+   1. The Resource reads **Deployed**. In its menu, under **Observe**, open **Properties**. Under **Values**, read
+      **Repository**, your owner and the name you typed, and **Repository address**.
+   2. Open the address in a new browser tab. On GitHub, the repository holds the template's files: the app, its
+      tests, its `Dockerfile`, its chart and its workflow.
    3. Open its **Actions** tab. A run named `ci` started by itself: it tests the app, then publishes its image and
       its chart. Wait until it is green, about a minute.
 
@@ -69,7 +71,8 @@ repository from the team's template, and you deploy it with the Blueprint you al
       reaches selected repositories only: the platform team adds this one to the selection first.
    3. On its row, open **Select team…** and choose `Development Team`. Click **Add repository**.
 
-   The repository's row reads **GitHub App**, `Development Team` and **Reachable**.
+   A message says "Repository added". In the list, its row reads **GitHub App**, `Development Team` and
+   **Reachable**.
 
 4. **Deploy the new service**
 
@@ -78,9 +81,10 @@ repository from the team's template, and you deploy it with the Blueprint you al
       line in **Description**. Click **Next**.
    3. On **Environment**, choose `dev`. Click **Next**, then **Next** again on **Credentials**.
    4. On **Configuration**, type the new repository in **GitHub repository**, as the property **Repository** wrote
-      it, for example `my-account/orders-api`. Type your own **Message**, for example `Orders`. Click **Next**,
-      then **Deploy**.
-   5. When the Resource reads **Deployed**, open its **App address**. The page shows your message and `dev`.
+      it, for example `my-account/orders-api`. Leave **Cluster** as it is. Type your own **Message**, for example
+      `Orders`. Click **Next**, then **Deploy**.
+   5. When the Resource reads **Deployed**, open **Properties** and then its **App address**, in a new browser tab.
+      The page shows your message and `dev`.
 
    This is the same Blueprint and the same cluster as your first app. Nothing was set up for the new service:
    the template gave it a build that publishes what the Blueprint deploys.
@@ -88,8 +92,9 @@ repository from the team's template, and you deploy it with the Blueprint you al
 5. **Change the repository's description**
 
    1. Open **Resources**, then `orders api`, the Resource of the repository. Click **Edit**.
-   2. The form asks one thing, **Description**. Change it, click **Next**, then **Save changes**.
-   3. A run named **Update** calls GitHub once. Reload the repository's page on GitHub: its description changed.
+   2. The panel opens on **Configuration** and asks one thing, **Description**. Change it and click **Next**.
+   3. **Review** shows the change, the old line struck out and the new one beside it. Click **Save changes**.
+   4. A run named **Update** calls GitHub once. Reload the repository's page on GitHub: its description changed.
 
    **Edit** does not create the repository again. The platform team decided what a change means on this path, as
    it decided what a creation means.
@@ -99,8 +104,10 @@ repository from the team's template, and you deploy it with the Blueprint you al
 The two Resources stand for two things: `orders api` is the repository, and `orders` is the service running in
 `dev`. Link `orders` to its repository, set up its previews and promote it as you did for your first app.
 
-Removing the Resource `orders api` archives the repository on GitHub: it becomes read-only, and nothing is
-deleted. Remove the Resource `orders` first, so that nothing runs from an archived repository.
+The Resource `orders api` has one more action, **Archive the repository**, in its **Actions** menu under
+**Destructive actions**. It archives the repository on GitHub: it becomes read-only, and nothing is deleted. The
+Resource stays, marked **Destroyed**. Cycloid's dialog warns of a removal that cannot be restored: that is its
+warning for every action in this place, and this one only archives. Keep it for a service you no longer need.
 
 ## Done
 

@@ -37,6 +37,8 @@ outside this repository.
 | Approve or reject a request | `kubernetes/approve-or-reject-a-request/` | 2026-12-18 as one, 2026-12-29 alone |
 | Catalog, ownership and standards | `kubernetes/catalog-ownership-and-standards/` | 2026-12-18 and 2026-12-29 |
 | Delivery metrics | `kubernetes/delivery-metrics/` | 2026-12-20 and 2026-12-29 |
+| Publish a "new service" golden path | `github/publish-a-golden-path/` | 2026-12-29, in two halves |
+| Create a new service from the golden path | `github/create-a-new-service/` | 2026-12-29, in two halves |
 
 Catalog, ownership and standards was walked on apps deployed and promoted with a description, by a workspace Owner.
 It needs the description that **Deploy your app from the catalog** and **Promote to production** now ask for: an
@@ -60,6 +62,17 @@ tour, **Connect your Git**, **Connect your cloud**, **Create your cluster**, **D
 **Preview a pull request** and **Create and change a Blueprint** were walked again from their first step to their
 last. Not seen again: GitHub's own pages when the App is installed, the two scripts in AWS CloudShell, the first
 run of a cluster, and the guide that publishes the delivery metrics page.
+
+The two golden path missions were walked by a workspace Owner, in two halves, because the walk's real GitHub token
+was stored on an Environment and not on the team. With the real token, a Blueprint with the same definition and an
+Environment created three repositories from the template, wrote the two properties, changed a description with
+**Edit** and archived two repositories; the first build of each repository was green, and one of them was added
+from GitHub and deployed to `dev` with **Academy App (Kubernetes)**. With a made-up value stored on the team, the
+Blueprint of the text was created with no Environment, previewed, published and run: the form, its steps and the
+credential found on the team were read, and GitHub refused the call, as it must. Not walked: one whole run of the
+Blueprint of the text with a real token stored on the team; GitHub's own token form, written from GitHub's
+documentation; the page at the new service's address; a GitHub App installed on selected repositories only; and a
+member who is not an admin, for whom running an action listed under **Destructive actions** was not tried.
 
 The questions that end a mission are not kept in this repository, which is public.
 
