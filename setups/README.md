@@ -73,7 +73,9 @@ A mission without a `folder` is not written yet: it holds its place in the order
 For GitHub, AWS and Kubernetes: the twelve tasks were walked in order on a new workspace of the alpha on 2026-12-16
 and 2026-12-17 (`docs/first-path-log.md`, T95 to T109), with the three sources on sub-folders, and each task text was
 corrected as the walk went. The runs of `Academy hello` succeeded once the Cycloid operations team had added the
-workspace to the list the platform serves (the log's G46). Not walked: a source added with an owner other than the
+workspace to the list the platform serves (the log's G46); the Cycloid team reported on 2026-12-29 that a new
+workspace no longer needs this, the workspace task lost that step the same day, and no workspace has been created
+since to see it. Not walked: a source added with an owner other than the
 repository's team (the app's source was added with the default owner and corrected by hand); inviting the tester
 into the two teams; a deploy by a member of either team, a promotion and a deploy of the cluster Blueprint since its
 move, which belong to the tester's missions and need a cloud account connected.

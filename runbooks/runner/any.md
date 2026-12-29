@@ -30,6 +30,7 @@ Check: Settings → Platform → Runners shows the runner **Online**. That a run
 Environments exist, with `Academy hello`.
 
 If runs stay "Queued for a runner with tag default" while the runner reads **Online** and its log shows no job taken:
-the runner is not the cause, and nothing done to it helps. The workspace is not in the list of workspaces whose runs
-the platform serves: see the workspace task. On 2026-12-17 the runs that had waited started within seconds once the
-Cycloid operations team had added the workspace and deployed.
+the runner is not the cause, and nothing done to it helps. On 2026-12-17 this was a workspace missing from the list of
+workspaces whose runs the platform serves: the runs that had waited started within seconds once the Cycloid
+operations team had added the workspace and deployed. The Cycloid team reported this fixed on 2026-12-29. If it is
+seen again, tell the Cycloid team and leave the runner as it is.
