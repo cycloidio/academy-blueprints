@@ -61,5 +61,7 @@ missions:
     for: [Platform Team]
   - title: Publish a "new service" golden path
     for: [Platform Team]
+    folder: missions/github/publish-a-golden-path
   - title: Create a new service from the golden path
     for: [Development Team]
+    folder: missions/github/create-a-new-service
