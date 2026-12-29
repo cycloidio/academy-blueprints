@@ -1,4 +1,19 @@
-# Set up previews
+---
+format: cycloid-mission/1
+id: set-up-previews
+name: Set up previews
+description: Say once how your app's pull requests become previews.
+outcome: At the end, a pull request of your app can be deployed as a preview.
+language: en
+duration_minutes: 10
+audience:
+  - team_lead
+requires:
+  - mission: deploy-your-app
+checks:
+  - id: saved
+    confirm: "Preview settings saved with Source environment dev, Link url and Build references {sha}"
+---
 
 For the Development team, by its Team lead. About 10 minutes. Do **Deploy your app from the catalog** first, with the
 app linked to its repository.

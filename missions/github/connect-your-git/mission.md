@@ -1,4 +1,19 @@
-# Connect your Git
+---
+format: cycloid-mission/1
+id: connect-your-git
+name: Connect your Git
+description: Copy the sample app, connect GitHub through Cycloid's GitHub App, and hand it to the developers.
+outcome: At the end, Cycloid reads your copy of the sample app, and the Development Team holds it.
+language: en
+duration_minutes: 15
+audience:
+  - tenant_owner
+checks:
+  - id: ci
+    confirm: The ci run of my academy-app is green
+  - id: repository
+    confirm: academy-app is listed under Repositories with Development Team and Reachable
+---
 
 For the Platform team, as the workspace Owner. About 15 minutes. You need a GitHub account, personal or of an
 organization, where you can create a repository and install a GitHub App.

@@ -1,4 +1,17 @@
-# Deploy your app from the catalog
+---
+format: cycloid-mission/1
+id: deploy-your-app
+name: Deploy your app from the catalog
+description: Deploy your app from a Blueprint of the catalog, then link it to its repository.
+outcome: At the end, your app runs in dev, and Cycloid shows its pull requests.
+language: en
+duration_minutes: 15
+checks:
+  - id: deployed
+    confirm: My app reads Deployed, and the page at its App address shows my message and dev
+  - id: linked
+    confirm: Repository, under Information, names my academy-app
+---
 
 For the Development team. About 15 minutes. Do **Connect your Git** and **Create your cluster** first: this mission
 deploys your `academy-app` on that cluster.

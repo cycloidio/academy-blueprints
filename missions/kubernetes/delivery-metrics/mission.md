@@ -1,4 +1,17 @@
-# Delivery metrics
+---
+format: cycloid-mission/1
+id: delivery-metrics
+name: Delivery metrics
+description: Publish the page of the four DORA metrics, then make one deployment fail and fix it.
+outcome: At the end, you read your delivery metrics, and two of them have a value.
+language: en
+duration_minutes: 15
+checks:
+  - id: page
+    confirm: DORA Metrics is listed in Portal
+  - id: values
+    confirm: The page shows a value for Change failure rate and for MTTR (median)
+---
 
 For the Platform team and the Development team. About 15 minutes. Do **Day-2: change your app** first: this mission
 uses your app in `dev` and its **Edit** form.

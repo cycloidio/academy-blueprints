@@ -1,4 +1,20 @@
-# Ask for an approval
+---
+format: cycloid-mission/1
+id: ask-for-an-approval
+name: Ask for an approval
+description: Promote a change and see it become a request that waits for your team's lead.
+outcome: At the end, your promotion waits for an approval, and prod still runs the old version.
+language: en
+duration_minutes: 10
+requires:
+  - mission: promote-to-production
+checks:
+  - id: held
+    name: Have a request held for approval
+    fact: approval_held
+  - id: waiting
+    confirm: The Resource in prod reads Awaiting approval with its old Message
+---
 
 For the Development team. About 10 minutes. Do **Promote to production** first, and have the Platform team do **Add
 an approval on production**: this mission needs the app in `prod` and the rule.

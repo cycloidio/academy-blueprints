@@ -1,4 +1,21 @@
-# Create and change a Blueprint
+---
+format: cycloid-mission/1
+id: create-and-change-a-blueprint
+name: Create and change a Blueprint
+description: Write a Blueprint of your own and take it from a draft to the upgrade of a Resource.
+outcome: At the end, a Resource runs the second version of a Blueprint you wrote.
+language: en
+duration_minutes: 30
+audience:
+  - tenant_owner
+  - tenant_admin
+checks:
+  - id: published
+    name: Publish a Blueprint
+    fact: published_blueprint
+  - id: upgraded
+    confirm: my sandbox reads Deployed, and its Blueprint card reads Team sandbox v2
+---
 
 For the Platform team, as the workspace Owner or an Admin. About 30 minutes. It needs no Git repository, no cloud
 account and no cluster: only the Environment `dev` of your workspace.

@@ -59,5 +59,5 @@ ruby scripts/check.rb
 
 It reads every `setup.yaml` under `setups/` and checks its fields, that the folders, Blueprints and task files it
 names exist, that Blueprint ids are unique, and that each task text follows the rules of `setups/README.md`. It also
-reads the `missions.yaml` beside each one: its fields, its teams, and that every mission folder it names exists, starts
-with the listed title and belongs to that combination.
+reads the `missions.yaml` beside each one: its fields, its teams, and that every mission folder it names exists,
+belongs to that combination and holds a `mission.md` whose header follows `missions/README.md`.
