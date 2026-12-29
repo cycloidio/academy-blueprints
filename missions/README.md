@@ -31,8 +31,25 @@ outside this repository.
 | Day-2: change your app | `kubernetes/day-2-change-your-app/` | 2026-12-18 |
 | Set up previews | `github/set-up-previews/` | 2026-12-18 |
 | Preview a pull request | `github/preview-a-pull-request/` | 2026-12-18 |
+| Promote to production | `kubernetes/promote-to-production/` | 2026-12-18 |
+| Add an approval on production | `any/add-an-approval-on-production/` | 2026-12-18, as one mission |
+| Ask for an approval | `kubernetes/ask-for-an-approval/` | 2026-12-18, as one mission |
+| Approve or reject a request | `kubernetes/approve-or-reject-a-request/` | 2026-12-18, as one mission |
+| Catalog, ownership and standards | `kubernetes/catalog-ownership-and-standards/` | 2026-12-18 and 2026-12-29 |
+| Delivery metrics | `kubernetes/delivery-metrics/` | 2026-12-20 and 2026-12-29 |
 
-Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): Promote to production stops in the
-promotion wizard, which no longer asks for the Environment (the log's G49), and the approval mission needs a
-promotion. The ownership and metrics missions were looked at and need their steps rewritten against what a new
-workspace holds. The questions that end a mission are not kept in this repository, which is public.
+Catalog, ownership and standards was walked on apps deployed and promoted with a description, by a workspace Owner.
+It needs the description that **Deploy your app from the catalog** and **Promote to production** now ask for: an
+app deployed without one stays at the first level. Not walked: turning the scorecard on in a workspace where it was
+never on, in one sitting (the scorecard of the workspace walked was turned off and on again); a member who is not
+an admin.
+
+Delivery metrics was walked by a workspace Owner, in a workspace whose page is now published: the guide that
+publishes it shows once, so its steps cannot be walked there again. Not walked: what a member who is not an admin
+sees.
+
+The three approval missions were walked as one mission, then split by role, one mission per role (decision
+2026-12-18): the split is to be walked again. For a tester who works alone, the last one ends by disabling the rule,
+which asks for the account's password: that last click is not walked.
+
+The questions that end a mission are not kept in this repository, which is public.
