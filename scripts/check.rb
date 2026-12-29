@@ -233,6 +233,25 @@ setups.each do |setup|
       written << folder
     end
   end
+  # The task that loads the missions is the text staff follow: it names every written mission in a table row,
+  # in the order of this file, with the teams of this file.
+  listed_here = missions.select { |x| x["folder"] }
+  task = (YAML.load_file(setup)["tasks"] || []).find { |t| t["id"] == "missions" }
+  if task.nil?
+    errors << "#{setup}: no task missions, and #{file} lists written missions" unless listed_here.empty?
+  elsif File.file?(task["file"].to_s)
+    rows = File.read(task["file"]).lines
+    at = listed_here.map do |x|
+      i = rows.index { |l| l.include?("| #{x["title"]} |") }
+      if i.nil?
+        errors << "#{task["file"]}: no table row names the mission #{x["title"]}"
+      elsif TEAMS.select { |t| rows[i].include?("`#{t}`") } != TEAMS & Array(x["for"])
+        errors << "#{task["file"]}: the teams of #{x["title"]} are not those of #{file}"
+      end
+      i
+    end.compact
+    errors << "#{task["file"]}: the missions are not in the order of #{file}" unless at == at.sort
+  end
   Dir.glob("missions/{#{keys.join(",")}}/*/mission.md").each do |text|
     dir = File.dirname(text)
     errors << "#{file}: #{dir} applies to this setup and is not listed" unless missions.any? { |x| x["folder"] == dir }
