@@ -31,7 +31,7 @@ credentials:
   - id: aws_oidc
     type: aws-oidc
     required: false
-    description: AWS access through Cycloid's OIDC token and the C2 role
+    description: AWS access through Cycloid's OIDC token and the role of the mission Connect your cloud
   - id: aws_key
     type: aws-access-key
     required: false
@@ -55,7 +55,7 @@ actions:
         - id: region
           type: string
           name: AWS region
-          description: The region set up in C2, where the Terraform state bucket is.
+          description: The region set up in the mission Connect your cloud, where the Terraform state bucket is.
           required: true
           default: eu-west-1
           values: [eu-west-1, eu-west-3, eu-central-1, us-east-1, us-west-2]
@@ -68,7 +68,7 @@ actions:
         - id: aws_account_id
           type: { string: { pattern: '^[0-9]{12}$' } }
           name: AWS account ID
-          description: Testing with an access key only. With OIDC, the account comes from the C2 role.
+          description: Testing with an access key only. With OIDC, the account comes from the role of Connect your cloud.
   - id: destroy
     name: Remove the cluster
     trigger: manual

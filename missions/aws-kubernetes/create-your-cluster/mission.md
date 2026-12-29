@@ -48,7 +48,7 @@ in the next missions is deployed the same way on a managed cluster.
       `my cluster`. Click **Next**.
    3. On **Environment**, choose `dev`. `prod` is not in the list: the promotion path starts in Development. Click
       **Next**.
-   4. On **Credentials**, the credential of the last mission is already selected under `aws_oidc`: "The only aws-oidc
+   4. On **Credentials**, the credential of the last mission is already selected under `aws_oidc`: "The only AWS (OIDC)
       credential available at the provider scope is selected." Leave `aws_key` without one. Click **Next**.
    5. On **Configuration**, keep **AWS region** on `eu-west-1` and **Machine size** on `t3.medium`. Leave **AWS account
       ID** empty. Click **Next**.
@@ -97,9 +97,8 @@ in the next missions is deployed the same way on a managed cluster.
    5. Change **Type** from **Generic secret** to **Kubeconfig**. The form opens on the wrong type, so do not skip this.
    6. Paste into the **Kubeconfig** field and click **Add credential**.
 
-   The credential's row reads **Valid** and the Provider's badge turns from **Not checked** to **Connected**. The page
-   says: "Only metadata is shown. Secret values are write-only and never leave storage." **Check now** checks the
-   credential again whenever you want.
+   The credential's row reads **Valid** and the Provider's badge turns from **Not checked** to **Connected**. The row
+   shows the credential's name and type, never its value. **Check now** checks the credential again whenever you want.
 
 5. **Link the cluster to the Environments**
 
