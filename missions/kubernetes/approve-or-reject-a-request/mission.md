@@ -21,7 +21,7 @@ of your team do it: this mission decides the request it leaves pending.
 You approve a promotion and see it run. You reject a second request and see that nothing runs. Then you read what
 Cycloid keeps of both decisions. If you work alone, you end by disabling the rule.
 
-The last two parts are in **Workspace settings**. If you work alone, you hold every role and do them yourself. If
+The last two steps are in **Workspace settings**. If you work alone, you hold every role and do them yourself. If
 you cannot open them, they are the Platform team's.
 
 ## What you will know at the end
@@ -84,10 +84,10 @@ you cannot open them, they are the Platform team's.
 
 6. **If you work alone, disable the rule**
 
-   This part is for a tester who works alone. The rule lets you approve your own requests, a workaround for one
+   This step is for a tester who works alone. The rule lets you approve your own requests, a workaround for one
    person: it proves little, so disable it before the next missions.
 
-   A team of several people skips this part and keeps the rule: a developer asks, the lead decides, and that is what
+   A team of several people skips this step and keeps the rule: a developer asks, the lead decides, and that is what
    the rule is for.
 
    1. Open **Workspace settings**, **Access policies**, then the **Approvals** tab.
