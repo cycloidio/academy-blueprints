@@ -1,4 +1,19 @@
-# Catalog, ownership and standards
+---
+format: cycloid-mission/1
+id: catalog-ownership-and-standards
+name: Catalog, ownership and standards
+description: Read everything that runs, name who answers for your app, and measure it against a standard.
+outcome: At the end, your app in prod names who answers for it and reads Bronze on a scorecard.
+language: en
+duration_minutes: 20
+checks:
+  - id: enabled
+    confirm: Production Readiness reads Enabled with Academy App (Kubernetes) in scope
+  - id: owner
+    confirm: My app in prod names Platform Team as Site Reliability Engineer
+  - id: level
+    confirm: The Scorecards tab of my app in prod reads Bronze
+---
 
 For the Platform team. About 20 minutes. Do **Promote to production** first: this mission reads your app in `dev`
 and in `prod`.

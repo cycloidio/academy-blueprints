@@ -12,9 +12,9 @@ missions/
   <cloud>-<stack>/<mission>/ depends on both, for example aws-kubernetes/
 ```
 
-Each mission folder holds its text as `mission.md`. The missions are not part of what the Academy reads: a
-`setup.yaml` lists Cycloid's preparation tasks only. The order of a combination's missions, and the teams each one is
-for, are in the `missions.yaml` beside its `setup.yaml` (`setups/README.md`; decision 2026-12-18).
+Each mission folder holds its text as `mission.md`, under a header (below). The missions are not part of what the
+Academy reads: a `setup.yaml` lists Cycloid's preparation tasks only. The order of a combination's missions, and the
+teams each one is for, are in the `missions.yaml` beside its `setup.yaml` (`setups/README.md`; decision 2026-12-18).
 
 A mission's text is written here once it has been walked from its first step to its last on a workspace prepared with
 this repository's runbooks, with every label read on the screen. The design of the others is in the missions plan,
@@ -53,3 +53,48 @@ The three approval missions were walked as one mission, then split by role, one 
 which asks for the account's password: that last click is not walked.
 
 The questions that end a mission are not kept in this repository, which is public.
+
+## The header
+
+A Cycloid workspace can load missions from a Git repository: each folder that holds a `mission.md` becomes a draft in
+the workspace's mission list, and the product reads the files again every day. It accepts a file only under a header
+in its own format, so each `mission.md` starts with one (2026-12-29):
+
+```yaml
+---
+format: cycloid-mission/1
+id: create-your-cluster
+name: Create your cluster
+description: Deploy a small Kubernetes cluster from the catalog and tell Cycloid how to reach it.
+outcome: At the end, your apps have a cluster to run on, and your developers can see it.
+language: en
+duration_minutes: 15
+audience:
+  - tenant_owner
+requires:
+  - mission: connect-your-cloud
+checks:
+  - id: deployed
+    name: Deploy the cluster to a development Environment
+    fact: deployed
+    match:
+      environment_type: development
+  - id: shared
+    confirm: Development Team is listed under Can view on the cluster
+---
+```
+
+- `id` is the folder's name, and `name` is the title listed in `missions.yaml`. The product draws the name, the
+  outcome and the minutes above the text, so the text no longer starts with its title.
+- `audience` holds roles of the product (`tenant_owner`, `tenant_admin`, `team_lead`, `developer`, `viewer`), never a
+  team: a team does not exist in another workspace. The teams a mission is for stay in `missions.yaml`, and are
+  chosen on the mission's page in each workspace.
+- `requires` names a mission to do first. The product shows it as advice and stops nobody. Here it is written only
+  when the mission to do first is for the same team; the other missions to do first stay in the text's first lines.
+- `checks` holds one to five checks. A `fact` is something the product sees by itself; a `confirm` is a sentence
+  the reader ticks. Here a fact is written only where the product's own missions show what it reads, and where it
+  is not already true before the mission starts for a tester who walks the missions alone and in order. Every other
+  result is a `confirm`, taken from the mission's **Done** lines. No `quiz`: its answers would be public.
+
+The header was accepted by the product's own check for every mission. Not walked: a mission loaded this way from
+its first step to its last, and whether each fact turns done.

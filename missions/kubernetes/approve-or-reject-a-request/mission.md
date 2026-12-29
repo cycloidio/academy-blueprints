@@ -1,4 +1,19 @@
-# Approve or reject a request
+---
+format: cycloid-mission/1
+id: approve-or-reject-a-request
+name: Approve or reject a request
+description: Approve a promotion, reject a second request, and read what Cycloid keeps of both decisions.
+outcome: At the end, you have decided two requests, and you know where each decision is kept.
+language: en
+duration_minutes: 20
+audience:
+  - team_lead
+checks:
+  - id: approved
+    confirm: The promotion ran only after I approved it
+  - id: rejected
+    confirm: The Scale request reads Rejected in its Runs
+---
 
 For the Team lead of the Development team. About 20 minutes. Do **Ask for an approval** first, or have a developer
 of your team do it: this mission decides the request it leaves pending.

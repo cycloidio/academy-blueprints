@@ -1,4 +1,19 @@
-# Preview a pull request
+---
+format: cycloid-mission/1
+id: preview-a-pull-request
+name: Preview a pull request
+description: Open a pull request, deploy its preview, push again, then merge and watch the preview go away.
+outcome: At the end, you have seen a change running before it merged.
+language: en
+duration_minutes: 20
+checks:
+  - id: seen
+    confirm: I saw my change at the preview's address
+  - id: followed
+    confirm: The preview's Commit deployed followed my second push
+  - id: removed
+    confirm: The preview was removed after the merge
+---
 
 For the Development team. About 20 minutes, of which a few are waits. Do **Set up previews** first, or have your
 team's lead do it.

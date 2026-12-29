@@ -1,4 +1,29 @@
-# Create your cluster
+---
+format: cycloid-mission/1
+id: create-your-cluster
+name: Create your cluster
+description: Deploy a small Kubernetes cluster from the catalog and tell Cycloid how to reach it.
+outcome: At the end, your apps have a cluster to run on, and your developers can see it.
+language: en
+duration_minutes: 15
+audience:
+  - tenant_owner
+requires:
+  - mission: connect-your-cloud
+checks:
+  - id: cloud
+    name: A cloud account is connected
+    fact: provider_connected
+  - id: deployed
+    name: Deploy the cluster to a development Environment
+    fact: deployed
+    match:
+      environment_type: development
+  - id: connected
+    confirm: The cluster's Provider reads Connected, and each Environment shows both Providers
+  - id: shared
+    confirm: Development Team is listed under Can view on the cluster
+---
 
 For the Platform team, as the workspace Owner. About 15 minutes, of which a few are a wait. Do **Connect your cloud**
 first: this mission deploys into the AWS account it connected.

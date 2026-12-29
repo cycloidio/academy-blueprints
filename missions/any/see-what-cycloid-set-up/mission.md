@@ -1,4 +1,25 @@
-# See what Cycloid set up for you
+---
+format: cycloid-mission/1
+id: see-what-cycloid-set-up
+name: See what Cycloid set up for you
+description: A tour of what Cycloid prepared in your workspace, with nothing to change.
+outcome: At the end, you know your teams, your Environments, the promotion path and where the catalog comes from.
+language: en
+duration_minutes: 15
+audience:
+  - tenant_owner
+checks:
+  - id: environment
+    name: A development Environment
+    fact: environment_ready
+    match:
+      environment_type: development
+  - id: blueprint
+    name: A Blueprint you can deploy
+    fact: blueprint_ready
+  - id: toured
+    confirm: I can say which team stewards the Environments and why Deploy does not offer prod
+---
 
 For the Platform team, as the workspace Owner. About 15 minutes. Nothing to install, nothing to change.
 

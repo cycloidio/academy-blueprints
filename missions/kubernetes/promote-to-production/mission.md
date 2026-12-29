@@ -1,4 +1,19 @@
-# Promote to production
+---
+format: cycloid-mission/1
+id: promote-to-production
+name: Promote to production
+description: Promote your app from dev to prod, change it in dev, and promote again.
+outcome: At the end, your app runs in prod with the commit of dev.
+language: en
+duration_minutes: 15
+requires:
+  - mission: day-2-change-your-app
+checks:
+  - id: promoted
+    confirm: My app has a second Resource in prod that reads Deployed, with the commit of dev
+  - id: up-to-date
+    confirm: The row To Production of my app in dev reads Up to date
+---
 
 For the Development team. About 15 minutes. Do **Day-2: change your app** first: this mission promotes the app that
 runs in `dev`.

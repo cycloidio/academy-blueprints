@@ -1,4 +1,22 @@
-# Day-2: change your app
+---
+format: cycloid-mission/1
+id: day-2-change-your-app
+name: "Day-2: change your app"
+description: Change your app in three ways, with new code, a new setting and more replicas.
+outcome: At the end, your app runs your new commit and your new message on two replicas.
+language: en
+duration_minutes: 15
+requires:
+  - mission: deploy-your-app
+checks:
+  - id: edited
+    name: Change a setting with Edit
+    fact: ran_action
+    match:
+      action: update
+  - id: changed
+    confirm: Commit deployed is my new commit, and Replicas reads 2
+---
 
 For the Development team. About 15 minutes, of which a few are a wait. Do **Deploy your app from the catalog** first.
 

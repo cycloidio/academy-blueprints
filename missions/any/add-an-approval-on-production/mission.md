@@ -1,4 +1,17 @@
-# Add an approval on production
+---
+format: cycloid-mission/1
+id: add-an-approval-on-production
+name: Add an approval on production
+description: Add one rule so that every action in prod waits for the Team lead.
+outcome: At the end, an approval rule holds every action in prod.
+language: en
+duration_minutes: 5
+audience:
+  - tenant_owner
+checks:
+  - id: rule
+    confirm: The rule Production changes reads Enabled and needs one approval from the Team Lead
+---
 
 For the Platform team, as the workspace Owner. About 5 minutes.
 

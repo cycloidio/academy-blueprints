@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 # Checks every setups/<git>/<cloud>/<stack>/setup.yaml, and the missions.yaml beside it, against the rules of
-# setups/README.md.
+# setups/README.md, and the header of every mission it names against missions/README.md.
 # Run from the repository's root: ruby scripts/check.rb
 require "yaml"
 Encoding.default_external = Encoding::UTF_8
@@ -14,6 +14,16 @@ TOP_KEYS = %w[format git cloud stack blueprintSources blueprints tasks].freeze
 MISSIONS_TOP_KEYS = %w[format git cloud stack missions].freeze
 MISSION_KEYS = %w[title for folder optional].freeze
 TEAMS = ["Platform Team", "Development Team"].freeze
+# The header of a mission.md, as a Cycloid workspace reads it (missions/README.md).
+HEADER_KEYS = %w[format id name description outcome language duration_minutes audience requires checks optional by_hand docs].freeze
+HEADER_REQUIRED = %w[format id name description outcome language duration_minutes checks].freeze
+ROLES = %w[tenant_owner tenant_admin team_lead developer viewer].freeze
+CHECK_KINDS = %w[confirm fact query quiz].freeze
+FACTS = %w[
+  runner_online provider_connected blueprint_ready environment_ready provider_linked repository_added
+  scorecard_enabled deployed ran_action approval_held published_blueprint opened_blueprint_to_team invited_member
+  upgraded_blueprint opened_resource opened_scorecard
+].freeze
 
 # Every Blueprint of the repository, by id: an id is unique.
 ids = {}
@@ -35,6 +45,58 @@ def text_errors(file, body)
   prose.scan(/\]\(([^)\s]+)/).flatten.each do |link|
     found << "#{file}: link #{link} is not absolute" unless link.start_with?("https://")
   end
+  found
+end
+
+# The rules for a mission's file: a header a Cycloid workspace accepts, then the text, without its title.
+def mission_errors(file, title, mission_ids)
+  raw = File.read(file)
+  parts = raw.split(/^---[ \t]*\n/, 3)
+  unless raw.start_with?("---\n") && parts.size == 3
+    return ["#{file}: does not start with a header between two --- lines"]
+  end
+  begin
+    h = YAML.safe_load(parts[1])
+  rescue Psych::Exception => e
+    return ["#{file}: the header is not YAML (#{e.message})"]
+  end
+  return ["#{file}: the header is not a list of fields"] unless h.is_a?(Hash)
+  found = []
+  (h.keys - HEADER_KEYS).each { |k| found << "#{file}: unknown header field #{k}" }
+  HEADER_REQUIRED.each { |k| found << "#{file}: the header has no #{k}" if h[k].nil? }
+  found << "#{file}: format is not cycloid-mission/1" unless h["format"] == "cycloid-mission/1"
+  id = File.basename(File.dirname(file))
+  found << "#{file}: id is #{h["id"].inspect}, the folder says #{id}" unless h["id"] == id
+  found << "#{file}: name is #{h["name"].inspect}, not the title #{title}" unless h["name"] == title
+  found << "#{file}: duration_minutes is not a number of minutes" unless h["duration_minutes"].is_a?(Integer)
+  (Array(h["audience"]) - ROLES).each { |r| found << "#{file}: audience #{r} is not one of #{ROLES.join(", ")}" }
+  Array(h["requires"]).each do |r|
+    if !r.is_a?(Hash) || (r.keys - %w[fact mission]).any? || r.size != 1
+      found << "#{file}: a prerequisite is one fact or one mission"
+    elsif r["fact"] && !FACTS.include?(r["fact"])
+      found << "#{file}: prerequisite fact #{r["fact"]} is not a known fact"
+    elsif r["mission"] && !mission_ids.include?(r["mission"])
+      found << "#{file}: prerequisite mission #{r["mission"]} is not a mission of this repository"
+    end
+  end
+  checks = h["checks"]
+  if !checks.is_a?(Array) || !checks.size.between?(1, 5)
+    found << "#{file}: checks is a list of one to five checks"
+  else
+    seen = {}
+    checks.each do |c|
+      kinds = c.is_a?(Hash) ? c.keys & CHECK_KINDS : []
+      cid = c.is_a?(Hash) ? c["id"].to_s : ""
+      found << "#{file}: a check has no id" if cid.empty?
+      found << "#{file}: check id #{cid} is listed twice" if seen[cid]
+      seen[cid] = true
+      found << "#{file}: check #{cid} has not exactly one of #{CHECK_KINDS.join(", ")}" unless kinds.size == 1
+      found << "#{file}: check #{cid} is a quiz, and this repository keeps no answers" if kinds.include?("quiz")
+      found << "#{file}: check #{cid} names #{c["fact"]}, not a known fact" if c.is_a?(Hash) && c["fact"] && !FACTS.include?(c["fact"])
+      found << "#{file}: check #{cid} is a fact without a name" if c.is_a?(Hash) && c["fact"] && c["name"].to_s.empty?
+    end
+  end
+  found << "#{file}: the text repeats the title as a heading" if parts[2].lstrip.start_with?("# ")
   found
 end
 
@@ -110,6 +172,7 @@ end
 # The missions of each setup: missions.yaml beside setup.yaml, in the order they are walked, with the teams each is for.
 mission_count = 0
 written = []
+mission_ids = Dir.glob("missions/*/*/mission.md").map { |f| File.basename(File.dirname(f)) }
 setups.each do |setup|
   file = File.join(File.dirname(setup), "missions.yaml")
   unless File.file?(file)
@@ -154,8 +217,7 @@ setups.each do |setup|
     elsif !File.file?(text)
       errors << "#{file}: #{text} does not exist"
     else
-      heading = File.read(text).lines.first.to_s.strip
-      errors << "#{file}: #{text} starts with #{heading.inspect}, not the title #{title}" unless heading == "# #{title}"
+      errors.concat(mission_errors(text, title, mission_ids))
       written << folder
     end
   end

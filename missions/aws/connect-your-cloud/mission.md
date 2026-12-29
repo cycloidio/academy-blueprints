@@ -1,4 +1,22 @@
-# Connect your cloud
+---
+format: cycloid-mission/1
+id: connect-your-cloud
+name: Connect your cloud
+description: Let Cycloid deploy into your AWS account with a short-lived token and no stored key.
+outcome: At the end, Cycloid can deploy into your AWS account from each of your Environments.
+language: en
+duration_minutes: 10
+audience:
+  - tenant_owner
+checks:
+  - id: provider
+    name: A cloud account is connected
+    fact: provider_connected
+  - id: test-account
+    confirm: I used an AWS account that holds no production
+  - id: linked
+    confirm: Each of the three Environments shows my Provider on its Relations tab
+---
 
 For the Platform team, as the workspace Owner. About 10 minutes. You need an AWS account that holds no production,
 and in it a user who can open CloudShell and create an identity provider, a role, a policy and a bucket.
