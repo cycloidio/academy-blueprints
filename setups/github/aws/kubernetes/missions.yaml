@@ -52,6 +52,7 @@ missions:
     for: [Platform Team]
   - title: Delivery metrics
     for: [Platform Team, Development Team]
+    folder: missions/kubernetes/delivery-metrics
   - title: Create and change a Blueprint
     for: [Platform Team]
     folder: missions/any/create-and-change-a-blueprint

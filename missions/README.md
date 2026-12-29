@@ -35,9 +35,14 @@ outside this repository.
 | Add an approval on production | `any/add-an-approval-on-production/` | 2026-12-18, as one mission |
 | Ask for an approval | `kubernetes/ask-for-an-approval/` | 2026-12-18, as one mission |
 | Approve or reject a request | `kubernetes/approve-or-reject-a-request/` | 2026-12-18, as one mission |
+| Delivery metrics | `kubernetes/delivery-metrics/` | 2026-12-20 and 2026-12-29 |
 
-Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): the ownership and metrics
-missions were looked at and need their steps rewritten against what a new workspace holds.
+Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): the ownership mission was looked
+at and needs its steps rewritten against what a new workspace holds.
+
+Delivery metrics was walked by a workspace Owner, in a workspace whose page is now published: the guide that
+publishes it shows once, so its steps cannot be walked there again. Not walked: what a member who is not an admin
+sees.
 
 The three approval missions were walked as one mission, then split by role, one mission per role (decision
 2026-12-18): the split is to be walked again. For a tester who works alone, the last one ends by disabling the rule,
