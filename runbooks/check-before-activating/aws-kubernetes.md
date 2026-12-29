@@ -14,7 +14,7 @@ before the tester is invited and the workspace is activated in the Academy (the 
 You stay a member of `Platform Team` and of `Development Team` (decision 2026-12-17). Left as it is until decided
 otherwise: your Owner assignment, by name, on the three Environments.
 
-What follows this check: the tester's invitation, which is the last part of the teams task, then the activation in
-the Academy, in the same sitting (decision 2026-12-22).
+What follows this check is the last part of the teams task: the tester's invitation, then, once they have joined,
+their roles as Owner and Team lead. The workspace is activated in the Academy only after that (decision 2026-12-29).
 
-Walked task by task on 2026-12-17. Not walked: the tester's invitation.
+Walked task by task on 2026-12-17. Not walked: the tester's invitation and the roles given after it.
