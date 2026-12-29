@@ -7,7 +7,7 @@ outcome: At the end, the format is known.
 language: en
 duration_minutes: 15
 requires:
-  - mission: tenant:day-2-change-your-app
+  - mission: day-2-change-your-app
 checks:
   - id: deployed
     name: Deploy a Resource to a development Environment
