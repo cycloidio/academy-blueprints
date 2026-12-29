@@ -17,7 +17,9 @@ requests.
 
 1. In the left menu, open **Deploy**. On the **Academy App (Kubernetes)** card, click **Deploy**.
 2. On **General**, change **Stewarding team** to `Development Team`: the form opens on another team. **Code Owner**
-   follows. Type a **Resource name**, for example `my app`. Click **Next**.
+   follows. Type a **Resource name**, for example `my app`. In **Description**, write one line on what the app
+   does, for example `The team's web app`: it is written now, and Cycloid has no control to change it once the app
+   is deployed. Click **Next**.
 3. On **Environment**, choose `dev`. `prod` is not in the list, and the page says why: "The promotion path starts in
    Development, so its later stages are not listed: they are reached by promoting." Click **Next**.
 4. On **Credentials**, the cluster's kubeconfig is already selected: "The only Kubeconfig credential available at the
@@ -46,14 +48,14 @@ name and HTTPS from the platform team.
 
 ## 3. Link the app to its repository
 
-1. On the Resource's page, the **Repository** panel on the right says "No repository linked yet." Click **Link a
-   repository**.
+1. On the Resource's page, open the **Information** tab. At the bottom, **Repository** says "No repository linked
+   yet." Click **Link a repository**.
 2. In **Repository**, pick your `academy-app`. The list holds the repositories your teams hold.
 3. Leave **Folder** empty, which means the whole repository, and keep the **Branch** shown, the default one.
 4. Click **Link**. A message says the Resource is linked.
 
-The panel now names the repository and its branch, and the Resource's menu gains **Pull requests** under **Code**. It
-is empty for now. Linking gives nobody access to the repository: the panel says so.
+**Repository** now names the repository and its branch, and the Resource's menu gains **Pull requests** under
+**Code**. It is empty for now. Linking gives nobody access to the repository: the dialog says so.
 
 ## What stays open
 
@@ -63,4 +65,4 @@ is a later mission.
 ## Done
 
 You are done when the Resource reads **Deployed**, the page at its **App address** shows your message and `dev`, and
-the **Repository** panel names your `academy-app`.
+**Repository**, under **Information**, names your `academy-app`.

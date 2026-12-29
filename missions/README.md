@@ -35,10 +35,14 @@ outside this repository.
 | Add an approval on production | `any/add-an-approval-on-production/` | 2026-12-18, as one mission |
 | Ask for an approval | `kubernetes/ask-for-an-approval/` | 2026-12-18, as one mission |
 | Approve or reject a request | `kubernetes/approve-or-reject-a-request/` | 2026-12-18, as one mission |
+| Catalog, ownership and standards | `kubernetes/catalog-ownership-and-standards/` | 2026-12-18 and 2026-12-29 |
 | Delivery metrics | `kubernetes/delivery-metrics/` | 2026-12-20 and 2026-12-29 |
 
-Not written yet, and why (the walk log, `docs/first-path-log.md`, has the detail): the ownership mission was looked
-at and needs its steps rewritten against what a new workspace holds.
+Catalog, ownership and standards was walked on apps deployed and promoted with a description, by a workspace Owner.
+It needs the description that **Deploy your app from the catalog** and **Promote to production** now ask for: an
+app deployed without one stays at the first level. Not walked: turning the scorecard on in a workspace where it was
+never on, in one sitting (the scorecard of the workspace walked was turned off and on again); a member who is not
+an admin.
 
 Delivery metrics was walked by a workspace Owner, in a workspace whose page is now published: the guide that
 publishes it shows once, so its steps cannot be walked there again. Not walked: what a member who is not an admin

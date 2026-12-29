@@ -29,7 +29,8 @@ the app must run in Development first.
 1. On that row, click **Promote to Production**. The deploy form of the app's Blueprint opens.
 2. On **General**, change **Stewarding team** to `Development Team`: the form opens on another team. **Code Owner**
    follows. Type a **Resource name** that is not the one of your app in `dev`, for example `my app prod`: a name
-   already used in the workspace is refused. Click **Next**.
+   already used in the workspace is refused. In **Description**, write one line, for example `The team's web app
+   in production`: the description of the app in `dev` is not carried. Click **Next**.
 3. On **Environment**, `prod` is already chosen and cannot be changed. Click **Next**.
 4. On **Credentials**, the page says: "Credentials this Blueprint needs, resolved for prod." The cluster's
    kubeconfig is found for you. Click **Next**.

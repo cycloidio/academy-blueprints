@@ -50,6 +50,7 @@ missions:
     folder: missions/kubernetes/approve-or-reject-a-request
   - title: Catalog, ownership and standards
     for: [Platform Team]
+    folder: missions/kubernetes/catalog-ownership-and-standards
   - title: Delivery metrics
     for: [Platform Team, Development Team]
     folder: missions/kubernetes/delivery-metrics
