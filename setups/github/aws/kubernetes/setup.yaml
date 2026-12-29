@@ -80,6 +80,9 @@ tasks:
   - id: promotion-policy
     title: Create the promotion policy
     file: runbooks/promotion-policy/any.md
+  - id: missions
+    title: Load the missions
+    file: runbooks/missions/github-aws-kubernetes.md
   - id: check-before-activating
     title: Before activating
     file: runbooks/check-before-activating/aws-kubernetes.md

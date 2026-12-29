@@ -10,6 +10,7 @@ before the tester is invited and the workspace is activated in the Academy (the 
 - **Environments**: `dev`, `prod` and `previews`, stewarded by `Platform Team`, with their assignments; `previews`
   with its expiry of 3 and 7 days.
 - **Promotion policy**: Development, then Production, enforced.
+- **Missions**: the path published, with every mission of the missions task in it; none left a draft.
 
 You stay a member of `Platform Team` and of `Development Team` (decision 2026-12-17). Left as it is until decided
 otherwise: your Owner assignment, by name, on the three Environments.
@@ -17,4 +18,5 @@ otherwise: your Owner assignment, by name, on the three Environments.
 What follows this check is the last part of the teams task: the tester's invitation, then, once they have joined,
 their roles as Owner and Team lead. The workspace is activated in the Academy only after that (decision 2026-12-29).
 
-Walked task by task on 2026-12-17. Not walked: the tester's invitation and the roles given after it.
+Walked task by task on 2026-12-17, before the missions task existed: its line was added on 2026-12-29. Not walked:
+the tester's invitation and the roles given after it.

@@ -36,8 +36,9 @@ same day by Olivier. They become the contract when the Academy writes them into 
 ## `missions.yaml`
 
 Beside each `setup.yaml`, and not read by the Academy: the missions of that combination, in the order they are walked,
-with who each one is for (decision 2026-12-18). A workspace's missions can then be loaded from this repository in
-order, for the right teams.
+with who each one is for (decision 2026-12-18). The task `missions` loads them into the workspace in that order,
+for those teams: its text holds the same list as a table, and `scripts/check.rb` refuses a table that names another
+mission, order or team than this file.
 
 | Field | What it is |
 |---|---|
@@ -77,6 +78,11 @@ repository's team (the app's source was added with the default owner and correct
 into the two teams; a deploy by a member of either team, a promotion and a deploy of the cluster Blueprint since its
 move, which belong to the tester's missions and need a cloud account connected.
 
+The task `missions` was added on 2026-12-29 and was not part of that walk. Each of its acts was done by hand in a
+test workspace of the alpha that day: the repository added as a source of missions, the folders brought in, each
+mission published for its teams, the path made and published, then two missions added to it later. Not walked: the
+task from its first line to its last on a workspace just prepared, and the daily read.
+
 ## Not yet
 
 - The plugin of the tester's Git provider (GitHub: in the alpha since 2026-12-08, T34), for linking repositories and
@@ -99,4 +105,7 @@ move, which belong to the tester's missions and need a cloud account connected.
   proposed for the day a second flavour arrives, and not decided.
 - The tag inside the cluster Blueprint, which pins its Terraform files: whether it stays, now that nothing else here
   uses tags.
+- Missions: where the path sits in the workspace's list, after the product's own missions or before them; who
+  publishes a later version of a mission in a workspace already activated; whether the path is kept as a file of
+  this repository, which the product can read, in place of the path made by hand in each workspace.
 - The Academy's side is not built: until then people follow the task files from `setup.yaml`.
