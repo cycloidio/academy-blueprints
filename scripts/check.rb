@@ -101,6 +101,7 @@ def mission_errors(file, title, mission_ids)
   lines = parts[2].lines
   steps = lines.each_index.select { |i| lines[i] =~ /\A\d+\. / }
   found << "#{file}: a part is a numbered heading, write it as a step of the list" if lines.any? { |l| l =~ /\A#+ \d+\. / }
+  found << "#{file}: the text names a part, and the product draws steps" if parts[2] =~ /\b[Pp]art \d|\b[Tt]his part\b|\bparts are\b/
   if steps.empty?
     found << "#{file}: the text has no numbered step"
   else

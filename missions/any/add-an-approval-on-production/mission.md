@@ -41,7 +41,7 @@ decides.
    4. Under **Approvers**, keep what is there: **Role**, `team_lead`, **Required**, and **Minimum approvals** at `1`.
    5. At the bottom is the option **Allow the requester to approve their own request**. If you work alone, with one
       account for every role, turn it on. If several people, or several test accounts, hold the roles, leave it off.
-      Part 3 says why.
+      Step 3 says why.
    6. Click **Create rule**. A message says "Rule created".
 
    The rule's row now reads: **Applies to** `Environment · prod`, **On actions** `All actions`, **Approvals needed**
@@ -51,7 +51,7 @@ decides.
 
 3. **When the requester may approve**
 
-   Step 5 depends on how you run this trial.
+   The option at the bottom of the rule depends on how you run this trial.
 
    - **You work alone**, with one account for every role: turn the option on. With it off, the person who asks cannot
      be the person who approves, and your own promotion would wait for nobody. It is a workaround, and the approval
