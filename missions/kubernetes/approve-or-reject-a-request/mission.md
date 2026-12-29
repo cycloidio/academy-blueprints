@@ -41,10 +41,10 @@ you cannot open them, they are the Platform team's.
 
 2. **Approve it**
 
-   1. Under **Approvers**, click **Approve**. Nothing more is asked. The request reads **Approved**, "Needed 1/1", and
-      a **Decision history** names who approved.
-   2. Click **Open Resource**. The run named **Update** started by itself. When it reads **Succeeded**, the
-      **Message** of the Resource in `prod` is the new one.
+   1. Under **Approvers**, click **Approve**. Nothing more is asked. A message says "Approved", and the request leaves
+      the list: the page reads "No pending approvals".
+   2. Open the Resource in `prod` under **Resources**. The run named **Update** started by itself. When it reads
+      **Succeeded**, the **Message** of the Resource in `prod` is the new one.
 
 3. **Reject a request**
 
@@ -55,8 +55,9 @@ you cannot open them, they are the Platform team's.
    1. On the Resource in `prod`, open **Actions**, then **Scale**. Choose `2` and click **Scale**.
    2. The Resource reads **Awaiting approval** again. Open **Approvals**, the same tab as before, then the request named
       "Scale on my app prod". Its type reads **Run action**, and **Inputs changed** lists `replicas`.
-   3. Click **Reject**. The dialog says: "A rejection is final and can't be withdrawn. The requester sees your reason
-      if you give one." Type a **Reason**, for example `One replica is enough for now`, and click **Reject request**.
+   3. Click **Reject**. The dialog says: "A rejection is final and can't be withdrawn." and "The requester sees your
+      reason if you give one." Type a **Reason**, for example `One replica is enough for now`, and click **Reject
+      request**. A message says "Rejected", and the request leaves the list.
    4. Open the Resource's **Runs** tab. The first line reads **Scale**, **Rejected**: "The request was rejected, so
       nothing ran and there are no logs."
 
@@ -68,7 +69,9 @@ you cannot open them, they are the Platform team's.
    1. On the Resource in `prod`, open the **Activity** tab. Three entries tell the story of the promotion, oldest at
       the bottom: "Action triggered: Update, held for approval", then "Approved by" with the name of who approved,
       then **Resource promoted**.
-   2. In the left menu, open **Inbox**. The same story is there as notifications: **Approval requested**, the Resource
+   2. Under "Approved by", click **View request**. The request you decided opens again: it reads **Approved**, "Needed
+      1/1", and a **Decision history** names who approved. Go back to the Resource.
+   3. In the left menu, open **Inbox**. The same story is there as notifications: **Approval requested**, the Resource
       "is waiting for approval", **Approval granted**, then the deployment. **Approval rejected** gives your reason.
 
 5. **Read the audit log**
