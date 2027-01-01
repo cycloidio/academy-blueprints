@@ -12,13 +12,14 @@ lists one folder per mission, all ticked. They are the seventeen of the table be
 `kubernetes-github-aws`: leave the eighteen ticked, then **Bring them in**.
 
 The repository now has a row above the list, with **Sync now**, and it says whose rights it is read with: yours.
-Each mission, and the path, is a draft at the end of the list. A draft does not show to its readers until it is published.
+Each mission, and the path, is a draft at the end of the list. A draft does not show to its readers until it is
+published.
 
 ## Publish each mission for its team
 
-Open the draft of each mission, choose its teams in **Teams**, then **Publish version 1** and confirm. A draft from Git has no
-**Save**: the choice is saved by the publication. The dialog says who will see the mission: the role comes from the
-mission's file, the team from this choice.
+Open the draft of each mission, choose its teams in **Teams**, then **Publish version 1** and confirm. A draft from
+Git has no **Save**: the choice is saved by the publication. The dialog says who will see the mission: the role comes
+from the mission's file, the team from this choice.
 
 | Section of the path | Mission | Teams |
 |---|---|---|
@@ -69,7 +70,7 @@ path's next version last.
 
 Not decided: who publishes a later version in a workspace that is already activated.
 
-Each act of this task was done by hand in a test workspace on 2026-12-29, for fifteen missions and then for two
-more, with a path made by hand. Not walked: the path brought in from its file; the whole task in one sitting on a
-workspace just prepared; the daily read; what the daily read does once the person who added the repository has left
-the workspace.
+This task was done from its first line to its checks, in one sitting, in a test workspace on 2027-01-01: eighteen
+folders brought in, seventeen missions published for their teams, then the path from its file. A later version of a
+mission was published by hand on 2026-12-29. Not walked: the task on a workspace just prepared; a later version of
+the path; the daily read; what the daily read does once the person who added the repository has left the workspace.

@@ -73,9 +73,9 @@ move, which belong to the tester's missions and need a cloud account connected.
 
 The task `missions` was added on 2026-12-29 and was not part of that walk. Each of its acts was done by hand in a
 test workspace of the alpha that day: the repository added as a source of missions, the folders brought in, each
-mission published for its teams, the path made by hand and published, then two missions added to it later. Since
-2027-01-01 the path is a file that comes in with the missions. Not walked: a path brought in from its file; the task
-from its first line to its last on a workspace just prepared; the daily read.
+mission published for its teams, the path made by hand and published, then two missions added to it later. On
+2027-01-01, the whole task in one sitting, with the path brought in from its file. Not walked: the task on a
+workspace just prepared; a later version of the path; the daily read.
 
 ## Not yet
 
