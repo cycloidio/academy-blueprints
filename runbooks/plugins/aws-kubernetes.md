@@ -10,7 +10,7 @@ destinations when its kubeconfig is added; that part is the tester's and was not
 - AWS: the tester adds AWS credentials and a Provider; the AWS credential types do not exist in the workspace without
   the plugin.
 
-Do not enable the plugin of the tester's Git provider (GitHub, in the alpha since 2026-12-08), which linking
+Do not enable the plugin of the tester's Git provider (GitHub, in Cycloid since 2026-12-08), which linking
 repositories and pull request previews need. The tester enables it, as the workspace Owner, when they connect their
 Git: the plugin is then connected to their own account.
 
