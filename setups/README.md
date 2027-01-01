@@ -33,21 +33,12 @@ with its date and a link here. So `master` holds only what staff can follow.
 These names are the draft agreed with the Academy on 2026-12-16; `id`, `visibility` and `whoCanDeploy` were added the
 same day by Olivier. They become the contract when the Academy writes them into its specs.
 
-## `missions.yaml`
+## The missions of a setup
 
-Beside each `setup.yaml`, and not read by the Academy: the missions of that combination, in the order they are walked,
-with who each one is for (decision 2026-12-18). The task `missions` loads them into the workspace in that order,
-for those teams: its text holds the same list as a table, and `scripts/check.rb` refuses a table that names another
-mission, order or team than this file.
-
-| Field | What it is |
-|---|---|
-| `format` | `1` |
-| `git`, `cloud`, `stack` | The three keys again, checked against the path |
-| `missions` | The missions in path order: `title` (the first line of the mission's text), `for` (the workspace's teams the mission is for: `Platform Team`, `Development Team`, or both), `folder` (the mission's folder, once its text is written) and `optional: true` on a mission the path can skip |
-
-A mission without a `folder` is not written yet: it holds its place in the order. A mission's folder is under
-`missions/`, in `any` or in a key of this combination. The field names are a draft until Cycloid reads them.
+Not here: in `missions/`, where the path `missions/<stack>-<git>-<cloud>` names the missions of this combination, in
+sections and in order, and `missions/list.yaml` holds the teams each one is for (`missions/README.md`; decision
+2027-01-01, which replaces the `missions.yaml` of 2026-12-18 beside each `setup.yaml`). The task `missions` loads them
+into the workspace: its text holds the path as a table, and `scripts/check.rb` refuses a table that differs.
 
 ## Tasks
 
@@ -66,7 +57,7 @@ A mission without a `folder` is not written yet: it holds its place in the order
   (decision 2026-12-16).
 - One task per file, short: how to do it, how to check it is done.
 
-`ruby scripts/check.rb` checks all of this, and each `missions.yaml`.
+`ruby scripts/check.rb` checks all of this, and the missions.
 
 ## Walked or not
 
@@ -82,12 +73,13 @@ move, which belong to the tester's missions and need a cloud account connected.
 
 The task `missions` was added on 2026-12-29 and was not part of that walk. Each of its acts was done by hand in a
 test workspace of the alpha that day: the repository added as a source of missions, the folders brought in, each
-mission published for its teams, the path made and published, then two missions added to it later. Not walked: the
-task from its first line to its last on a workspace just prepared, and the daily read.
+mission published for its teams, the path made by hand and published, then two missions added to it later. Since
+2027-01-01 the path is a file that comes in with the missions. Not walked: a path brought in from its file; the task
+from its first line to its last on a workspace just prepared; the daily read.
 
 ## Not yet
 
-- The plugin of the tester's Git provider (GitHub: in the alpha since 2026-12-08, T34), for linking repositories and
+- The plugin of the tester's Git provider (GitHub: in Cycloid since 2026-12-08, T34), for linking repositories and
   pull request previews. Not decided: whether Cycloid enables it with the other plugins or the tester does when they
   connect their Git.
 - `Academy hello` in a trial workspace: whether it stays published once the runner is checked. As it is, every member
@@ -108,6 +100,5 @@ task from its first line to its last on a workspace just prepared, and the daily
 - The tag inside the cluster Blueprint, which pins its Terraform files: whether it stays, now that nothing else here
   uses tags.
 - Missions: where the path sits in the workspace's list, after the product's own missions or before them; who
-  publishes a later version of a mission in a workspace already activated; whether the path is kept as a file of
-  this repository, which the product can read, in place of the path made by hand in each workspace.
+  publishes a later version of a mission in a workspace already activated.
 - The Academy's side is not built: until then people follow the task files from `setup.yaml`.

@@ -1,20 +1,21 @@
 # Missions
 
-The missions' full text, grouped by the value each one depends on, so that a folder can later become a Blueprint
-source: missions are to be published as Blueprints, next to the Blueprints they walk through (decision 2026-12-16).
+The missions' full text, one folder per mission, and what a Cycloid workspace is loaded from: a list and its paths.
 
 ```text
 missions/
-  any/<mission>/             the same for every setup
-  <git>/<mission>/           depends on the Git provider, for example github/
-  <cloud>/<mission>/         depends on the cloud, for example aws/
-  <stack>/<mission>/         depends on the stack, for example kubernetes/
-  <cloud>-<stack>/<mission>/ depends on both, for example aws-kubernetes/
+  list.yaml                       the missions in order, with the teams each one is for
+  <mission>/mission.md            one mission: its header and its text
+  <stack>-<git>-<cloud>/mission.md  one path: the missions of one kind of trial, in sections
 ```
 
-Each mission folder holds its text as `mission.md`, under a header (below). The missions are not part of what the
-Academy reads: a `setup.yaml` lists Cycloid's preparation tasks only. The order of a combination's missions, and the
-teams each one is for, are in the `missions.yaml` beside its `setup.yaml` (`setups/README.md`; decision 2026-12-18).
+Until 2027-01-01 a mission's folder said which trials could use it (`any/`, `github/`, `kubernetes/`...). Most
+missions under `kubernetes/` are not about Kubernetes, so a second kind of trial could not have used them. Now the
+folder says nothing: **the path chooses** (decision 2027-01-01). A new kind of trial is one more path, and only the
+missions that are really different. A shared text says "your repository" where the provider does not matter; when a
+text would lose too much, it is a second mission.
+
+The Academy does not read this folder: a `setup.yaml` lists Cycloid's preparation tasks only.
 
 A mission's text is written here once it has been walked from its first step to its last on a workspace prepared with
 this repository's runbooks, with every label read on the screen. The design of the others is in the missions plan,
@@ -22,23 +23,23 @@ outside this repository.
 
 | Mission | Folder | Walked |
 |---|---|---|
-| See what Cycloid set up for you (the tour) | `any/see-what-cycloid-set-up/` | 2026-12-17 |
-| Connect your cloud | `aws/connect-your-cloud/` | 2026-12-17 |
-| Create your cluster | `aws-kubernetes/create-your-cluster/` | 2026-12-17 |
-| Create and change a Blueprint | `any/create-and-change-a-blueprint/` | 2026-12-17 and 2026-12-29 |
-| Connect your Git | `github/connect-your-git/` | 2026-12-17 and 2026-12-18 |
-| Deploy your app from the catalog | `kubernetes/deploy-your-app/` | 2026-12-18 |
-| Day-2: change your app | `kubernetes/day-2-change-your-app/` | 2026-12-18 and 2026-12-29 |
-| Set up previews | `github/set-up-previews/` | 2026-12-18 |
-| Preview a pull request | `github/preview-a-pull-request/` | 2026-12-18 and 2026-12-29 |
-| Promote to production | `kubernetes/promote-to-production/` | 2026-12-18 |
-| Add an approval on production | `any/add-an-approval-on-production/` | 2026-12-18, as one mission |
-| Ask for an approval | `kubernetes/ask-for-an-approval/` | 2026-12-18 as one, 2026-12-29 alone |
-| Approve or reject a request | `kubernetes/approve-or-reject-a-request/` | 2026-12-18 as one, 2026-12-29 alone |
-| Catalog, ownership and standards | `kubernetes/catalog-ownership-and-standards/` | 2026-12-18 and 2026-12-29 |
-| Delivery metrics | `kubernetes/delivery-metrics/` | 2026-12-20 and 2026-12-29 |
-| Publish a "new service" golden path | `github/publish-a-golden-path/` | 2026-12-29, in two halves |
-| Create a new service from the golden path | `github/create-a-new-service/` | 2026-12-29, in two halves |
+| See what Cycloid set up for you (the tour) | `see-what-cycloid-set-up/` | 2026-12-17 |
+| Connect your cloud | `connect-your-cloud/` | 2026-12-17 |
+| Create your cluster | `create-your-cluster/` | 2026-12-17 |
+| Create and change a Blueprint | `create-and-change-a-blueprint/` | 2026-12-17 and 2026-12-29 |
+| Connect your Git | `connect-your-git/` | 2026-12-17 and 2026-12-18 |
+| Deploy your app from the catalog | `deploy-your-app/` | 2026-12-18 |
+| Day-2: change your app | `day-2-change-your-app/` | 2026-12-18 and 2026-12-29 |
+| Set up previews | `set-up-previews/` | 2026-12-18 |
+| Preview a pull request | `preview-a-pull-request/` | 2026-12-18 and 2026-12-29 |
+| Promote to production | `promote-to-production/` | 2026-12-18 |
+| Add an approval on production | `add-an-approval-on-production/` | 2026-12-18, as one mission |
+| Ask for an approval | `ask-for-an-approval/` | 2026-12-18 as one, 2026-12-29 alone |
+| Approve or reject a request | `approve-or-reject-a-request/` | 2026-12-18 as one, 2026-12-29 alone |
+| Catalog, ownership and standards | `catalog-ownership-and-standards/` | 2026-12-18 and 2026-12-29 |
+| Delivery metrics | `delivery-metrics/` | 2026-12-20 and 2026-12-29 |
+| Publish a "new service" golden path | `publish-a-golden-path/` | 2026-12-29, in two halves |
+| Create a new service from the golden path | `create-a-new-service/` | 2026-12-29, in two halves |
 
 Catalog, ownership and standards was walked on apps deployed and promoted with a description, by a workspace Owner.
 It needs the description that **Deploy your app from the catalog** and **Promote to production** now ask for: an
@@ -106,17 +107,38 @@ checks:
 ---
 ```
 
-- `id` is the folder's name, and `name` is the title listed in `missions.yaml`. The product draws the name, the
+- `id` is the folder's name, and `name` is its title. The product draws the name, the
   outcome and the minutes above the text, so the text no longer starts with its title.
 - `audience` holds roles of the product (`tenant_owner`, `tenant_admin`, `team_lead`, `developer`, `viewer`), never a
-  team: a team does not exist in another workspace. The teams a mission is for stay in `missions.yaml`, and are
-  chosen on the mission's page in each workspace.
+  team: a team does not exist in another workspace. The teams a mission is for are in `list.yaml`.
+  The load command reads them there; a workspace that reads this repository by itself does not, and they are chosen
+  on the mission's page.
 - `requires` names a mission to do first. The product shows it as advice and stops nobody. Here it is written only
   when the mission to do first is for the same team; the other missions to do first stay in the text's first lines.
 - `checks` holds one to five checks. A `fact` is something the product sees by itself; a `confirm` is a sentence
   the reader ticks. Here a fact is written only where the product's own missions show what it reads, and where it
   is not already true before the mission starts for a tester who walks the missions alone and in order. Every other
   result is a `confirm`, taken from the mission's **Done** lines. No `quiz`: its answers would be public.
+- `optional: true` marks a mission that never counts as missing. In a path it keeps its place.
+
+## The list
+
+`list.yaml` is read by Cycloid's load command, which publishes every mission it names in one run. It is not released
+yet: until it is, the missions are brought in by hand (the task `missions`).
+
+- `built_in: false` turns off the missions that come with Cycloid, for the whole workspace.
+- `folder` names a mission or a path, and `teams` the workspace's teams it is for, as the workspace template creates
+  them. Without `teams`, everyone in the workspace sees it: every mission here has them, and a path has none, since
+  it shows to whoever sees one of its missions.
+- The command refuses any other key. Notes are comments.
+- The command loads everything the list names. A second kind of trial needs a second list file, until the command can
+  load one path only.
+
+## A path
+
+A path is a `mission.md` whose header has `missions` in place of `checks`: sections, each with a title and the ids of
+its missions. It has no minutes, which the product adds up, and no outcome. Its folder is `<stack>-<git>-<cloud>`, the
+keys of its `setup.yaml`. It names written missions only: a path that names a missing mission stays a draft.
 
 ## The text
 

@@ -1,0 +1,28 @@
+# The missions a Cycloid workspace loads from this folder, in order, with the teams each one is for.
+# The first entry is the path: it names the missions of one kind of trial, in sections (missions/README.md).
+# Cycloid's load command refuses a key it does not know, so notes are comments.
+#
+# Two missions of the path have no text yet and are left out, since a path that names a missing mission stays a draft:
+# - Invite a colleague and give roles: Platform Team, after Create your cluster, optional;
+# - Your own Terraform or OpenTofu module as a Blueprint: Platform Team, after Create and change a Blueprint.
+format: 1
+built_in: false
+missions:
+  - { folder: kubernetes-github-aws }
+  - { folder: see-what-cycloid-set-up, teams: [Platform Team] }
+  - { folder: connect-your-git, teams: [Platform Team] }
+  - { folder: connect-your-cloud, teams: [Platform Team] }
+  - { folder: create-your-cluster, teams: [Platform Team] }
+  - { folder: deploy-your-app, teams: [Development Team] }
+  - { folder: day-2-change-your-app, teams: [Development Team] }
+  - { folder: set-up-previews, teams: [Development Team] }
+  - { folder: preview-a-pull-request, teams: [Development Team] }
+  - { folder: promote-to-production, teams: [Development Team] }
+  - { folder: add-an-approval-on-production, teams: [Platform Team] }
+  - { folder: ask-for-an-approval, teams: [Development Team] }
+  - { folder: approve-or-reject-a-request, teams: [Development Team] }
+  - { folder: catalog-ownership-and-standards, teams: [Platform Team] }
+  - { folder: delivery-metrics, teams: [Platform Team, Development Team] }
+  - { folder: create-and-change-a-blueprint, teams: [Platform Team] }
+  - { folder: publish-a-golden-path, teams: [Platform Team] }
+  - { folder: create-a-new-service, teams: [Development Team] }
